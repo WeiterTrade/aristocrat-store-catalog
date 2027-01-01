@@ -153,7 +153,8 @@
       "countries": [
         "KZ"
       ],
-      "icon": "icons/hdrezka-6b376846.png"
+      "icon": "icons/hdrezka-6b376846.png",
+      "mirror": true
     }
   ]
 }
