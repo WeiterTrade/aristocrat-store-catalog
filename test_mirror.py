@@ -1,4 +1,4 @@
-"""Копии на GitFlic и сервере: поддельный GitFlic и настоящий sync.sh на папке с диска. Нужен curl."""
+"""Копии на GitFlic и сервере: поддельный GitFlic и настоящий server/server.mjs на папке с диска. Нужен Node.js."""
 import hashlib, http.server, json, os, shutil, subprocess, tempfile, threading, unittest, urllib.parse
 from pathlib import Path
 from unittest import mock
@@ -82,13 +82,12 @@ class Mirror(unittest.TestCase):
         return json.loads((self.dir / 'mirrors.json').read_text())
 
     def sync(self):
-        # Настоящий скрипт, только с http вместо https: сервер проверки без сертификата.
-        script = self.dir / 'sync.sh'
-        script.write_text((HERE / 'server/sync.sh').read_text().replace("--proto '=https' ", ''))
         for n in ('files.txt', 'catalog.json', 'links.json'):
             self.s.github[n] = (self.dir / n).read_bytes()
         self.s.github |= {'server/get.html': b'page', 'server/tv.html': b'tv', 'server/manage.html': b'manage', 'icons/a.png': b'icon'}
-        return subprocess.run(['sh', str(script), str(self.s.folder), f'{self.base}/gh'], capture_output=True, text=True)
+        home = self.s.folder.parent
+        (home / 'settings.json').write_text(json.dumps({'base': f'{self.base}/gh', 'spareGb': 0}))
+        return subprocess.run(['node', str(HERE / 'server/server.mjs'), str(home), '--once'], capture_output=True, text=True)
 
     def branch(self, project='files'):
         return subprocess.run(['git', 'ls-tree', '--name-only', 'store'], cwd=self.s.dir / project, capture_output=True, text=True).stdout.split()
@@ -191,7 +190,7 @@ class Mirror(unittest.TestCase):
         self.assertIn('ключ не подошёл', bad['problems']['gitflic'][0]); self.assertEqual(list(bad['files']), [sha(b'zip')])
         (self.dir / 'files.txt').write_text(f"../evil {sha(b'one')} {self.base}/gh/app-1.apk\n0123456789abcdef/x.apk {'0' * 64} {self.base}/gh/app-1.apk\n")
         done = self.sync()
-        self.assertEqual(done.returncode, 1); self.assertIn('Странное имя', done.stderr)
+        self.assertEqual(done.returncode, 1); self.assertIn('Странное имя', done.stdout)
         self.assertFalse((self.dir / 'evil').exists()); self.assertFalse((self.s.folder / '0123456789abcdef').exists())
 
 
