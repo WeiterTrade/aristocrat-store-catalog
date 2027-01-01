@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:57:32Z",
+ "updated": "2027-01-01T09:00:17Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -39,6 +39,10 @@
      "urls": [
       "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/app-2.0.5/aristocrat-app-2.0.5.apk",
       "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.apk&commit=033cc02c2eeba5594a9a4d7a397decc56ec61451"
+     ],
+     "madeFor": [
+      "tv",
+      "phone"
      ]
     },
     {
@@ -108,6 +112,10 @@
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-arm64-v8a.apk",
       "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-arm64-v8a.apk&commit=088612b76341716a29d2027d63147eaa4d39b388"
+     ],
+     "madeFor": [
+      "tv",
+      "phone"
      ]
     },
     {
@@ -130,6 +138,10 @@
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-armeabi-v7a.apk",
       "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-armeabi-v7a.apk&commit=37af855cffbeba2b9b71f4e8161a7dde5aa39de8"
+     ],
+     "madeFor": [
+      "tv",
+      "phone"
      ]
     },
     {
@@ -204,6 +216,10 @@
      "urls": [
       "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/lift-team_0.2.52_all-20270101-081200/lift-team_0.2.52_all.apk",
       "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/71aa12b2-cfd5-4870-9714-e59fc745b0b3/download"
+     ],
+     "madeFor": [
+      "tv",
+      "phone"
      ]
     }
    ]
@@ -237,6 +253,10 @@
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_arm64.apk",
       "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-32.86-arm64-v8a.apk&commit=6cc51b9ef07ba5b9c854fbf18ac4cc6f6aabf944"
+     ],
+     "madeFor": [
+      "tv",
+      "phone"
      ]
     },
     {
@@ -259,6 +279,10 @@
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_armv7.apk",
       "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-32.86-armeabi-v7a.apk&commit=c8f7abd8a522623b1a6f871e75bc29f04f1a3dd6"
+     ],
+     "madeFor": [
+      "tv",
+      "phone"
      ]
     }
    ]
@@ -293,6 +317,9 @@
      "urls": [
       "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/Hranilishche.apk",
       "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.apk&commit=7d694205719947af2d18833f52e66bed6d2ce8f1"
+     ],
+     "madeFor": [
+      "phone"
      ]
     },
     {
@@ -367,6 +394,10 @@
      "urls": [
       "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/hdrezka_1.2.0_all-20270101-085220/hdrezka_1.2.0_all.apk",
       "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=HDRezka-1.2.0.apk&commit=5d48b9953f4b3cda3884873f0aefddfbb4b34549"
+     ],
+     "madeFor": [
+      "tv",
+      "phone"
      ]
     }
    ]
