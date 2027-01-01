@@ -370,6 +370,7 @@ function edit(i, draft) {
 const KINDS = { apk: 'android', exe: 'windows', deb: 'linux', rpm: 'linux' }
 const kind = name => name.split('.').pop().toLowerCase()
 const megabytes = n => `${(n / 1048576).toFixed(1).replace('.', ',')} МБ`
+const gigabytes = n => `${(n / 1073741824).toFixed(1).replace('.', ',')} ГБ`
 const isRepo = s => /^[\w.-]+\/[\w.-]+$/.test(s)
 
 function add() {
@@ -590,6 +591,8 @@ function settings() {
     el('h2', { style: 'margin:22px 0 6px' }, 'Откуда скачивать'),
     el('p', {}, 'Магазин пробует места по порядку: GitHub, потом GitFlic, потом ваш сервер.'),
     field('Проект на GitFlic', 'gitflic', s.gitflic, 'Имя и название через черту, например weitertrade/store-files. Пусто: не использовать.', { autocapitalize: 'off', spellcheck: false }),
+    copies.gitflic?.used > 0 && el('p', { className: 'where', style: 'margin:-8px 0 16px' }, `Занято ${gigabytes(copies.gitflic.used)} из ${gigabytes(copies.gitflic.limit)} в проекте ${copies.gitflic.project}.${copies.gitflic.cleaned ? ` Старые версии убраны ${copies.gitflic.cleaned.split('-').reverse().join('.')}.` : ''}`),
+    field('Сколько места в одном проекте, ГБ', 'gitflicLimit', s.gitflicLimit ?? 4, 'Когда занято три четверти, старые версии убираются сами, остаются последние. Если и так не поместится, появится следующий проект.', { inputMode: 'decimal' }),
     field('Папка на сервере', 'server', s.server, 'Адрес, по которому она открывается в браузере, например https://мой-сайт/store. Пусто: не использовать.', { autocapitalize: 'off', spellcheck: false, inputMode: 'url' }),
     field('Код для Downloader', 'tvCode', s.tvCode, 'Цифры, по которым магазин ставят на телевизор. Появятся на странице «Как установить».', { inputMode: 'numeric', maxLength: 12 }),
     ...Object.entries(copies.problems ?? {}).map(([k, lines]) => el('div', { className: 'card' }, el('b', {}, k === 'gitflic' ? 'GitFlic: не всё скопировано' : 'Сервер: не всё скопировано'), ...lines.slice(0, 5).map(x => el('small', {}, x)))),
@@ -599,8 +602,10 @@ function settings() {
     for (const u of [...lines('catalogs'), ...lines('server')]) if (!/^https:\/\/[^\s/]+\//.test(u + '/')) throw new Error(`Адрес должен начинаться с https://: ${u}`)
     if (!lines('catalogs').length) throw new Error('Нужен хотя бы один адрес каталога')
     if (lines('gitflic')[0] && !isRepo(lines('gitflic')[0])) throw new Error('Проект на GitFlic пишется так: имя/название')
+    const limit = +form.gitflicLimit.value.replace(',', '.')
+    if (!(limit >= 1 && limit <= 1000)) throw new Error('Место на GitFlic: число от 1, в гигабайтах')
     if (!/^\d*$/.test(form.tvCode.value.trim())) throw new Error('Код состоит только из цифр')
-    await save(d => Object.assign(d.store, { tvCode: form.tvCode.value.trim() || undefined, notice: form.notice.value.trim(), catalogs: lines('catalogs'), gitflic: lines('gitflic')[0] ?? '', server: (lines('server')[0] ?? '').replace(/\/+$/, '') }), 'Настройки магазина')
+    await save(d => Object.assign(d.store, { tvCode: form.tvCode.value.trim() || undefined, notice: form.notice.value.trim(), catalogs: lines('catalogs'), gitflic: lines('gitflic')[0] ?? '', gitflicLimit: limit === 4 ? undefined : limit, server: (lines('server')[0] ?? '').replace(/\/+$/, '') }), 'Настройки магазина')
     list()
   })
   main.replaceChildren(form, passwordForm()); scrollTo(0, 0)

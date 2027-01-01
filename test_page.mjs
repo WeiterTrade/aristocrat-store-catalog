@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 const shots = process.argv[2], real = JSON.parse(readFileSync(new URL('apps.json', import.meta.url)))
 // Настоящий каталог меняется, поэтому для проверки берём из него четыре постоянные программы.
 const files = { 'apps.json': Buffer.from(JSON.stringify({ store: { ...real.store, gitflic: '', server: '' }, apps: ['library', 'net', 'tube', 'hranilishche'].map(id => real.apps.find(a => a.id === id)) })),
-  'site.json': Buffer.from('{"files":[]}'), 'mirrors.json': Buffer.from('{"files":{},"problems":{}}') }
+  'site.json': Buffer.from('{"files":[]}'), 'mirrors.json': Buffer.from('{"files":{},"problems":{},"gitflic":{"project":"me/files-2","used":1610612736,"limit":4294967296,"cleaned":"2027-01-05"}}') }
 const puts = []
 let conflict = false
 const browser = await chromium.launch()
@@ -90,6 +90,12 @@ await page.getByLabel('Пароль').fill('короткий-1'); await page.get
 await page.getByRole('heading', { name: 'Программы' }).waitFor()
 await page.evaluate(() => { localStorage.removeItem('sealed') })
 await page.waitForTimeout(300); await shot('1-spisok')
+// место на GitFlic и его предел
+await page.getByRole('button', { name: 'Настройки', exact: true }).click()
+await page.getByText('Занято 1,5 ГБ из 4,0 ГБ в проекте me/files-2. Старые версии убраны 05.01.2027.').waitFor(); await shot('15-mesto')
+await page.getByLabel('Сколько места').fill('0'); await page.getByRole('button', { name: 'Сохранить', exact: true }).click(); await said('число от 1')
+await page.getByLabel('Сколько места').fill('2,5'); await page.getByRole('button', { name: 'Сохранить', exact: true }).click(); await said('Сохранено')
+assert.equal(JSON.parse(files['apps.json']).store.gitflicLimit, 2.5)
 // порядок
 await page.getByRole('button', { name: 'Поднять: Aristocrat NET' }).click(); await said('Сохранено')
 assert.equal(apps()[0].id, 'net')
