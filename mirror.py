@@ -3,7 +3,8 @@
 
 GitFlic: файлы кладём сами, в ветку store проекта store.gitflic. Ключ в секрете GITFLIC_TOKEN.
 Сервер: он забирает файлы сам скриптом server/sync.sh по списку files.txt, ключа к нему здесь нет. Мы только проверяем, что файл уже там.
-В mirrors.json попадают лишь копии, которые действительно скачиваются без входа и совпадают с оригиналом.
+В mirrors.json попадают копии, которые скачиваются без входа и совпадают с оригиналом.
+Если защита GitFlic не пустила проверку, хватает того, что git принял файл и проект открыт всем: такая копия отмечена в unchecked и проверяется снова при каждом запуске. Магазин всё равно сверяет сумму сам.
 """
 import hashlib, json, os, re, subprocess, tempfile, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
@@ -82,6 +83,16 @@ class GitFlic:
             self.commit('Убраны старые версии')
 
 
+def is_public(project):
+    """Видна ли ветка без ключа. Адреса git защита сайта не закрывает."""
+    env = {**os.environ, 'GIT_TERMINAL_PROMPT': '0'}
+    try:
+        done = subprocess.run(['git', '-c', 'credential.helper=', 'ls-remote', f'{SITE}/project/{project}.git', f'refs/heads/{BRANCH}'], env=env, capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        return False
+    return done.returncode == 0 and bool(done.stdout.strip())
+
+
 def same_outside(url, sha):
     """Скачивает файл так же, как магазин: без ключа. Сверяет сумму."""
     try:
@@ -122,6 +133,8 @@ def to_gitflic(project, token, wanted, before, waiting, keep):
                 problems.append(f'{name}: {error}')
                 if sha in before:
                     copies[sha] = before[sha]
+        if unchecked and is_public(project):
+            copies |= unchecked
         if service and not problems:
             service.keep({name for name, _, _ in wanted.values()})
     return copies, unchecked, problems
@@ -159,14 +172,16 @@ def main():
         wanted[f['sha256']] = (f['file'], f['url'], f['size'])
     places, problems, unchecked = {}, {}, {}
     if store.get('gitflic'):
-        before = {sha: c['gitflic'] for sha, c in old['files'].items() if c.get('gitflic')}
+        before = {sha: c['gitflic'] for sha, c in old['files'].items() if c.get('gitflic') and sha not in old.get('unchecked', {})}
         try:
             if not os.environ.get('GITFLIC_TOKEN'):
                 raise ValueError('нет секрета GITFLIC_TOKEN')
             places['gitflic'], unchecked, problems['gitflic'] = to_gitflic(store['gitflic'], os.environ['GITFLIC_TOKEN'].strip(), wanted, before, old.get('unchecked', {}), foreign)
         except Exception as error:
             # GitFlic не ответил: прежние копии, скорее всего, на месте.
-            places['gitflic'], problems['gitflic'] = {s: u for s, u in before.items() if s in wanted}, [str(error)]
+            kept = {s: c['gitflic'] for s, c in old['files'].items() if c.get('gitflic') and s in wanted}
+            places['gitflic'], problems['gitflic'] = kept, [str(error)]
+            unchecked = {s: u for s, u in old.get('unchecked', {}).items() if s in wanted}
     if store.get('server'):
         places['server'], problems['server'] = on_server(store['server'], wanted)
     files = {sha: {k: place[sha] for k, place in places.items() if sha in place} for sha in wanted}

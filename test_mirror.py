@@ -114,9 +114,16 @@ class Mirror(unittest.TestCase):
 
     def test_bad_days(self):
         self.s.guard, self.s.closed = 'ddos-guard', True  # защита не пустила нас: в каталог не берём, второй раз не выгружаем
-        first = self.run_mirror()
+        with mock.patch.object(mirror, 'is_public', return_value=False):
+            first = self.run_mirror()
         self.assertEqual((first['files'], len(first['unchecked']), 'gitflic' in first['problems']), ({}, 2, False))
-        self.s.closed = False
+        with mock.patch.object(mirror, 'is_public', return_value=True):  # проект открыт: адрес даём, но проверить ещё надо
+            opened = self.run_mirror()
+        self.assertEqual({s: c['gitflic'] for s, c in opened['files'].items()}, first['unchecked']); self.assertEqual(opened['unchecked'], first['unchecked'])
+        self.s.guard = ''  # отказ уже не от защиты: непроверенный адрес убираем
+        with mock.patch.object(mirror, 'is_public', return_value=True):
+            self.assertEqual(self.run_mirror()['files'], {})
+        (self.dir / 'mirrors.json').write_text(json.dumps(opened)); self.s.closed = False
         good = self.run_mirror()
         self.assertEqual({s: c['gitflic'] for s, c in good['files'].items()}, first['unchecked'])
         self.s.github['app-3.apk'] = b'three'; self.app('app-3.apk')
