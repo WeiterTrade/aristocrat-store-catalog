@@ -63,7 +63,7 @@ label:has(input[type=file]:focus-visible) .pick { outline: 3px solid #fff; outli
 <script>
 'use strict'
 // Программы, которые лежат только на этом сервере. В GitHub и GitFlic отсюда не уходит ничего.
-// Страница и запись закрыты паролем веб-сервера (server/nginx.conf), поэтому своего входа здесь нет.
+// Страница и запись закрыты паролем веб-сервера (server/server.mjs), поэтому своего входа здесь нет.
 //   ./files/catalog.json  каталог, магазин читает его по адресу ../own/catalog.json и добавляет к общему
 const main = document.getElementById('main'), say = document.getElementById('say')
 const KINDS = { apk: 'android', exe: 'windows', deb: 'linux', rpm: 'linux' }

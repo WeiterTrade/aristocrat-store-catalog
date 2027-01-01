@@ -1,29 +1,26 @@
-// node test_manage.mjs [папка для снимков]: страница загрузки на свой сервер. Настоящий nginx с server/nginx.conf, нужен пакет nginx.
+// node test_manage.mjs [папка для снимков]: страница загрузки на свой сервер. Настоящий server/server.mjs.
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync, chmodSync, rmSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync, rmSync } from 'node:fs'
 import { deflateRawSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-const shots = process.argv[2], dir = mkdtempSync('/tmp/manage-'), www = `${dir}/www`, port = 18097
-mkdirSync(`${www}/manage`, { recursive: true }); mkdirSync(`${www}/own`)
-for (const d of [dir, www, `${www}/own`]) chmodSync(d, 0o777)
+const shots = process.argv[2], dir = mkdtempSync('/tmp/manage-'), www = `${dir}/www`, port = 18097, server = new URL('server/server.mjs', import.meta.url).pathname
+mkdirSync(`${www}/manage`, { recursive: true })
 copyFileSync(new URL('server/manage.html', import.meta.url), `${www}/manage/index.html`)
-const hash = execFileSync('openssl', ['passwd', '-apr1', 'parol']).toString().trim()
-writeFileSync(`${dir}/pass`, `oleg:${hash}\n`)
-const conf = readFileSync(new URL('server/nginx.conf', import.meta.url), 'utf8').replaceAll('/var/www/store', www).replaceAll('/etc/nginx/store.htpasswd', `${dir}/pass`)
-writeFileSync(`${dir}/nginx.conf`, `daemon off; pid ${dir}/pid; error_log ${dir}/err; events {} http { types { text/html html; application/json json; image/png png; } access_log off; client_body_temp_path ${dir}/tmp; server { listen 127.0.0.1:${port}; ${conf} } }`)
-const nginx = spawn('nginx', ['-c', `${dir}/nginx.conf`, '-e', `${dir}/err`], { stdio: 'inherit' })
-const base = `http://localhost:${port}/store`
+writeFileSync(`${dir}/settings.json`, JSON.stringify({ port, spareGb: 0 }))
+execFileSync(process.execPath, [server, dir, '--password'], { input: 'parol-parol' })
+const running = spawn(process.execPath, [server, dir], { stdio: 'inherit' })
+const base = `http://127.0.0.1:${port}`
 let browser
 try {
   await new Promise(r => setTimeout(r, 700))
   // без пароля: ни страницы, ни записи; программы для магазина читаются, но не пишутся
   const status = async (path, method = 'GET') => (await fetch(base + path, { method, body: method === 'PUT' ? 'x' : undefined })).status
-  assert.deepEqual([await status('/manage/'), await status('/manage/files/x', 'PUT'), await status('/manage/files/x/', 'DELETE'), await status('/own/x', 'PUT'), await status('/x', 'PUT'), await status('/own/')], [401, 401, 401, 405, 405, 403])
+  assert.deepEqual([await status('/manage/'), await status('/manage/files/x', 'PUT'), await status('/manage/files/x/', 'DELETE'), await status('/own/x', 'PUT'), await status('/x', 'PUT'), await status('/own/')], [401, 401, 401, 405, 405, 404])
 
   browser = await chromium.launch()
-  const page = await (await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2, httpCredentials: { username: 'oleg', password: 'parol' } })).newPage()
+  const page = await (await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2, httpCredentials: { username: 'oleg', password: 'parol-parol' } })).newPage()
   page.on('dialog', d => d.accept())
   const shot = async n => shots && page.screenshot({ path: `${shots}/${n}.png`, fullPage: true })
   const press = name => page.getByRole('button', { name, exact: true }).click()
@@ -70,7 +67,7 @@ try {
   }
   console.log('Страница загрузки на сервер: всё в порядке')
 } finally {
-  await browser?.close(); nginx.kill(); await new Promise(r => nginx.once('exit', r)); rmSync(dir, { recursive: true, force: true })
+  await browser?.close(); running.kill(); await new Promise(r => running.once('exit', r)); rmSync(dir, { recursive: true, force: true })
 }
 
 /** Собирает маленький APK: двоичный AndroidManifest.xml и архив вокруг него. */
