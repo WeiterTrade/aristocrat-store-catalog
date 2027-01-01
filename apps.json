@@ -115,6 +115,26 @@
           "file": "hranilishche.x86_64.rpm"
         }
       ]
+    },
+    {
+      "id": "lift-team",
+      "name": "Lift TEAM",
+      "author": "Lift",
+      "tagline": "",
+      "description": "",
+      "repo": "WeiterTrade/aristocrat-store-catalog",
+      "mirror": true,
+      "packages": [
+        {
+          "os": "android",
+          "file": "lift-team_*_all.apk"
+        }
+      ],
+      "foreign": true,
+      "countries": [
+        "RU"
+      ],
+      "icon": "icons/lift-team-6b375fd0.png"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T07:44:10Z",
+ "updated": "2027-01-01T08:12:06Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -282,6 +282,43 @@
      "from": "hranilishche.x86_64.rpm",
      "urls": [
       "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/hranilishche.x86_64.rpm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lift-team",
+   "name": "Lift TEAM",
+   "author": "Lift",
+   "icon": "icons/lift-team-6b375fd0.png",
+   "iconSha256": "ae16e27d58e03aa89a9ee2c4879626fff775ef3cd005bc75e7424cbd7ba013c6",
+   "foreign": true,
+   "countries": [
+    "RU"
+   ],
+   "packages": [
+    {
+     "version": "0.2.52",
+     "sha256": "f58f88b80f853569e474c943320aafdd5ed251d4c0f58c3afab670c397d29c9f",
+     "id": "io.lift.app",
+     "code": 43,
+     "minSdk": 25,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+     ],
+     "devices": [
+      "tv",
+      "phone"
+     ],
+     "os": "android",
+     "from": "lift-team_*_all.apk",
+     "format": "apk",
+     "size": 22569990,
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/lift-team_0.2.52_all-20270101-081200/lift-team_0.2.52_all.apk"
      ]
     }
    ]
