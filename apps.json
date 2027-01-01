@@ -69,26 +69,6 @@
       ]
     },
     {
-      "id": "tube",
-      "name": "Aristocrat Tube",
-      "author": "Aristocrat TEAM, на основе SmartTube",
-      "tagline": "Видео на большом экране",
-      "description": "Видео с управлением от пульта. Сделано для телевизоров и приставок.",
-      "icon": "icons/tube.png",
-      "repo": "WeiterTrade/Aristocrat-Tube",
-      "mirror": true,
-      "packages": [
-        {
-          "os": "android",
-          "file": "AristocratTube_arm64.apk"
-        },
-        {
-          "os": "android",
-          "file": "AristocratTube_armv7.apk"
-        }
-      ]
-    },
-    {
       "id": "lift-team",
       "name": "Lift",
       "author": "Lift",
@@ -107,6 +87,26 @@
         "RU"
       ],
       "icon": "icons/lift-team-6b375fd0.png"
+    },
+    {
+      "id": "tube",
+      "name": "Aristocrat Tube",
+      "author": "Aristocrat TEAM, на основе SmartTube",
+      "tagline": "Видео на большом экране",
+      "description": "Видео с управлением от пульта. Сделано для телевизоров и приставок.",
+      "icon": "icons/tube.png",
+      "repo": "WeiterTrade/Aristocrat-Tube",
+      "mirror": true,
+      "packages": [
+        {
+          "os": "android",
+          "file": "AristocratTube_arm64.apk"
+        },
+        {
+          "os": "android",
+          "file": "AristocratTube_armv7.apk"
+        }
+      ]
     },
     {
       "id": "hranilishche",
