@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T17:10:40Z",
+ "updated": "2027-01-01T17:11:12Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -30,12 +30,13 @@
      "from": "aristocrat-store_*_all.apk",
      "format": "apk",
      "size": 28084537,
-     "urls": [
-      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.3_all-20270101-171018/aristocrat-store_0.1.3_all.apk"
-     ],
      "madeFor": [
       "tv",
       "phone"
+     ],
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.3_all-20270101-171018/aristocrat-store_0.1.3_all.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.3.apk&commit=5ef6f527d3e56393f4da6784678e456f84ea85da"
      ]
     }
    ]

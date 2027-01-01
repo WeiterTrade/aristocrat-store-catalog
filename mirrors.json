@@ -67,13 +67,22 @@
   "7883dc0e4dd15e726994e10f75c066b061241a3a8ef7192f5caf6595ba897442": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=HDRezka-1.2.0.apk&commit=5d48b9953f4b3cda3884873f0aefddfbb4b34549",
    "server": "https://185.73.126.250:8100/store/7883dc0e4dd15e72/HDRezka-1.2.0.apk"
+  },
+  "349aca4f34b7e06e5eb33577e2e4b31b8d741fe3a23d2cfa844d418b28def498": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.3.apk&commit=5ef6f527d3e56393f4da6784678e456f84ea85da"
   }
  },
- "problems": {},
- "unchecked": {},
+ "problems": {
+  "server": [
+   "Aristocrat-Store-0.1.3.apk: сервер его ещё не забрал"
+  ]
+ },
+ "unchecked": {
+  "349aca4f34b7e06e5eb33577e2e4b31b8d741fe3a23d2cfa844d418b28def498": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.3.apk&commit=5ef6f527d3e56393f4da6784678e456f84ea85da"
+ },
  "gitflic": {
   "project": "aristocrat-inc/store-files",
-  "used": 613731532,
+  "used": 641816069,
   "limit": 4294967296
  },
  "stored": {
@@ -171,6 +180,12 @@
    "name": "HDRezka-1.2.0.apk",
    "url": "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/hdrezka_1.2.0_all-20270101-085220/hdrezka_1.2.0_all.apk",
    "size": 12083500,
+   "project": "aristocrat-inc/store-files"
+  },
+  "349aca4f34b7e06e5eb33577e2e4b31b8d741fe3a23d2cfa844d418b28def498": {
+   "name": "Aristocrat-Store-0.1.3.apk",
+   "url": "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.3_all-20270101-171018/aristocrat-store_0.1.3_all.apk",
+   "size": 28084537,
    "project": "aristocrat-inc/store-files"
   }
  }
