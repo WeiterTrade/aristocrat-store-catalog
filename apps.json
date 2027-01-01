@@ -170,6 +170,48 @@
       ],
       "icon": "icons/hdrezka-6b376846.png",
       "mirror": true
+    },
+    {
+      "packages": [
+        {
+          "os": "android",
+          "file": "Happ.apk",
+          "repo": "Happ-proxy/happ-android"
+        },
+        {
+          "os": "windows",
+          "file": "setup-Happ.arm64.exe"
+        },
+        {
+          "os": "windows",
+          "file": "setup-Happ.x64.exe"
+        },
+        {
+          "os": "linux",
+          "file": "Happ.linux.arm64.deb"
+        },
+        {
+          "os": "linux",
+          "file": "Happ.linux.arm64.rpm"
+        },
+        {
+          "os": "linux",
+          "file": "Happ.linux.x64.deb"
+        },
+        {
+          "os": "linux",
+          "file": "Happ.linux.x64.rpm"
+        }
+      ],
+      "name": "Happ",
+      "tagline": "Happ — Удобное управление VPN  подписками и прокси на базе Xray.",
+      "description": "Happ — мобильное приложение для удобного управления прокси-серверами, работающее на мощном ядре Xray. Приложение отличается интуитивно понятным интерфейсом и набором полезных функций, что делает его незаменимым инструментом для управления подключениями.",
+      "repo": "Happ-proxy/happ-desktop",
+      "foreign": true,
+      "author": "Happ Proxy",
+      "mirror": true,
+      "icon": "icons/happ-desktop-mydcozxx.png",
+      "id": "happ-desktop"
     }
   ]
 }
