@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:46:10Z",
+ "updated": "2027-01-01T18:53:15Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -92,7 +92,8 @@
      "from": "aristocrat-app-*.exe",
      "urls": [
       "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.exe",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.exe&commit=b5aef72a5d87b60e6525abe49346aba03eabe487"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.exe&commit=b5aef72a5d87b60e6525abe49346aba03eabe487",
+      "https://185.73.126.250:8100/store/2ed8f5884442d75c/Biblioteka-2.0.5.exe"
      ]
     },
     {

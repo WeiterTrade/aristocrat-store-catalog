@@ -5,7 +5,8 @@
    "server": "https://185.73.126.250:8100/store/6476371728b57f4a/Biblioteka-2.0.5.apk"
   },
   "2ed8f5884442d75c4abd8d741e214b369c29eba1a5934e56aef608664424178b": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.exe&commit=b5aef72a5d87b60e6525abe49346aba03eabe487"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.exe&commit=b5aef72a5d87b60e6525abe49346aba03eabe487",
+   "server": "https://185.73.126.250:8100/store/2ed8f5884442d75c/Biblioteka-2.0.5.exe"
   },
   "927142f0303c1dc5afa5dd2b27155aa884452863b535f2f035c86d5cc2250aed": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.deb&commit=ed6f3b2edb424f3d6c0905ad54da93a338eb49c7",
@@ -70,7 +71,6 @@
  },
  "problems": {
   "server": [
-   "Biblioteka-2.0.5.exe: сервер его ещё не забрал",
    "Aristocrat-NET-0.11.0.184-x86_64.deb: сервер его ещё не забрал",
    "Aristocrat-NET-0.11.0.184-x86_64.rpm: сервер его ещё не забрал",
    "Hranilische-2.9.73-x86_64.deb: сервер его ещё не забрал",
