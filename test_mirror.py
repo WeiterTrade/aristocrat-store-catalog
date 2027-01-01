@@ -29,6 +29,10 @@ class Places(http.server.BaseHTTPRequestHandler):
             return self.answer((s.folder / path[5:]).read_bytes())
         if path == '/project/me/files/release' and self.headers['Authorization'] == 'token secret':
             return self.answer({'_embedded': {'releaseTagModelList': [s.release()] if s.made else []}, 'page': {}})
+        if path == '/project/me/files/tag':
+            return self.answer({'_embedded': {'tagList': [{'name': t} for t in s.tags]}})
+        if path == '/project/me/files/branch/default' and not s.empty:
+            return self.answer({'name': 'master', 'lastCommit': {'hash': 'c1'}})
         self.answer({}, 404)
     do_HEAD = do_GET
 
@@ -36,6 +40,11 @@ class Places(http.server.BaseHTTPRequestHandler):
         s, body = self.server, self.rfile.read(int(self.headers['Content-Length']))
         if self.headers['Authorization'] != 'token secret':
             return self.answer({}, 403)
+        if self.path.endswith('/tag/create'):
+            s.tags.append(json.loads(body)['tagName'])
+            return self.answer({})
+        if not self.path.endswith('/file') and json.loads(body)['tagName'] not in s.tags:
+            return self.answer({}, 404)
         if self.path.endswith('/file'):
             head, data = body.split(b'\r\n\r\n', 1)
             data = data.rsplit(b'\r\n--', 1)[0]
@@ -54,7 +63,7 @@ class Mirror(unittest.TestCase):
         self.dir = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, self.dir)
         self.s = s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Places)
         self.base = f'http://127.0.0.1:{s.server_port}'
-        s.github, s.files, s.made, s.closed, s.folder = {'app-1.apk': b'one', 'site.zip': b'zip', 'free.apk': b'free'}, [], False, False, self.dir / 'www'
+        s.github, s.files, s.made, s.closed, s.tags, s.empty, s.folder = {'app-1.apk': b'one', 'site.zip': b'zip', 'free.apk': b'free'}, [], False, False, [], False, self.dir / 'www'
         s.release = lambda: {'id': 'r1', 'title': mirror.RELEASE, 'attachmentFiles': [{'name': f['name'], 'uuid': f['uuid'], 'link': f"{self.base}/dl/{f['uuid']}", 'hashSha256': sha(f['data'])} for f in s.files]}
         s.folder.mkdir()
         threading.Thread(target=s.serve_forever, daemon=True).start()
@@ -104,6 +113,9 @@ class Mirror(unittest.TestCase):
         self.assertEqual((www / sha(b'two!')[:16] / 'app-2.apk').read_bytes(), b'two!')
 
     def test_bad_days(self):
+        self.s.empty = True
+        self.assertIn('пустой', self.run_mirror()['problems']['gitflic'][0])
+        self.s.empty = False
         self.s.closed = True  # копия есть, но без входа не скачивается: в каталог её не берём
         self.assertEqual(self.run_mirror()['files'], {})
         self.s.closed = False

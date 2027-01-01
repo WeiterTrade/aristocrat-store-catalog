@@ -13,6 +13,7 @@ from update import get
 HERE = Path(__file__).resolve().parent
 API = 'https://api.gitflic.ru'
 RELEASE = 'Файлы магазина'
+TAG = 'files'
 SAFE = r'[0-9A-Za-z_.+-]+'
 
 
@@ -25,29 +26,52 @@ def digest_of(response, out=None):
     return digest.hexdigest()
 
 
+class Refused(OSError):
+    def __init__(self, text, code):
+        super().__init__(text)
+        self.code = code
+
+
 class GitFlic:
     def __init__(self, project, token):
         if not re.fullmatch(r'[\w.-]+/[\w.-]+', project):
             raise ValueError('проект пишется так: имя/название')
-        self.base, self.token = f'{API}/project/{project}/release', token
+        self.project, self.token = f'{API}/project/{project}', token
+        self.base = f'{self.project}/release'
 
-    def call(self, method, path='', body=None):
-        request = urllib.request.Request(self.base + path, method=method, data=None if body is None else json.dumps(body).encode(),
+    def call(self, method, path='', body=None, step=None):
+        request = urllib.request.Request(path if path.startswith(API) else self.base + path, method=method, data=None if body is None else json.dumps(body).encode(),
                                          headers={'Authorization': f'token {self.token}', 'Content-Type': 'application/json', 'User-Agent': 'aristocrat-store'})
         try:
             with urllib.request.urlopen(request, timeout=120) as response:
                 text = response.read()
         except urllib.error.HTTPError as error:
             why = {401: 'ключ не подошёл', 403: 'у ключа не хватает прав', 404: 'нет такого проекта или ключ его не видит'}.get(error.code, f'GitFlic ответил ошибкой {error.code}')
-            step = {'GET': 'чтение релизов', 'DELETE': 'удаление старых файлов'}.get(method, 'создание релиза')
-            raise OSError(f'{step}: {why}') from None
+            step = step or {'GET': 'чтение релизов', 'DELETE': 'удаление старых файлов'}.get(method, 'создание релиза')
+            # Имя ошибки внутри GitFlic без подробностей: журнал и mirrors.json видны всем.
+            name = re.search(rb'(\w+)Exception', error.read())
+            raise Refused(f"{step}: {why}{f' ({name[1].decode()})' if name else ''}", error.code) from None
         return json.loads(text) if text.strip() else {}
 
     def release(self):
         page = self.call('GET')
         lists = page.get('_embedded', page)
         found = next((r for group in lists.values() if isinstance(group, list) for r in group if r.get('title') == RELEASE), None)
-        return found or self.call('POST', body={'title': RELEASE, 'description': 'Запасные копии программ магазина Aristocrat.', 'tagName': 'files', 'preRelease': False, 'attachProjectArchive': False})
+        if found:
+            return found
+        self.tag()
+        return self.call('POST', body={'title': RELEASE, 'description': 'Запасные копии программ магазина Aristocrat.', 'tagName': TAG, 'preRelease': False, 'attachProjectArchive': False})
+
+    def tag(self):
+        """Релиз можно сделать только на готовом теге, а тег только на ветке, где что-то есть."""
+        tags = self.call('GET', f'{self.project}/tag', step='чтение тегов').get('_embedded', {}).get('tagList', [])
+        if any(t.get('name') == TAG for t in tags):
+            return
+        try:
+            branch = self.call('GET', f'{self.project}/branch/default', step='чтение ветки')
+        except Refused as error:
+            raise OSError('проект на GitFlic пустой, добавьте в него файл README') if error.code == 404 else error
+        self.call('POST', f'{self.project}/tag/create', {'tagName': TAG, 'commitId': branch['lastCommit']['hash'], 'message': RELEASE}, 'создание тега')
 
     def upload(self, release, path):
         # Ключ отдаём через ввод, чтобы его не было видно в списке процессов.
