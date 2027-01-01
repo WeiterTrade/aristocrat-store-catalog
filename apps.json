@@ -143,7 +143,6 @@
       "tagline": "",
       "description": "",
       "repo": "WeiterTrade/aristocrat-store-catalog",
-      "mirror": false,
       "packages": [
         {
           "os": "android",
