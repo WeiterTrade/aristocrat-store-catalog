@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:19:04Z",
+ "updated": "2027-01-01T18:22:47Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -105,8 +105,7 @@
      "from": "aristocrat-app-*.deb",
      "urls": [
       "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.deb",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.deb&commit=ed6f3b2edb424f3d6c0905ad54da93a338eb49c7",
-      "https://185.73.126.250:8100/store/927142f0303c1dc5/Biblioteka-2.0.5.deb"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.deb&commit=ed6f3b2edb424f3d6c0905ad54da93a338eb49c7"
      ]
     },
     {
@@ -156,8 +155,7 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-arm64-v8a.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-arm64-v8a.apk&commit=088612b76341716a29d2027d63147eaa4d39b388",
-      "https://185.73.126.250:8100/store/f99c5ba365e97f71/Aristocrat-NET-0.11.0.184-arm64-v8a.apk"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-arm64-v8a.apk&commit=088612b76341716a29d2027d63147eaa4d39b388"
      ]
     },
     {
@@ -183,8 +181,7 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-armeabi-v7a.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-armeabi-v7a.apk&commit=37af855cffbeba2b9b71f4e8161a7dde5aa39de8",
-      "https://185.73.126.250:8100/store/02b97b42e4026564/Aristocrat-NET-0.11.0.184-armeabi-v7a.apk"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-armeabi-v7a.apk&commit=37af855cffbeba2b9b71f4e8161a7dde5aa39de8"
      ]
     },
     {
@@ -267,8 +264,7 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/lift-team_0.2.52_all-20270101-081200/lift-team_0.2.52_all.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/71aa12b2-cfd5-4870-9714-e59fc745b0b3/download",
-      "https://185.73.126.250:8100/store/f58f88b80f853569/Lift-0.2.52.apk"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/71aa12b2-cfd5-4870-9714-e59fc745b0b3/download"
      ]
     }
    ]
@@ -281,6 +277,7 @@
    "description": "Видео с управлением от пульта. Сделано для телевизоров и приставок.",
    "icon": "icons/tube.png",
    "iconSha256": "6f31c66c712a4a4171b9127d77e09283af5cd16af1e28a4de391eb8d5b98f419",
+   "soon": true,
    "packages": [
     {
      "version": "32.86",
@@ -305,8 +302,7 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_arm64.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-32.86-arm64-v8a.apk&commit=6cc51b9ef07ba5b9c854fbf18ac4cc6f6aabf944",
-      "https://185.73.126.250:8100/store/5b8fde8a26ce75ff/Aristocrat-Tube-32.86-arm64-v8a.apk"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-32.86-arm64-v8a.apk&commit=6cc51b9ef07ba5b9c854fbf18ac4cc6f6aabf944"
      ]
     },
     {
@@ -332,8 +328,7 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_armv7.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-32.86-armeabi-v7a.apk&commit=c8f7abd8a522623b1a6f871e75bc29f04f1a3dd6",
-      "https://185.73.126.250:8100/store/8c05d3783bf891dc/Aristocrat-Tube-32.86-armeabi-v7a.apk"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-32.86-armeabi-v7a.apk&commit=c8f7abd8a522623b1a6f871e75bc29f04f1a3dd6"
      ]
     }
    ]
@@ -370,8 +365,7 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/Hranilishche.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.apk&commit=7d694205719947af2d18833f52e66bed6d2ce8f1",
-      "https://185.73.126.250:8100/store/4a88e3b4053676a5/Hranilische-2.9.73.apk"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.apk&commit=7d694205719947af2d18833f52e66bed6d2ce8f1"
      ]
     },
     {
@@ -396,8 +390,7 @@
      "from": "hranilishche_amd64.deb",
      "urls": [
       "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/hranilishche_amd64.deb",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.deb&commit=bac730aa56408f1329438f966fbae7001a702162",
-      "https://185.73.126.250:8100/store/11dbbf1038444ab5/Hranilische-2.9.73.deb"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.deb&commit=bac730aa56408f1329438f966fbae7001a702162"
      ]
     },
     {
@@ -454,8 +447,7 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/hdrezka_1.2.0_all-20270101-085220/hdrezka_1.2.0_all.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=HDRezka-1.2.0.apk&commit=5d48b9953f4b3cda3884873f0aefddfbb4b34549",
-      "https://185.73.126.250:8100/store/7883dc0e4dd15e72/HDRezka-1.2.0.apk"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=HDRezka-1.2.0.apk&commit=5d48b9953f4b3cda3884873f0aefddfbb4b34549"
      ]
     }
    ]
