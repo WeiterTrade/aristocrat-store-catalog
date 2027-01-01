@@ -1,7 +1,7 @@
 // Папка магазина на своём сервере: раздаёт файлы, сама забирает новые и принимает программы, которые лежат только здесь.
 // Один файл без зависимостей, нужен Node.js 22 или новее. На Windows всё ставит server/install.ps1.
 //   node server.mjs <папка данных>             работать
-//   node server.mjs <папка данных> --password  записать пароль страницы /manage/ (пароль приходит на вход)
+//   node server.mjs <папка данных> --password  записать пароль страницы /manage/ (из STORE_SECRET или со входа)
 //   node server.mjs <папка данных> --address   напечатать адрес из сертификата
 //   node server.mjs <папка данных> --once      один раз забрать файлы и выйти
 // В папке данных: settings.json { port, base, certs, password } и www (то, что видно снаружи).
@@ -235,7 +235,7 @@ async function run() {
 }
 
 if (command === '--password') {
-  const password = readFileSync(0, 'utf8').replace(/^\uFEFF/, '').replace(/\r?\n$/, '')
+  const password = process.env.STORE_SECRET ?? readFileSync(0, 'utf8').replace(/\r?\n$/, '')
   if (password.length < 10) { console.error('Пароль короче 10 знаков'); process.exit(1) }
   const salt = randomBytes(16).toString('hex')
   writeFileSync(settingsFile, JSON.stringify({ ...settings, password: `${salt}:${hashOf(password, salt).toString('hex')}` }, null, 1))

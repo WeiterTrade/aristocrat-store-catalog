@@ -52,8 +52,9 @@
         if ($first.Length -lt 10) { if ($env:STORE_PASSWORD) { throw 'Короткий пароль' }; Say 'Слишком короткий, нужно не меньше 10 знаков.' 'Yellow'; continue }
         break
       }
-      $OutputEncoding = New-Object Text.UTF8Encoding $false
-      $first | & $node $script $data --password; Run 'запись пароля'
+      # Через переменную окружения, а не по конвейеру: PowerShell 5.1 портит там русские буквы.
+      $env:STORE_SECRET = $first
+      try { & $node $script $data --password; Run 'запись пароля' } finally { Remove-Item Env:STORE_SECRET }
       $first = $second = $null
     } else { Say '3/5 Пароль остался прежним' }
 
