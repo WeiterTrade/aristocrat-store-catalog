@@ -23,12 +23,14 @@ class Places(http.server.BaseHTTPRequestHandler):
         s, path = self.server, self.path
         if path.startswith('/gh/') and path[4:] in s.github:
             return self.answer(s.github[path[4:]])
-        if path.startswith('/dl/'):
-            return self.answer(next((f['data'] for f in s.files if f['uuid'] == path[4:]), b''), 200 if not s.closed else 403)
+        if path.startswith('/project/me/files/release/r1/'):
+            return self.answer(next((f['data'] for f in s.files if f['uuid'] == path.split('/')[6]), b''), 200 if not s.closed else 403)
         if path.startswith('/srv/') and (s.folder / path[5:]).is_file():
             return self.answer((s.folder / path[5:]).read_bytes())
         if path == '/project/me/files/release' and self.headers['Authorization'] == 'token secret':
             return self.answer({'_embedded': {'releaseTagModelList': [s.release()] if s.made else []}, 'page': {}})
+        if path in s.packages:
+            return self.answer(s.packages[path])
         if path == '/project/me/files/tag':
             return self.answer({'_embedded': {'tagList': [{'name': t} for t in s.tags]}})
         if path == '/project/me/files/branch/default' and not s.empty:
@@ -48,9 +50,15 @@ class Places(http.server.BaseHTTPRequestHandler):
         if self.path.endswith('/file'):
             head, data = body.split(b'\r\n\r\n', 1)
             data = data.rsplit(b'\r\n--', 1)[0]
+            if b'.exe"' in head:
+                return self.answer({'type': 'HttpMediaTypeNotSupportedException'}, 415)
             s.files.append({'uuid': f'u{len(s.files)}-{sha(data)[:4]}', 'name': re.search(rb'filename="([^"]+)"', head)[1].decode(), 'data': data})
         s.made = True
         self.answer(s.release())
+
+    def do_PUT(self):
+        self.server.packages[self.path] = self.rfile.read(int(self.headers['Content-Length']))
+        self.answer({}, 201)
 
     def do_DELETE(self):
         gone = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
@@ -63,8 +71,8 @@ class Mirror(unittest.TestCase):
         self.dir = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, self.dir)
         self.s = s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Places)
         self.base = f'http://127.0.0.1:{s.server_port}'
-        s.github, s.files, s.made, s.closed, s.tags, s.empty, s.folder = {'app-1.apk': b'one', 'site.zip': b'zip', 'free.apk': b'free'}, [], False, False, [], False, self.dir / 'www'
-        s.release = lambda: {'id': 'r1', 'title': mirror.RELEASE, 'attachmentFiles': [{'name': f['name'], 'uuid': f['uuid'], 'link': f"{self.base}/dl/{f['uuid']}", 'hashSha256': sha(f['data'])} for f in s.files]}
+        s.github, s.files, s.made, s.closed, s.packages, s.tags, s.empty, s.folder = {'app-1.apk': b'one', 'site.zip': b'zip', 'free.apk': b'free'}, [], False, False, {}, [], False, self.dir / 'www'
+        s.release = lambda: {'id': 'r1', 'title': mirror.RELEASE, 'attachmentFiles': [{'name': f['name'], 'uuid': f['uuid'], 'link': 'https://api.example/closed', 'hashSha256': sha(f['data'])} for f in s.files]}
         s.folder.mkdir()
         threading.Thread(target=s.serve_forever, daemon=True).start()
         self.addCleanup(s.server_close); self.addCleanup(s.shutdown)
@@ -78,7 +86,7 @@ class Mirror(unittest.TestCase):
         (self.dir / 'catalog.json').write_text(json.dumps({'apps': [{'id': 'a', 'icon': 'icons/a.png', 'packages': [package(name, data)]}, {'id': 'b', 'packages': [package('free.apk', b'free')]}]}))
 
     def run_mirror(self, token='secret'):
-        with mock.patch.object(mirror, 'HERE', self.dir), mock.patch.object(mirror, 'API', self.base), mock.patch.dict(os.environ, GITFLIC_TOKEN=token), mock.patch('builtins.print'):
+        with mock.patch.object(mirror, 'HERE', self.dir), mock.patch.object(mirror, 'API', self.base), mock.patch.object(mirror, 'SITE', self.base), mock.patch.object(mirror, 'REGISTRY', self.base + '/reg'), mock.patch.dict(os.environ, GITFLIC_TOKEN=token), mock.patch('builtins.print'):
             mirror.main()
         return json.loads((self.dir / 'mirrors.json').read_text())
 
@@ -111,6 +119,13 @@ class Mirror(unittest.TestCase):
         self.assertEqual(self.sync().returncode, 0); self.assertTrue(old.exists())  # три дня ещё лежит
         os.utime(old, (0, 0)); self.sync(); self.assertFalse(old.exists())
         self.assertEqual((www / sha(b'two!')[:16] / 'app-2.apk').read_bytes(), b'two!')
+
+    def test_exe_goes_to_packages(self):
+        self.s.github['setup.exe'] = b'exe'; self.app('setup.exe')
+        first = self.run_mirror()
+        self.assertEqual(first['files'][sha(b'exe')]['gitflic'], f"{self.base}/reg/project/me/files/package/-/generic/store/{sha(b'exe')[:16]}/setup.exe")
+        self.s.packages = dict.fromkeys(self.s.packages, b'again')  # второй раз не выгружает и не качает
+        self.assertEqual(self.run_mirror()['files'], first['files'])
 
     def test_bad_days(self):
         self.s.empty = True

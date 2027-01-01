@@ -12,6 +12,8 @@ from update import get
 
 HERE = Path(__file__).resolve().parent
 API = 'https://api.gitflic.ru'
+SITE = 'https://gitflic.ru'
+REGISTRY = 'https://registry.gitflic.ru'
 RELEASE = 'Файлы магазина'
 TAG = 'files'
 SAFE = r'[0-9A-Za-z_.+-]+'
@@ -36,6 +38,7 @@ class GitFlic:
     def __init__(self, project, token):
         if not re.fullmatch(r'[\w.-]+/[\w.-]+', project):
             raise ValueError('проект пишется так: имя/название')
+        self.name = project
         self.project, self.token = f'{API}/project/{project}', token
         self.base = f'{self.project}/release'
 
@@ -79,9 +82,26 @@ class GitFlic:
                               input=f'header = "Authorization: token {self.token}"\n', capture_output=True, text=True)
         if done.returncode:
             if 'MediaTypeNotSupported' in done.stdout:
-                raise OSError('GitFlic не принимает файлы такого вида')
+                raise WrongKind('GitFlic не принимает файлы такого вида')
             raise OSError(f'файл не принят (curl {done.returncode})')
         return json.loads(done.stdout)
+
+    def link(self, release, file):
+        """Адрес для людей. В ответе API стоит другой, он без ключа не открывается."""
+        return f"{SITE}/project/{self.name}/release/{release['id']}/{file['uuid']}/download"
+
+    def package(self, sha, path):
+        """EXE, DEB и RPM в релизы не берут, для них есть хранилище пакетов."""
+        url = f'{REGISTRY}/project/{self.name}/package/-/generic/store/{sha[:16]}/{path.name}'
+        done = subprocess.run(['curl', '-sS', '--fail', '-o', '/dev/null', '-m', '900', '-K', '-', '--upload-file', str(path), url],
+                              input=f'header = "Authorization: token {self.token}"\n', capture_output=True, text=True)
+        if done.returncode:
+            raise OSError(f'хранилище пакетов не приняло файл ({done.stderr.strip()[-60:]})')
+        return url
+
+
+class WrongKind(OSError):
+    pass
 
 
 def same_outside(url, sha):
@@ -101,15 +121,19 @@ def to_gitflic(service, wanted, before):
     copies, problems = {}, []
     for sha, (name, url, _) in wanted.items():
         try:
-            if sha not in files:
+            link = before.get(sha) if before.get(sha, '').startswith(REGISTRY) else None
+            if not link and sha not in files:
                 with tempfile.TemporaryDirectory() as folder:
                     path = Path(folder) / name
                     with open(path, 'wb') as out, get(url) as response:
                         if digest_of(response, out) != sha:
                             raise OSError('файл на GitHub не совпал с каталогом')
-                    release = service.upload(release, path)
+                    try:
+                        release = service.upload(release, path)
+                    except WrongKind:
+                        link = service.package(sha, path)
                 files = {f['hashSha256'].lower(): f for f in release.get('attachmentFiles') or [] if f.get('hashSha256')}
-            link = files[sha]['link']
+            link = link or service.link(release, files[sha])
             if before.get(sha) != link and not same_outside(link, sha):
                 raise OSError('копия скачивается с ошибкой')
             copies[sha] = link
