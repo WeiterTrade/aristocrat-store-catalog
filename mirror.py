@@ -369,7 +369,7 @@ def main():
     # Список для сервера: куда положить, сумма и адреса, откуда взять.
     lines = [' '.join([f'{sha[:16]}/{name}', sha, url, *filter(None, [places.get('gitflic', {}).get(sha)])]) for sha, (name, url, _) in wanted.items()]
     (HERE / 'files.txt').write_text('\n'.join(sorted(lines)) + '\n', 'utf8')
-    # Для страницы server/get.html, которая открывает общую ссылку с сайта.
+    # Для страницы get/index.html, которая открывает общую ссылку с сайта.
     links = {f['id']: {'name': f"{f['name']}, {f['label']}" if f.get('label') else f['name'], 'version': f['version'], 'file': f['file'], 'size': f['size'],
                        'urls': [f['url'], *[files[f['sha256']][k] for k in ('gitflic', 'server') if k in files[f['sha256']]]]} for f in site}
     (HERE / 'links.json').write_text(json.dumps(links, ensure_ascii=False, indent=1) + '\n', 'utf8')

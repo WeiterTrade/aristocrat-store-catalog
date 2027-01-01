@@ -12,7 +12,7 @@ $ErrorActionPreference = 'Stop'
 [IO.File]::WriteAllText("$certs\address.pem", (Get-Content c.pem -Raw) + (Get-Content k.pem -Raw))
 [IO.File]::WriteAllText("$certs\account.pem", 'x')
 # маленький каталог вместо настоящего
-Copy-Item -Recurse server site\server
+Copy-Item -Recurse server, get, tv site
 '{"apps":[]}' | Out-File -Encoding ascii site\catalog.json; '{}' | Out-File -Encoding ascii site\links.json; New-Item site\files.txt | Out-Null
 Start-Process python -ArgumentList '-m', 'http.server', '9000', '--bind', '127.0.0.1', '--directory', 'site' -WindowStyle Hidden
 Start-Sleep 2

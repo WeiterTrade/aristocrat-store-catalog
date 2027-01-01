@@ -84,7 +84,7 @@ class Mirror(unittest.TestCase):
     def sync(self):
         for n in ('files.txt', 'catalog.json', 'links.json'):
             self.s.github[n] = (self.dir / n).read_bytes()
-        self.s.github |= {'server/get.html': b'page', 'server/tv.html': b'tv', 'server/manage.html': b'manage', 'icons/a.png': b'icon'}
+        self.s.github |= {'get/index.html': b'page', 'tv/index.html': b'tv', 'server/manage.html': b'manage', 'icons/a.png': b'icon'}
         home = self.s.folder.parent
         (home / 'settings.json').write_text(json.dumps({'base': f'{self.base}/gh', 'spareGb': 0}))
         return subprocess.run(['node', str(HERE / 'server/server.mjs'), str(home), '--once'], capture_output=True, text=True)
@@ -100,7 +100,7 @@ class Mirror(unittest.TestCase):
         done = self.sync(); self.assertEqual((done.returncode, done.stderr), (0, ''))
         www = self.s.folder
         self.assertEqual(sorted(str(p.relative_to(www)) for p in www.rglob('*') if p.is_file()),
-                         sorted([f"{sha(b'one')[:16]}/Moya-1.apk", f"{sha(b'zip')[:16]}/site.zip", 'catalog.json', 'get/index.html', 'get/links.json', 'tv/index.html', 'manage/index.html', 'icons/a.png']))
+                         sorted([f"{sha(b'one')[:16]}/Moya-1.apk", f"{sha(b'zip')[:16]}/site.zip", 'catalog.json', 'get/index.html', 'links.json', 'tv/index.html', 'manage/index.html', 'icons/a.png']))
         second = self.run_mirror()
         self.assertEqual(second['problems'], {}); self.assertEqual(self.branch(), ['Moya-1.apk', 'site.zip'])
         self.assertEqual(second['files'][sha(b'one')]['gitflic'], first['files'][sha(b'one')]['gitflic'])

@@ -41,7 +41,7 @@ async function alive(url) {
 ;(async () => {
   let f
   try {
-    const all = await (await fetch('links.json', { cache: 'no-cache' })).json(), id = decodeURIComponent(location.search.slice(1).split('&')[0])
+    const all = await (await fetch('../links.json', { cache: 'no-cache' })).json(), id = decodeURIComponent(location.search.slice(1).split('&')[0])
     f = Object.hasOwn(all, id) ? all[id] : null
   } catch { $('say').textContent = 'Не получилось открыть список файлов. Обновите страницу.'; return }
   const urls = f?.urls.filter(u => u.startsWith('https://')) ?? []

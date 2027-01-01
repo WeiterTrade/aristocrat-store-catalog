@@ -59,7 +59,7 @@ const sumOf = async file => { const sum = createHash('sha256'); await pipeline(c
 
 async function sync() {
   const base = settings.base.replace(/\/+$/, ''), got = {}
-  for (const name of ['files.txt', 'catalog.json', 'links.json', 'server/get.html', 'server/tv.html', 'server/manage.html']) await load(`${base}/${name}`, got[name] = temporary())
+  for (const name of ['files.txt', 'catalog.json', 'links.json', 'get/index.html', 'tv/index.html', 'server/manage.html']) await load(`${base}/${name}`, got[name] = temporary())
   const catalog = JSON.parse(await readFile(got['catalog.json'], 'utf8'))
   JSON.parse(await readFile(got['links.json'], 'utf8'))
   let failed = 0
@@ -85,8 +85,8 @@ async function sync() {
     if (await exists(file) && (!iconSha256 || await sumOf(file) === iconSha256)) continue
     await load(`${base}/${icon}`, part).then(() => put(part, file)).catch(e => { log('Не скачалась', icon, e.message); failed++ })
   }
-  await put(got['server/get.html'], path.join(www, 'get/index.html')); await put(got['links.json'], path.join(www, 'get/links.json'))
-  await put(got['server/tv.html'], path.join(www, 'tv/index.html')); await put(got['server/manage.html'], path.join(www, 'manage/index.html'))
+  await put(got['get/index.html'], path.join(www, 'get/index.html')); await put(got['links.json'], path.join(www, 'links.json'))
+  await put(got['tv/index.html'], path.join(www, 'tv/index.html')); await put(got['server/manage.html'], path.join(www, 'manage/index.html'))
   await put(got['catalog.json'], path.join(www, 'catalog.json'))
   // Прежние версии убираем через три дня после того, как они пропали из списка.
   if (!failed) for (const name of await readdir(www)) {

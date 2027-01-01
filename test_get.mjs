@@ -9,7 +9,7 @@ await page.route('**/*', r => {
   const u = r.request().url(), n = urls.indexOf(u)
   if (n >= 0) { if (down.includes(n)) return r.abort(); if (r.request().method() === 'GET') got = n; return r.fulfill({ headers: { 'content-disposition': 'attachment; filename=a.zip' }, body: 'zip' }) }
   if (u.endsWith('links.json')) return r.fulfill({ json: { arhiv: { name: 'Мой архив', version: '1.4', size: 13002342, urls } } })
-  return r.fulfill({ contentType: 'text/html', body: readFileSync(new URL('server/get.html', import.meta.url)) })
+  return r.fulfill({ contentType: 'text/html', body: readFileSync(new URL('get/index.html', import.meta.url)) })
 })
 for (const [off, want] of [[[], 0], [[0], 1], [[0, 1], 2]]) {
   down = off

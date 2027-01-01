@@ -608,7 +608,7 @@ function siteList() {
     tell('Ссылка скопирована', 'good')
   })
   const link = (title, url) => el('div', { className: 'link' }, el('div', {}, title, el('code', {}, url.replace('https://', ''))), el('button', { onclick: copy(url), 'aria-label': `Скопировать: ${title}` }, 'Скопировать'))
-  const server = data.store.server?.replace(/\/+$/, '')
+  const server = data.store.server?.replace(/\/+$/, '') || new URL('.', location.href).href.slice(0, -1) // без сервера страница ссылок живёт рядом с панелью
   const direct = f => { const spare = copies.files[f.sha256] ?? {}; return [link('GitHub', f.url), spare.gitflic && link('GitFlic', spare.gitflic), spare.server && link('Сервер', spare.server)].filter(Boolean) }
   const facts = f => [f.version && `Версия ${f.version}`, megabytes(f.size), f.updated?.split('-').reverse().join('.')].filter(Boolean).join(', ')
   const erase = async (gone, title) => {
@@ -618,8 +618,8 @@ function siteList() {
   }
   /** Карточка программы: у каждой системы своя ссылка. */
   const program = files => el('section', { className: 'card' }, el('h2', {}, files[0].name), places(files.map(f => f.sha256)),
-    ...files.map(f => el('div', { style: 'margin-top:16px' }, server ? link(f.label, `${server}/get/?${f.id}`) : el('b', {}, f.label), el('small', {}, facts(f)),
-      el('details', { style: 'margin:0;padding:0;background:none', open: !server }, el('summary', {}, 'Прямые ссылки'), ...direct(f), el('small', {}, 'Ведут на эту версию. После выгрузки новой их надо заменить.'),
+    ...files.map(f => el('div', { style: 'margin-top:16px' }, link(f.label, `${server}/get/?${f.id}`), el('small', {}, facts(f)),
+      el('details', { style: 'margin:0;padding:0;background:none' }, el('summary', {}, 'Прямые ссылки'), ...direct(f), el('small', {}, 'Ведут на эту версию. После выгрузки новой их надо заменить.'),
         files.length > 1 && el('div', { className: 'tools' }, el('button', { className: 'bad', 'aria-label': `Удалить файл: ${f.label}`, onclick: attempt(async () => { if (confirm(`Удалить «${f.name}, ${f.label}»? Эта ссылка на сайте перестанет работать.`)) await erase([f], `${f.name}, ${f.label}`) }) }, 'Удалить этот файл'))))),
     el('div', { className: 'tools' }, el('button', { onclick: () => { tell(''); uploadGroup(files[0].group) } }, 'Новые файлы'),
       el('button', { onclick: attempt(async () => {
@@ -632,8 +632,8 @@ function siteList() {
     const spare = copies.files[f.sha256] ?? {}
     return el('section', { className: 'card' }, el('h2', {}, f.name), el('small', {}, [f.version && `Версия ${f.version}`, megabytes(f.size), f.updated?.split('-').reverse().join('.')].filter(Boolean).join(', ')),
       places([f.sha256]),
-      server && link('Общая ссылка', `${server}/get/?${f.id}`),
-      el('details', { style: 'margin:14px 0 0;padding:0;background:none', open: !server }, el('summary', {}, 'Прямые ссылки'),
+      link('Общая ссылка', `${server}/get/?${f.id}`),
+      el('details', { style: 'margin:14px 0 0;padding:0;background:none' }, el('summary', {}, 'Прямые ссылки'),
         link('GitHub', f.url), spare.gitflic && link('GitFlic', spare.gitflic), spare.server && link('Сервер', spare.server),
         el('small', {}, 'Ведут на эту версию. После выгрузки новой их надо заменить.')),
       el('div', { className: 'tools' }, el('button', { onclick: () => upload({ site: f }) }, 'Новая версия'),
@@ -649,7 +649,7 @@ function siteList() {
         }) }, 'Удалить')))
   })
   main.replaceChildren(tabs('site'), el('h1', {}, 'Файлы для сайта'),
-    el('p', {}, server ? 'Этих файлов нет в магазине. Ссылка сама выбирает, откуда скачать, и не меняется с новой версией. У программы своя ссылка на каждую систему.' : 'Этих файлов нет в магазине. Постоянные ссылки, которые не меняются с новой версией, появятся, когда в настройках будет адрес папки на сервере.'),
+    el('p', {}, 'Этих файлов нет в магазине. Ссылка сама выбирает, откуда скачать, и не меняется с новой версией. У программы своя ссылка на каждую систему.'),
     el('div', { className: 'tools', style: 'margin:0 0 18px' }, el('button', { className: 'main', onclick: () => { tell(''); uploadGroup() } }, 'Добавить программу'), el('button', { onclick: () => upload({ site: true }) }, 'Выгрузить файл')),
     ...(cards.length ? cards.filter(Boolean) : [el('p', {}, 'Пока ничего не выгружено.')]))
   scrollTo(0, 0)

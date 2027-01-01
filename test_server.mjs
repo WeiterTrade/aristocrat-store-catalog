@@ -15,7 +15,7 @@ const good = randomBytes(300_000), icon = randomBytes(500), id = sum(good).slice
 const files = http.createServer((q, r) => { const f = path.join(source, q.url); existsSync(f) ? r.end(readFileSync(f)) : r.writeHead(404).end() }).listen(0, '127.0.0.1')
 await new Promise(r => files.once('listening', r))
 const base = `http://127.0.0.1:${files.address().port}`
-for (const n of ['get', 'tv', 'manage']) copyFileSync(path.join(here, `server/${n}.html`), path.join(source, `server/${n}.html`))
+for (const n of ['get/index.html', 'tv/index.html', 'server/manage.html']) { mkdirSync(path.dirname(path.join(source, n)), { recursive: true }); copyFileSync(path.join(here, n), path.join(source, n)) }
 writeFileSync(path.join(source, 'good.apk'), good); writeFileSync(path.join(source, 'icons/a.png'), icon); writeFileSync(path.join(source, 'links.json'), '{}')
 writeFileSync(path.join(source, 'catalog.json'), JSON.stringify({ apps: [{ icon: 'icons/a.png', iconSha256: sum(icon) }, { icon: '../../x' }] }))
 const list = lines => writeFileSync(path.join(source, 'files.txt'), lines.join('\n') + '\n')
