@@ -12,16 +12,10 @@ jobs:
       - env:
           T: ${{ secrets.GITFLIC_TOKEN }}
         run: |
-          mkdir f && cd f && git init -q -b files && git config user.name store && git config user.email store@localhost
-          curl -sSfLo Hranilishche-2.9.73.apk https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/Hranilishche.apk
-          head -c 200000 /dev/urandom > proba.exe
-          git add -A && git commit -qm 'Файлы магазина'
-          T=$(printf %s "$T" | tr -d '[:space:]')
-          for user in token oauth2 aristocrat-inc; do
-            git config credential.helper "!f() { echo username=$user; echo \"password=\$T\"; }; f"; export T
-            GIT_TERMINAL_PROMPT=0 git push -q -f https://gitflic.ru/project/aristocrat-inc/store-files.git files > /dev/null 2> err && { echo "push ok: $user"; break; }
-            echo "push $user: $(tail -1 err | grep -oiE 'authentication failed|403|401|404|413|too large|denied|not found|could not read' | head -1)"
+          U=https://gitflic.ru/project/aristocrat-inc/store-files
+          git ls-remote $U.git | awk '{print $2}'
+          D=$(git ls-remote --symref $U.git HEAD | sed -n 's/^ref: refs.heads.\([^\t]*\).*/\1/p'); H=$(git ls-remote $U.git refs/heads/files | cut -f1); echo "default $D"
+          for q in "file=README.md" "file=README.md&branch=$D" "file=README.md&branchName=$D" "file=proba.exe&commit=$H" "file=proba.exe&commitHash=$H" "file=proba.exe&hash=$H" "file=proba.exe&ref=files" "file=proba.exe&branch=refs/heads/files" "file=proba.exe&revision=files"; do
+            echo "== $q"; curl -sSL -m 30 -D h -o o "$U/blob/raw?$q"; grep -iE '^(HTTP|content-disposition|content-type|content-length)' h
           done
-          for q in 'branchName=files' 'branch=files' 'commitId='$(git rev-parse HEAD); do for n in Hranilishche-2.9.73.apk proba.exe; do
-            echo "== $q $n"; curl -sSL -m 60 -D h -o o "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=$n&$q"; grep -iE '^(HTTP|content-disposition|content-type|accept-ranges|server):?' h; sha256sum o $n | cut -c1-16
-          done; done
+          curl -sSL -m 30 "$U/blob?file=proba.exe&branch=files" | grep -oE '(href|src)="[^"]*(raw|download)[^"]*"' | sort -u | head
