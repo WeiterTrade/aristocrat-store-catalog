@@ -37,7 +37,7 @@ def apk(path):
     except Exception as error:
         print(f'::warning::Иконку прочитать не вышло: {error}')
         icon = None
-    return {'name': label and label[1], 'version': passport['version'], 'id': passport['id'], 'abis': passport['abis'], 'icon': icon}
+    return {'name': label and label[1], 'version': passport['version'], 'code': passport['code'], 'id': passport['id'], 'abis': passport['abis'], 'icon': icon}
 
 
 def apk_icon(path, files):

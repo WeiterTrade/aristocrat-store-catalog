@@ -53,6 +53,12 @@ class Intake(unittest.TestCase):
 
     race = None
 
+    def test_passport_keeps_version_code(self):
+        # Без номера сборки новая версия магазина казалась старше выложенной.
+        known = {'id': 'x.y', 'code': 105, 'version': '0.1.5', 'abis': []}
+        with mock.patch.object(passport, 'read_apk', lambda p: known), mock.patch.object(passport, 'run', lambda *a, **k: ''), mock.patch.object(passport, 'aapt', lambda: 'aapt'):
+            self.assertEqual(passport.read('a.apk', 'a.apk')['code'], 105)
+
     def test_store_itself(self):
         calls, have = [], {'id': 1, 'assets': []}
         def github(method, url, body=None, kind=''):
