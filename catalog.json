@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T17:11:12Z",
+ "updated": "2027-01-01T17:12:53Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -7,6 +7,7 @@
    "https://raw.githubusercontent.com/WeiterTrade/aristocrat-store-catalog/main/catalog.json"
   ],
   "server": "https://185.73.126.250:8100/store",
+  "tvCode": "3356965",
   "app": {
    "id": "aristocrat-store",
    "name": "Aristocrat Store",
