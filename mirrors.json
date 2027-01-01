@@ -29,10 +29,12 @@
    "server": "https://185.73.126.250:8100/store/7ba48e2cbf935fe8/Aristocrat-NET-0.11.0.184.exe"
   },
   "91b9c6a38ba16c782ba4219fcf8e6db3549dd2d9c0d6223f64e832889092ab92": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.deb&commit=98f689d23256f8e3602aa5e8dcbe7e7933db2701"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.deb&commit=98f689d23256f8e3602aa5e8dcbe7e7933db2701",
+   "server": "https://185.73.126.250:8100/store/91b9c6a38ba16c78/Aristocrat-NET-0.11.0.184-x86_64.deb"
   },
   "11c18501034cdead89b6b6fae677572c43c55cc067f488b0efcfad8c9c5db585": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1",
+   "server": "https://185.73.126.250:8100/store/11c18501034cdead/Aristocrat-NET-0.11.0.184-x86_64.rpm"
   },
   "f58f88b80f853569e474c943320aafdd5ed251d4c0f58c3afab670c397d29c9f": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/71aa12b2-cfd5-4870-9714-e59fc745b0b3/download",
@@ -55,32 +57,54 @@
    "server": "https://185.73.126.250:8100/store/325d05a048902220/Hranilische-2.9.73.exe"
   },
   "11dbbf1038444ab52eb03b629da2313e3fa3858978fa7ecf7af8f835a95729a4": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.deb&commit=bac730aa56408f1329438f966fbae7001a702162"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.deb&commit=bac730aa56408f1329438f966fbae7001a702162",
+   "server": "https://185.73.126.250:8100/store/11dbbf1038444ab5/Hranilische-2.9.73-x86_64.deb"
   },
   "9e21c47e9b625f6f978805a41adcd308791c587972fee0f040daf1d7fa73be3d": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.rpm&commit=06fefc564e77025a36c14d14bb024aa465d5a9d7"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.rpm&commit=06fefc564e77025a36c14d14bb024aa465d5a9d7",
+   "server": "https://185.73.126.250:8100/store/9e21c47e9b625f6f/Hranilische-2.9.73-x86_64.rpm"
   },
   "7883dc0e4dd15e726994e10f75c066b061241a3a8ef7192f5caf6595ba897442": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=HDRezka-1.2.0.apk&commit=5d48b9953f4b3cda3884873f0aefddfbb4b34549",
    "server": "https://185.73.126.250:8100/store/7883dc0e4dd15e72/HDRezka-1.2.0.apk"
   },
-  "b4913faa9c5891fb584a122542905a9fe013f720cb7be81e8af8a7e4b988973f": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.5.apk&commit=55bbde771f07d7c879aaa53618f6f8a79d0229ff",
-   "server": "https://185.73.126.250:8100/store/b4913faa9c5891fb/Aristocrat-Store-0.1.5.apk"
+  "a43952f87ad400b92dbb6fac43cc7325977d6af12d59dba72ee03d6c0557b8e8": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.13.0.apk&commit=66f0767d35295be8fe0b516afc1c3d3a6d3a63ca"
+  },
+  "5d749f3b502b439e10bc843d4474c5d9aca88970e0b3c2a20b1c6bda4ea718c3": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-arm64.exe&commit=9579b377cbcd5f1b549f4102af8e266cb21e2521"
+  },
+  "f46e3d4dcd631eed674c79308b0f3de0c688bf6f51ebb5c2ac8ee4927af89484": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-arm64.deb&commit=6724a88ff66a0b39635288be5c93e2cf1b459fcf"
+  },
+  "d37d5f4b5206d2fcdaa4bdb23f2d59099407259267c743c0b6a93c87b9a70b4b": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-x86_64.deb&commit=bcd32263159de1f32162eb1db08508900123e4e9"
+  },
+  "3676727501a03e541a541959d65c9de25ec0c47c3163454b34da0adea082fca4": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.8.apk&commit=b4aa4170c89ee26ab996604e254f2c0f517c0bd9"
   }
  },
  "problems": {
+  "gitflic": [
+   "Happ-4.8.17-x86_64.exe: больше 100 МБ, GitFlic такие не принимает",
+   "Happ-4.8.17-arm64.rpm: больше 100 МБ, GitFlic такие не принимает",
+   "Happ-4.8.17-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает"
+  ],
   "server": [
-   "Aristocrat-NET-0.11.0.184-x86_64.deb: сервер его ещё не забрал",
-   "Aristocrat-NET-0.11.0.184-x86_64.rpm: сервер его ещё не забрал",
-   "Hranilische-2.9.73-x86_64.deb: сервер его ещё не забрал",
-   "Hranilische-2.9.73-x86_64.rpm: сервер его ещё не забрал"
+   "Happ-4.13.0.apk: сервер его ещё не забрал",
+   "Happ-4.8.17-arm64.exe: сервер его ещё не забрал",
+   "Happ-4.8.17-x86_64.exe: сервер его ещё не забрал",
+   "Happ-4.8.17-arm64.deb: сервер его ещё не забрал",
+   "Happ-4.8.17-arm64.rpm: сервер его ещё не забрал",
+   "Happ-4.8.17-x86_64.deb: сервер его ещё не забрал",
+   "Happ-4.8.17-x86_64.rpm: сервер его ещё не забрал",
+   "Aristocrat-Store-0.1.8.apk: сервер его ещё не забрал"
   ]
  },
  "unchecked": {},
  "gitflic": {
   "project": "aristocrat-inc/store-files",
-  "used": 655971889,
+  "used": 1323491145,
   "limit": 4294967296
  },
  "stored": {
@@ -190,6 +214,36 @@
    "name": "Aristocrat-Store-0.1.5.apk",
    "url": "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.5_all-20270101-180640/aristocrat-store_0.1.5_all.apk",
    "size": 28084581,
+   "project": "aristocrat-inc/store-files"
+  },
+  "a43952f87ad400b92dbb6fac43cc7325977d6af12d59dba72ee03d6c0557b8e8": {
+   "name": "Happ-4.13.0.apk",
+   "url": "https://github.com/Happ-proxy/happ-android/releases/download/4.13.0/Happ.apk",
+   "size": 69536902,
+   "project": "aristocrat-inc/store-files"
+  },
+  "5d749f3b502b439e10bc843d4474c5d9aca88970e0b3c2a20b1c6bda4ea718c3": {
+   "name": "Happ-4.8.17-arm64.exe",
+   "url": "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/setup-Happ.arm64.exe",
+   "size": 92653888,
+   "project": "aristocrat-inc/store-files"
+  },
+  "f46e3d4dcd631eed674c79308b0f3de0c688bf6f51ebb5c2ac8ee4927af89484": {
+   "name": "Happ-4.8.17-arm64.deb",
+   "url": "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.linux.arm64.deb",
+   "size": 81106366,
+   "project": "aristocrat-inc/store-files"
+  },
+  "d37d5f4b5206d2fcdaa4bdb23f2d59099407259267c743c0b6a93c87b9a70b4b": {
+   "name": "Happ-4.8.17-x86_64.deb",
+   "url": "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.linux.x64.deb",
+   "size": 85977616,
+   "project": "aristocrat-inc/store-files"
+  },
+  "3676727501a03e541a541959d65c9de25ec0c47c3163454b34da0adea082fca4": {
+   "name": "Aristocrat-Store-0.1.8.apk",
+   "url": "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.8_all-20270101-191334/aristocrat-store_0.1.8_all.apk",
+   "size": 29002165,
    "project": "aristocrat-inc/store-files"
   }
  }

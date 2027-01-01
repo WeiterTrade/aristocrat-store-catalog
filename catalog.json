@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:13:51Z",
+ "updated": "2027-01-01T19:15:30Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -31,12 +31,13 @@
      "from": "aristocrat-store_*_all.apk",
      "format": "apk",
      "size": 29002165,
-     "urls": [
-      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.8_all-20270101-191334/aristocrat-store_0.1.8_all.apk"
-     ],
      "madeFor": [
       "tv",
       "phone"
+     ],
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.8_all-20270101-191334/aristocrat-store_0.1.8_all.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.8.apk&commit=b4aa4170c89ee26ab996604e254f2c0f517c0bd9"
      ]
     }
    ]
@@ -213,7 +214,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/obhod_0.11.0.184-1_amd64.deb",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.deb&commit=98f689d23256f8e3602aa5e8dcbe7e7933db2701"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.deb&commit=98f689d23256f8e3602aa5e8dcbe7e7933db2701",
+      "https://185.73.126.250:8100/store/91b9c6a38ba16c78/Aristocrat-NET-0.11.0.184-x86_64.deb"
      ]
     },
     {
@@ -229,7 +231,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/obhod-0.11.0.184-1.x86_64.rpm",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1",
+      "https://185.73.126.250:8100/store/11c18501034cdead/Aristocrat-NET-0.11.0.184-x86_64.rpm"
      ]
     }
    ]
@@ -407,7 +410,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/hranilishche_amd64.deb",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.deb&commit=bac730aa56408f1329438f966fbae7001a702162"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.deb&commit=bac730aa56408f1329438f966fbae7001a702162",
+      "https://185.73.126.250:8100/store/11dbbf1038444ab5/Hranilische-2.9.73-x86_64.deb"
      ]
     },
     {
@@ -423,7 +427,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/hranilishche.x86_64.rpm",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.rpm&commit=06fefc564e77025a36c14d14bb024aa465d5a9d7"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.rpm&commit=06fefc564e77025a36c14d14bb024aa465d5a9d7",
+      "https://185.73.126.250:8100/store/9e21c47e9b625f6f/Hranilische-2.9.73-x86_64.rpm"
      ]
     }
    ]
@@ -501,12 +506,13 @@
      "from": "Happ.apk",
      "format": "apk",
      "size": 69536902,
-     "urls": [
-      "https://github.com/Happ-proxy/happ-android/releases/download/4.13.0/Happ.apk"
-     ],
      "madeFor": [
       "tv",
       "phone"
+     ],
+     "urls": [
+      "https://github.com/Happ-proxy/happ-android/releases/download/4.13.0/Happ.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.13.0.apk&commit=66f0767d35295be8fe0b516afc1c3d3a6d3a63ca"
      ]
     },
     {
@@ -520,7 +526,8 @@
       "arm64"
      ],
      "urls": [
-      "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/setup-Happ.arm64.exe"
+      "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/setup-Happ.arm64.exe",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-arm64.exe&commit=9579b377cbcd5f1b549f4102af8e266cb21e2521"
      ]
     },
     {
@@ -549,7 +556,8 @@
       "arm64"
      ],
      "urls": [
-      "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.linux.arm64.deb"
+      "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.linux.arm64.deb",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-arm64.deb&commit=6724a88ff66a0b39635288be5c93e2cf1b459fcf"
      ]
     },
     {
@@ -579,7 +587,8 @@
       "x86_64"
      ],
      "urls": [
-      "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.linux.x64.deb"
+      "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.linux.x64.deb",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-x86_64.deb&commit=bcd32263159de1f32162eb1db08508900123e4e9"
      ]
     },
     {
