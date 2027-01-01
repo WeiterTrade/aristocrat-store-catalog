@@ -1,1 +1,11 @@
-{}
+{
+ "proba": {
+  "name": "Проба",
+  "version": "0.11.0.184",
+  "file": "proba.apk",
+  "size": 21394664,
+  "urls": [
+   "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/proba-20270101-063821/proba.apk"
+  ]
+ }
+}
