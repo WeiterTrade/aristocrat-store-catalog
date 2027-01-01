@@ -5,7 +5,7 @@
       "https://raw.githubusercontent.com/WeiterTrade/aristocrat-store-catalog/main/catalog.json"
     ],
     "gitflic": "aristocrat-inc/store-files",
-    "server": ""
+    "server": "https://185.73.126.250:8100/store"
   },
   "apps": [
     {
