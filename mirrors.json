@@ -69,14 +69,11 @@
    "server": "https://185.73.126.250:8100/store/7883dc0e4dd15e72/HDRezka-1.2.0.apk"
   },
   "b4913faa9c5891fb584a122542905a9fe013f720cb7be81e8af8a7e4b988973f": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.5.apk&commit=55bbde771f07d7c879aaa53618f6f8a79d0229ff"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.5.apk&commit=55bbde771f07d7c879aaa53618f6f8a79d0229ff",
+   "server": "https://185.73.126.250:8100/store/b4913faa9c5891fb/Aristocrat-Store-0.1.5.apk"
   }
  },
- "problems": {
-  "server": [
-   "Aristocrat-Store-0.1.5.apk: сервер его ещё не забрал"
-  ]
- },
+ "problems": {},
  "unchecked": {},
  "gitflic": {
   "project": "aristocrat-inc/store-files",

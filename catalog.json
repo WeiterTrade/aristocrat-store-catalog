@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:07:57Z",
+ "updated": "2027-01-01T18:14:33Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -37,7 +37,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.5_all-20270101-180640/aristocrat-store_0.1.5_all.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.5.apk&commit=55bbde771f07d7c879aaa53618f6f8a79d0229ff"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.5.apk&commit=55bbde771f07d7c879aaa53618f6f8a79d0229ff",
+      "https://185.73.126.250:8100/store/b4913faa9c5891fb/Aristocrat-Store-0.1.5.apk"
      ]
     }
    ]
@@ -416,6 +417,8 @@
    "id": "hdrezka",
    "name": "HDRezka",
    "author": "Инкогнито",
+   "tagline": "Кино и сериалы в HD: удобный каталог, выбор озвучки и просмотр без лишних сложностей.",
+   "description": "HDRezka — это удобный клиент для просмотра фильмов, сериалов, мультфильмов и аниме. Приложение объединяет обширный каталог и современный видеоплеер, чтобы вы могли быстро находить нужный контент и смотреть его в комфортном качестве.",
    "icon": "icons/hdrezka-6b376846.png",
    "iconSha256": "219b30398146175c39b688dfd954cdd1698c3d54e72cba84affae8553ed42e8a",
    "foreign": true,
