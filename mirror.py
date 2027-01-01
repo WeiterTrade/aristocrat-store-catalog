@@ -38,8 +38,9 @@ class GitFlic:
             with urllib.request.urlopen(request, timeout=120) as response:
                 text = response.read()
         except urllib.error.HTTPError as error:
-            why = {401: 'ключ не подошёл', 403: 'у ключа не хватает прав', 404: 'нет такого проекта или ключ его не видит'}.get(error.code, 'GitFlic ответил ошибкой')
-            raise OSError(f"{why} ({error.code}, {method} {path or '/'}: {error.read()[:200].decode('utf8', 'replace').strip()})") from None
+            why = {401: 'ключ не подошёл', 403: 'у ключа не хватает прав', 404: 'нет такого проекта или ключ его не видит'}.get(error.code, f'GitFlic ответил ошибкой {error.code}')
+            step = {'GET': 'чтение релизов', 'DELETE': 'удаление старых файлов'}.get(method, 'создание релиза')
+            raise OSError(f'{step}: {why}') from None
         return json.loads(text) if text.strip() else {}
 
     def release(self):

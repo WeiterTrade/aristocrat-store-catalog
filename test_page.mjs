@@ -118,7 +118,8 @@ await press('Новая версия'); await pick('Moy-Arhiv-2.zip', Buffer.fro
 assert.equal(sent.at(-1).meta.site, 'moy-arhiv'); assert.equal(JSON.parse(files['site.json']).files.length, 1)
 await press('Удалить'); await said('Сохранено'); await page.getByText('Пока ничего').waitFor(); await page.waitForTimeout(100)
 assert.deepEqual(deleted.at(-1), 'releases/7')
-await press('Программы')
+files['mirrors.json'] = Buffer.from(JSON.stringify({ files: {}, problems: { gitflic: ['создание релиза: у ключа не хватает прав'] } }))
+await page.reload(); await page.getByText('GitFlic не принял файлы').waitFor(); assert.equal(await page.getByText('GitFlic: не скопировано').count(), 4); assert.equal(await page.getByText('GitFlic: ещё копируется').count(), 0); await shot('12-oshibka')
 // вручную
 await press('Добавить программу'); await page.getByLabel('Репозиторий').fill('autor/Radio'); await press('Найти программу'); await said('Проверьте и сохраните')
 await fill('Название', 'Пример программы'); await fill('Коротко', 'Программа другого автора'); await page.getByLabel('Чужая разработка').check()

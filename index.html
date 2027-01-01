@@ -37,7 +37,8 @@ small { display: block; color: var(--muted); font-size: 14px; margin-top: 4px }
 .tabs { display: flex; gap: 6px; align-items: center; margin: 0 0 22px; overflow-x: auto }
 .tabs img { flex: none } .tabs button { flex: 1 0 auto; padding: 0 6px; font-size: 15px }
 .tabs [aria-current] { background: #fff; color: #0b1226 }
-.where { color: var(--muted); font-size: 14px; margin: 10px 0 0 } .where b { font-weight: 600; color: var(--good) }
+.where { color: var(--muted); font-size: 14px; margin: 10px 0 0 } .where b { font-weight: 600; color: var(--good) } .where .fail { color: var(--bad) }
+.card .tools button { padding: 0 14px; flex: 1 0 auto }
 .link { display: flex; gap: 10px; align-items: center; margin-top: 10px }
 .link > div { flex: 1; min-width: 0; font-size: 15px } .link code { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 13px }
 .link button { flex: none; min-height: 44px; padding: 0 16px; font-size: 15px }
@@ -146,7 +147,9 @@ function places(sums) {
   for (const [name, title] of [['gitflic', 'GitFlic'], ['server', 'сервер']]) {
     if (!data.store[name]) continue
     const n = sums.filter(s => copies.files[s]?.[name]).length
-    line.append(', ', n === sums.length ? el('b', {}, title) : `${title}: ${n ? `${n} из ${sums.length}` : 'ещё копируется'}`)
+    // Сервер забирает файлы сам по расписанию, для него ожидание не ошибка.
+    const failed = name === 'gitflic' && copies.problems?.gitflic?.length
+    line.append(', ', n === sums.length ? el('b', {}, title) : failed ? el('span', { className: 'fail' }, `${title}: ${n ? `скопировано ${n} из ${sums.length}` : 'не скопировано'}`) : `${title}: ${n ? `${n} из ${sums.length}` : 'ещё копируется'}`)
   }
   return line
 }
@@ -200,13 +203,14 @@ function list() {
         el('button', { disabled: i === 0, 'aria-label': `Поднять: ${a.name}`, onclick: move(-1) }, 'Выше'),
         el('button', { disabled: i === data.apps.length - 1, 'aria-label': `Опустить: ${a.name}`, onclick: move(1) }, 'Ниже')))
   })
-  main.replaceChildren(
+  main.replaceChildren(...[
     tabs('apps'), el('h1', {}, 'Программы'),
     el('p', {}, 'Первая программа показана в магазине крупно.'),
+    copies.problems?.gitflic?.length > 0 && data.store.gitflic && el('div', { className: 'card' }, el('b', { style: 'color:var(--bad)' }, 'GitFlic не принял файлы'), el('small', {}, copies.problems.gitflic[0]), el('small', {}, 'Магазин пока качает их с GitHub.')),
     el('div', { className: 'tools', style: 'margin:0 0 18px' }, el('button', { className: 'main', onclick: add }, 'Добавить программу')),
     ...cards,
     el('div', { className: 'tools' },
-      el('button', { onclick: () => { delete localStorage.token; delete sessionStorage.token; key = ''; login() } }, 'Выйти')))
+      el('button', { onclick: () => { delete localStorage.token; delete sessionStorage.token; key = ''; login() } }, 'Выйти'))].filter(Boolean))
   scrollTo(0, 0)
 }
 
