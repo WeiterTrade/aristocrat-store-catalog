@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:12:06Z",
+ "updated": "2027-01-01T08:12:33Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -318,7 +318,8 @@
      "format": "apk",
      "size": 22569990,
      "urls": [
-      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/lift-team_0.2.52_all-20270101-081200/lift-team_0.2.52_all.apk"
+      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/lift-team_0.2.52_all-20270101-081200/lift-team_0.2.52_all.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/71aa12b2-cfd5-4870-9714-e59fc745b0b3/download"
      ]
     }
    ]
