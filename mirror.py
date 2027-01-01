@@ -5,7 +5,7 @@ GitFlic: файлы кладём сами, в один релиз проекта
 Сервер: он забирает файлы сам скриптом server/sync.sh по списку files.txt, ключа к нему здесь нет. Мы только проверяем, что файл уже там.
 В mirrors.json попадают лишь копии, которые действительно скачиваются без входа и совпадают с оригиналом.
 """
-import hashlib, json, os, re, subprocess, tempfile, urllib.error, urllib.request
+import hashlib, json, os, re, subprocess, tempfile, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 from update import get
@@ -78,14 +78,21 @@ class GitFlic:
         done = subprocess.run(['curl', '-sS', '--fail-with-body', '-m', '900', '-K', '-', '-F', f'files=@{path}', f"{self.base}/{release['id']}/file"],
                               input=f'header = "Authorization: token {self.token}"\n', capture_output=True, text=True)
         if done.returncode:
-            raise OSError(f'файл не принят ({(done.stdout or done.stderr).strip()[:200]})')
+            if 'MediaTypeNotSupported' in done.stdout:
+                raise OSError('GitFlic не принимает файлы такого вида')
+            raise OSError(f'файл не принят (curl {done.returncode})')
         return json.loads(done.stdout)
 
 
 def same_outside(url, sha):
     """Скачивает файл так же, как магазин: без ключа. Сверяет сумму."""
-    with get(url) as response:
-        return digest_of(response) == sha
+    try:
+        with get(url) as response:
+            return digest_of(response) == sha
+    except urllib.error.HTTPError as error:
+        # Кто именно отказал: сам GitFlic, его защита от роботов или хранилище, куда он перенаправил.
+        where = urllib.parse.urlsplit(error.url or url).hostname
+        raise OSError(f"копия есть, но без входа не скачивается ({where} ответил {error.code}, {error.headers.get('Server') or 'без подписи'})") from None
 
 
 def to_gitflic(service, wanted, before):
