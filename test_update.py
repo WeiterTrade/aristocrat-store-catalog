@@ -46,6 +46,29 @@ class Update(unittest.TestCase):
         self.assertEqual(self.build({}, r, first)[0], first)
         self.assertEqual(self.described, [])
 
+    def test_devices(self):
+        r = [release('1.0', '2026-01-01', [('tv.apk', 'a'), ('phone.apk', 'b')])]
+        kinds = {'a' * 64: ['tv'], 'b' * 64: ['phone']}
+        files = lambda *names: [{'os': 'android', 'file': n} for n in names]
+        def seen(packages, previous=None, **app):
+            source = {'store': {}, 'apps': [{'id': 'a', 'name': 'A', 'repo': 'o/r', 'packages': packages, **app}]}
+            read = lambda asset: {'sha256': asset['digest'][7:], 'devices': kinds[asset['digest'][7:]]}
+            with mock.patch.object(update, 'get', lambda *a, **k: io.StringIO(json.dumps(r))), mock.patch.object(update, 'describe', read):
+                made = update.build(source, previous or {})[0]
+            return [p['devices'] for p in made['apps'][0]['packages']], made
+        both, phone = files('tv.apk', 'phone.apk'), files('phone.apk')
+        self.assertEqual(seen(both)[0], [['tv'], ['phone']])
+        self.assertEqual(seen(both, devices=['tv', 'phone'])[0], [['tv'], ['phone']], 'у каждого устройства свой файл')
+        self.assertEqual(seen(both, devices=['phone'])[0], [['none'], ['phone']])
+        forced, made = seen(phone, devices=['tv', 'phone'])
+        self.assertEqual(forced, [['tv', 'phone']])
+        # галочки сняли: возвращается то, что написано в файле
+        self.assertEqual(seen(phone, made)[0], [['phone']])
+        # вышла новая версия, а решение человека осталось
+        r[:] = [release('2.0', '2026-02-02', [('phone.apk', 'c')])]; kinds['c' * 64] = ['phone']
+        again, made = seen(phone, made, devices=['tv'])
+        self.assertEqual((again, made['apps'][0]['packages'][0]['version']), ([['tv']], '2.0'))
+
     def test_pinned(self):
         first = self.build({'pinned': True}, [release('1.0', '2026-01-01', [('app-1.0.apk', 'a')])])[0]
         self.assertEqual(first['apps'][0]['packages'][0]['version'], '1.0')

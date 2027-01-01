@@ -32,6 +32,8 @@ small { display: block; color: var(--muted); font-size: 14px; margin-top: 4px }
 .row > div { flex: 1; min-width: 0 }
 .icon { width: 60px; height: 60px; border-radius: 13px; object-fit: contain; flex: none; background: var(--panel) }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px }
+fieldset { border: 1px solid var(--muted); border-radius: 14px; padding: 12px 16px; margin: 0 0 18px }
+legend { padding: 0 8px }
 .mark { display: inline-block; border: 1px solid var(--gold); color: var(--gold); border-radius: 12px; padding: 0 9px; font-size: 13px; margin: 4px 6px 0 0 }
 .mark.off { border-color: var(--muted); color: var(--muted) }
 .tabs { display: flex; gap: 6px; align-items: center; margin: 0 0 22px; overflow-x: auto }
@@ -252,6 +254,7 @@ function list() {
         a.countries?.length > 0 && el('span', { className: 'mark off' }, a.countries.join(', ')),
         a.pinned && el('span', { className: 'mark off' }, 'Без обновлений'),
         a.hidden && el('span', { className: 'mark off' }, 'Скрыта'))),
+      el('p', { className: 'where' }, 'Показывается: ', el('b', {}, shownOn(a))),
       a.mirror && places((catalog.apps.find(c => c.id === a.id)?.packages ?? []).map(p => p.sha256)),
       el('div', { className: 'tools' },
         el('button', { onclick: () => edit(i) }, 'Изменить'),
@@ -269,6 +272,17 @@ function list() {
   scrollTo(0, 0)
 }
 
+/** Для чего сделан APK: так написано в самом файле. null, если каталог его ещё не разобрал. */
+function madeFor(a) {
+  const files = (catalog.apps.find(c => c.id === a.id)?.packages ?? []).filter(p => p.os === 'android')
+  return files.length ? ['tv', 'phone'].filter(d => files.some(p => { const own = p.madeFor ?? p.devices ?? []; return !own.length || own.includes(d) })) : null
+}
+function shownOn(a) {
+  const has = os => a.packages?.some(p => p.os === os), on = has('android') ? a.devices ?? madeFor(a) : []
+  if (!on) return 'Android (устройства ещё определяются)'
+  return [on.includes('tv') && 'телевизор', on.includes('phone') && 'телефон', has('windows') && 'Windows', has('linux') && 'Linux'].filter(Boolean).join(', ') || 'нигде'
+}
+
 const WINDOWS = ['android', 'windows', 'linux'], TITLES = { android: 'Android и телевизор', windows: 'Windows', linux: 'Linux' }
 function edit(i, draft) {
   const fresh = i < 0, a = fresh ? { packages: [], ...draft } : data.apps[i]
@@ -276,6 +290,8 @@ function edit(i, draft) {
   const img = el('img', { className: 'icon', alt: 'Иконка' })
   picture(img, a.icon)
   let chosen
+  const made = madeFor(a), android = a.packages?.some(p => p.os === 'android'), on = a.devices ?? made ?? []
+  const words = made && ([made.includes('tv') && 'телевизор', made.includes('phone') && 'телефон'].filter(Boolean).join(' и ') || 'не указано')
   const file = el('input', { type: 'file', accept: 'image/png,image/webp,image/jpeg', onchange: () => { chosen = file.files[0]; if (chosen) { const r = new FileReader(); r.onload = () => { img.src = r.result }; r.readAsDataURL(chosen) } } })
   const form = el('form', {},
     el('h1', {}, fresh ? 'Новая программа' : a.name),
@@ -295,6 +311,10 @@ function edit(i, draft) {
     tick('Чужая разработка', 'foreign', a.foreign, 'В магазине появится заметная пометка, что программу сделали не вы.'),
     field('Автор', 'author', a.author, 'Кто сделал программу.'),
     el('label', {}, 'Иконка', el('div', { className: 'row', style: 'margin-top:8px' }, img, el('span', { className: 'pick' }, 'Выбрать картинку'), file), !a.icon && el('small', {}, 'Можно не выбирать: возьмём из файла программы.')),
+    android && made && el('fieldset', {}, el('legend', {}, 'Где показывать на Android'),
+      tick('Телевизор', 'tv', on.includes('tv')), tick('Телефон и планшет', 'phone', on.includes('phone')),
+      el('small', {}, `В файле программы указано: ${words}. Если это не так, поправьте галочки. При обновлении программы они останутся.`)),
+    !(android && made) && el('p', {}, 'Телевизор или телефон магазин определит сам по файлу программы, через пару минут здесь появятся галочки.'),
     field('Страны', 'countries', (a.countries || []).join(', '), 'Две буквы через запятую, например KZ, RU. Пусто: видна везде.', { autocapitalize: 'characters' }),
     tick('Скрыть из магазина', 'hidden', a.hidden),
     el('details', { open: fresh }, el('summary', {}, 'Откуда брать файлы'),
@@ -315,6 +335,13 @@ function edit(i, draft) {
     if (on('foreign') && !f('author')) throw new Error('Напишите, кто автор чужой программы')
     const packages = WINDOWS.flatMap(os => f(os).split('\n').map(s => s.trim()).filter(Boolean).map(file => ({ ...(a.packages || []).find(p => p.os === os && p.file === file), os, file })))
     if (!packages.length) throw new Error('Укажите хотя бы один файл')
+    let devices = a.devices
+    if (form.elements.tv) {
+      devices = ['tv', 'phone'].filter(on)
+      if (!devices.length && packages.every(p => p.os === 'android')) throw new Error('Отметьте телевизор или телефон. Чтобы убрать программу из магазина, есть «Скрыть из магазина».')
+      // Совпало с файлом: храним не решение человека, а «как в файле».
+      if (devices.join() === made.join()) devices = undefined
+    }
     const id = a.id || uniqueId(f('repo').split('/')[1])
     let icon = a.icon
     if (chosen) {
@@ -329,7 +356,7 @@ function edit(i, draft) {
     }
     const next = { ...a, id, name: f('name'), author: f('author'), tagline: f('tagline'), description: f('description'), icon,
       foreign: on('foreign') || undefined, countries: countries.length ? countries : undefined, hidden: on('hidden') || undefined,
-      repo: f('repo'), pinned: on('pinned') || undefined, mirror: on('mirror') || undefined, packages }
+      devices, repo: f('repo'), pinned: on('pinned') || undefined, mirror: on('mirror') || undefined, packages }
     await save(d => { fresh ? d.apps.push(next) : d.apps[i] = next }, `${fresh ? 'Новая программа' : 'Правка'}: ${next.name}`)
     list()
   })

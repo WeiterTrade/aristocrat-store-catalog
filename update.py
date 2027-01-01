@@ -49,6 +49,8 @@ def read_apk(path):
     abis = sorted(set(re.findall(r"'([^']+)'", ' '.join(m[1] for m in (native, extra) if m))) & ABIS)
     sdk = re.search(r"^(?:sdkVersion|minSdkVersion):'(\d+)'", text, re.M)
     devices = [kind for kind, line in (('tv', 'leanback-launchable-activity'), ('phone', 'launchable-activity')) if re.search(rf'^{line}', text, re.M)]
+    if re.search(r"^\s*uses-feature: name='android.software.leanback'", text, re.M):
+        devices = ['tv']  # автор прямо написал: только для телевизора
     return {'id': head[1], 'code': int(head[2] or 0), 'version': head[3], 'minSdk': int(sdk[1]) if sdk else 0, 'abis': abis, 'devices': devices}
 
 
@@ -98,9 +100,25 @@ def package(app, want, releases, known, mirrors):
     else:
         made = {'version': version_of(release, asset['name']), **describe(asset)}
     made = {**made, 'os': want['os'], 'from': want['file'], 'format': asset['name'].rsplit('.', 1)[-1].lower(), 'size': asset['size']}
-    # Устройства и архитектуру программа узнаёт сама, но в apps.json их можно задать вручную.
-    made.update({k: want[k] for k in ('devices', 'abis') if want.get(k)})
+    # Архитектуру программа узнаёт сама, но в apps.json её можно задать вручную.
+    if want.get('abis'):
+        made['abis'] = want['abis']
     return {**made, 'urls': [url, *spare(app, made['sha256'], mirrors)]}
+
+
+def choose_devices(app, packages):
+    """Телевизор или телефон. В madeFor то, что написано в самом файле, в devices то, что видит магазин.
+
+    Галочки со страницы управления (app['devices']) главнее файла и при обновлениях остаются.
+    Отдельные файлы для телевизора и телефона при этом не путаются: чужой файл устройство получит, только если своего нет.
+    """
+    android = [p for p in packages if p['os'] == 'android']
+    for p in android:
+        p.setdefault('madeFor', p.get('devices', []))
+    known = {d for p in android for d in p['madeFor']}
+    for p in android:
+        fits = [d for d in ('tv', 'phone') if d in app['devices'] and (d in p['madeFor'] or d not in known)] if 'devices' in app else p['madeFor']
+        p['devices'] = fits or (['none'] if 'devices' in app else [])  # пустой список для магазина значит «подходит всем»
 
 
 def build(source, previous, mirrors=None):
@@ -118,6 +136,11 @@ def build(source, previous, mirrors=None):
         return lists[repo]
 
     def one(app):
+        made = collect(app)
+        choose_devices(app, made['packages'])
+        return made
+
+    def collect(app):
         made = {k: app[k] for k in ('id', 'name', 'author', 'tagline', 'description', 'icon') if app.get(k)}
         if app.get('icon'):
             made['iconSha256'] = hashlib.sha256((HERE / app['icon']).read_bytes()).hexdigest()

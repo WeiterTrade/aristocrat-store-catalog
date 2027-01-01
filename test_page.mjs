@@ -93,6 +93,18 @@ await page.waitForTimeout(300); await shot('1-spisok')
 // порядок
 await page.getByRole('button', { name: 'Поднять: Aristocrat NET' }).click(); await said('Сохранено')
 assert.equal(apps()[0].id, 'net')
+// где показывать: по файлу, а правка человека главнее
+const card = name => page.locator('section.card', { has: page.getByRole('heading', { name, exact: true }) })
+const open = name => card(name).getByRole('button', { name: 'Изменить' }).click()
+assert.match(await card('Хранилище').innerText(), /Показывается: телефон, Windows, Linux/)
+await open('Хранилище'); await page.getByLabel('Описание').waitFor()
+await page.getByText('Где показывать на Android').scrollIntoViewIfNeeded(); await shot('14-ustroystva')
+assert.ok(!await page.getByLabel('Телевизор', { exact: true }).isChecked()); assert.ok(await page.getByLabel('Телефон и планшет').isChecked())
+await page.getByLabel('Телевизор', { exact: true }).check(); await page.getByRole('button', { name: 'Сохранить' }).click(); await said('Сохранено')
+assert.deepEqual(apps().find(a => a.id === 'hranilishche').devices, ['tv', 'phone'])
+assert.match(await card('Хранилище').innerText(), /телевизор, телефон/)
+await open('Хранилище'); await page.getByLabel('Телевизор', { exact: true }).uncheck(); await page.getByRole('button', { name: 'Сохранить' }).click(); await said('Сохранено')
+assert.equal(apps().find(a => a.id === 'hranilishche').devices, undefined)
 // новая чужая программа
 const fill = (l, v) => page.getByLabel(l).first().fill(v)
 const press = name => page.getByRole('button', { name, exact: true }).click()
