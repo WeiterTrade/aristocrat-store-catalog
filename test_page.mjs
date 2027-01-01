@@ -3,7 +3,10 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-const shots = process.argv[2], files = { 'apps.json': readFileSync(new URL('apps.json', import.meta.url)) }
+const shots = process.argv[2], real = JSON.parse(readFileSync(new URL('apps.json', import.meta.url)))
+// Настоящий каталог меняется, поэтому для проверки берём из него четыре постоянные программы.
+const files = { 'apps.json': Buffer.from(JSON.stringify({ store: { ...real.store, gitflic: '', server: '' }, apps: ['library', 'net', 'tube', 'hranilishche'].map(id => real.apps.find(a => a.id === id)) })),
+  'site.json': Buffer.from('{"files":[]}'), 'mirrors.json': Buffer.from('{"files":{},"problems":{}}') }
 const puts = []
 let conflict = false
 const browser = await chromium.launch()
@@ -73,6 +76,19 @@ await page.getByLabel('Ключ GitHub').fill('bad'); await page.getByRole('butt
 await page.getByLabel('Ключ GitHub').fill('good'); await page.getByRole('button', { name: 'Войти' }).click()
 await page.getByRole('heading', { name: 'Программы' }).waitFor()
 assert.equal(await page.evaluate(() => localStorage.token ?? null), null, 'ключ не запоминаем без спроса')
+// вход по паролю: ключ в браузере только зашифрован
+await page.getByRole('button', { name: 'Настройки', exact: true }).click()
+await page.locator('[name=password]').fill('короткий-1'); await page.getByLabel('Ещё раз').fill('другой')
+await page.getByRole('button', { name: 'Задать пароль' }).click(); await said('не совпали')
+await page.getByLabel('Ещё раз').fill('короткий-1'); await page.getByRole('button', { name: 'Задать пароль' }).click(); await said('по паролю')
+const kept = await page.evaluate(() => JSON.stringify(localStorage))
+assert.ok(!kept.includes('good') && !kept.includes('короткий') && kept.includes('sealed'))
+await page.getByRole('button', { name: 'Программы', exact: true }).click(); await page.getByRole('button', { name: 'Выйти' }).click()
+await page.evaluate(() => { document.getElementById('say').hidden = true }); await shot('13-parol')
+await page.getByLabel('Пароль').fill('не тот пароль'); await page.getByRole('button', { name: 'Войти' }).click(); await said('не подошёл')
+await page.getByLabel('Пароль').fill('короткий-1'); await page.getByRole('button', { name: 'Войти' }).click()
+await page.getByRole('heading', { name: 'Программы' }).waitFor()
+await page.evaluate(() => { localStorage.removeItem('sealed') })
 await page.waitForTimeout(300); await shot('1-spisok')
 // порядок
 await page.getByRole('button', { name: 'Поднять: Aristocrat NET' }).click(); await said('Сохранено')

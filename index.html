@@ -162,23 +162,76 @@ function tabs(now) {
 const field = (label, name, value = '', hint, props = {}) => el('label', {}, label, el(props.long ? 'textarea' : 'input', { name, value, ...props }), hint && el('small', {}, hint))
 const tick = (label, name, checked, hint) => el('label', { className: 'tick' }, el('input', { type: 'checkbox', name, checked: !!checked }), el('span', {}, label, hint && el('small', {}, hint)))
 
+// ---- Вход по паролю ----
+// Ключ GitHub зашифрован паролем и лежит только в этом браузере. В репозиторий он не попадает: там его мог бы скачать и подбирать кто угодно.
+const b64 = bytes => toBase64(new Uint8Array(bytes)), unb64 = text => Uint8Array.from(atob(text), c => c.charCodeAt(0))
+async function lock(password, salt, rounds) {
+  const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveKey'])
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: rounds }, raw, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'])
+}
+async function seal(password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), rounds = 1000000
+  const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await lock(password, salt, rounds), new TextEncoder().encode(key))
+  localStorage.sealed = JSON.stringify({ rounds, salt: b64(salt), iv: b64(iv), data: b64(data) })
+  delete localStorage.token; sessionStorage.token = key
+  navigator.storage?.persist?.().catch(() => {})
+}
+async function unseal(password) {
+  const x = JSON.parse(localStorage.sealed)
+  try { return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(x.iv) }, await lock(password, unb64(x.salt), x.rounds), unb64(x.data))) } catch { throw new Error('Пароль не подошёл') }
+}
+const checkPassword = (a, b) => { if (a.length < 8) throw new Error('Пароль короче 8 знаков'); if (a !== b) throw new Error('Пароли не совпали') }
+const logo = () => el('img', { src: document.querySelector('link[rel=icon]').href, alt: '', width: 96, height: 96, style: 'display:block;margin:12px 0 18px' })
+
+function enter(error) {
+  const form = el('form', {}, logo(), el('h1', {}, 'Aristocrat: управление'),
+    field('Пароль', 'password', '', null, { type: 'password', required: true, autocomplete: 'current-password' }),
+    el('div', { className: 'tools' }, el('button', { className: 'main' }, 'Войти'), el('button', { type: 'button', onclick: () => { tell(''); login() } }, 'Забыли пароль?')))
+  form.onsubmit = attempt(async () => {
+    tell('Проверяю пароль…')
+    key = await unseal(form.password.value)
+    await load()
+    sessionStorage.token = key
+    tell(''); list()
+  })
+  main.replaceChildren(form); form.password.focus()
+  if (error) tell(error, 'bad')
+}
+
+function passwordForm() {
+  const has = !!localStorage.sealed
+  const form = el('form', { className: 'card', style: 'margin-top:28px' }, el('h2', { style: 'margin-bottom:6px' }, 'Вход по паролю'),
+    el('p', {}, has ? 'Пароль на этом устройстве задан.' : 'Вместо длинного ключа. На каждом своём устройстве ключ нужен один раз, дальше только пароль.'),
+    field(has ? 'Новый пароль' : 'Пароль', 'password', '', 'Не короче 8 знаков.', { type: 'password', required: true, autocomplete: 'new-password' }),
+    field('Ещё раз', 'again', '', null, { type: 'password', required: true, autocomplete: 'new-password' }),
+    el('div', { className: 'tools' }, el('button', { className: 'main' }, has ? 'Сменить пароль' : 'Задать пароль'),
+      has && el('button', { type: 'button', className: 'bad', onclick: () => { delete localStorage.sealed; settings(); tell('Пароль убран. В следующий раз понадобится ключ.', 'good') } }, 'Убрать пароль')))
+  form.onsubmit = attempt(async () => {
+    checkPassword(form.password.value, form.again.value)
+    tell('Сохраняю…'); await seal(form.password.value); settings(); tell('Готово. Теперь вход на этом устройстве по паролю.', 'good')
+  })
+  return form
+}
+
 function login(error) {
   const form = el('form', {},
-    el('img', { src: document.querySelector('link[rel=icon]').href, alt: '', width: 96, height: 96, style: 'display:block;margin:12px 0 18px' }),
-    el('h1', {}, 'Aristocrat: управление'),
-    el('p', {}, 'Нужен ваш ключ GitHub. Он останется только в этом браузере.'),
+    logo(), el('h1', {}, 'Aristocrat: управление'),
+    el('p', {}, 'Первый вход на этом устройстве: нужен ваш ключ GitHub. Он останется только в этом браузере.'),
     field('Репозиторий каталога', 'repo', localStorage.repo || guess, null, { required: true, autocapitalize: 'off', spellcheck: false }),
     field('Ключ GitHub', 'key', '', 'Only select repositories: репозиторий каталога. Permissions: Contents, Read and write.', { type: 'password', required: true, autocomplete: 'current-password' }),
     el('p', {}, el('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener' }, 'Создать ключ на GitHub')),
-    tick('Запомнить на этом устройстве', 'keep', false, 'Включайте только на своём телефоне или компьютере.'),
+    field('Придумайте пароль', 'password', '', 'Не короче 8 знаков. Дальше будете входить по нему. На чужом устройстве оставьте пустым.', { type: 'password', autocomplete: 'new-password' }),
+    field('Пароль ещё раз', 'again', '', null, { type: 'password', autocomplete: 'new-password' }),
     el('div', { className: 'tools' }, el('button', { className: 'main' }, 'Войти')))
   form.onsubmit = attempt(async () => {
     repo = form.repo.value.trim(); key = form.key.value.trim()
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error('Репозиторий пишется так: имя/название')
+    if (form.password.value) checkPassword(form.password.value, form.again.value)
     tell('Проверяю ключ…')
     await load()
     localStorage.repo = repo
-    ;(form.keep.checked ? localStorage : sessionStorage).token = key
+    sessionStorage.token = key
+    if (form.password.value) await seal(form.password.value)
     tell(''); list()
   })
   main.replaceChildren(form)
@@ -212,7 +265,7 @@ function list() {
     el('div', { className: 'tools', style: 'margin:0 0 18px' }, el('button', { className: 'main', onclick: add }, 'Добавить программу')),
     ...cards,
     el('div', { className: 'tools' },
-      el('button', { onclick: () => { delete localStorage.token; delete sessionStorage.token; key = ''; login() } }, 'Выйти'))].filter(Boolean))
+      el('button', { onclick: () => { delete localStorage.token; delete sessionStorage.token; key = ''; start() } }, 'Выйти'))].filter(Boolean))
   scrollTo(0, 0)
 }
 
@@ -520,14 +573,16 @@ function settings() {
     await save(d => Object.assign(d.store, { tvCode: form.tvCode.value.trim() || undefined, notice: form.notice.value.trim(), catalogs: lines('catalogs'), gitflic: lines('gitflic')[0] ?? '', server: (lines('server')[0] ?? '').replace(/\/+$/, '') }), 'Настройки магазина')
     list()
   })
-  main.replaceChildren(form); scrollTo(0, 0)
+  main.replaceChildren(form, passwordForm()); scrollTo(0, 0)
 }
 
-;(async () => {
+async function start() {
   repo = localStorage.repo || guess; key = sessionStorage.token || localStorage.token
-  if (!key) return login()
-  try { await load(); list() } catch (error) { login(error.message) }
-})()
+  const ask = localStorage.sealed ? enter : login
+  if (!key) return ask()
+  try { await load(); list() } catch (error) { ask(error.message) }
+}
+start()
 </script>
 </body>
 </html>
