@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:12:33Z",
+ "updated": "2027-01-01T08:13:05Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -288,7 +288,7 @@
   },
   {
    "id": "lift-team",
-   "name": "Lift TEAM",
+   "name": "Lift",
    "author": "Lift",
    "icon": "icons/lift-team-6b375fd0.png",
    "iconSha256": "ae16e27d58e03aa89a9ee2c4879626fff775ef3cd005bc75e7424cbd7ba013c6",
