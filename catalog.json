@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:44:29Z",
+ "updated": "2027-01-01T19:46:31Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -528,7 +528,8 @@
      ],
      "urls": [
       "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/setup-Happ.arm64.exe",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-arm64.exe&commit=9579b377cbcd5f1b549f4102af8e266cb21e2521"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-arm64.exe&commit=9579b377cbcd5f1b549f4102af8e266cb21e2521",
+      "https://185.73.126.250:8100/store/5d749f3b502b439e/Happ-4.8.17-arm64.exe"
      ]
     },
     {
@@ -612,7 +613,7 @@
   },
   {
    "id": "video-converter",
-   "name": "Видеоконвертер",
+   "name": "Aristocrat Видеоконвертер",
    "author": "Aristocrat TEAM",
    "tagline": "Конвертация и восстановление видео",
    "description": "Переводит видео и аудио в любые форматы, обрезает, добавляет субтитры и водяной знак. Восстанавливает старые записи с кассет и DVD и увеличивает их до 1080p и 4K.",

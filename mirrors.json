@@ -72,7 +72,8 @@
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.13.0.apk&commit=66f0767d35295be8fe0b516afc1c3d3a6d3a63ca"
   },
   "5d749f3b502b439e10bc843d4474c5d9aca88970e0b3c2a20b1c6bda4ea718c3": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-arm64.exe&commit=9579b377cbcd5f1b549f4102af8e266cb21e2521"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-arm64.exe&commit=9579b377cbcd5f1b549f4102af8e266cb21e2521",
+   "server": "https://185.73.126.250:8100/store/5d749f3b502b439e/Happ-4.8.17-arm64.exe"
   },
   "f46e3d4dcd631eed674c79308b0f3de0c688bf6f51ebb5c2ac8ee4927af89484": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-arm64.deb&commit=6724a88ff66a0b39635288be5c93e2cf1b459fcf"
@@ -93,20 +94,19 @@
    "Happ-4.8.17-x86_64.exe: больше 100 МБ, GitFlic такие не принимает",
    "Happ-4.8.17-arm64.rpm: больше 100 МБ, GitFlic такие не принимает",
    "Happ-4.8.17-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает",
-   "Videokonverter-0.1.0.exe: больше 100 МБ, GitFlic такие не принимает",
-   "Videokonverter-0.1.0-x86_64.deb: больше 100 МБ, GitFlic такие не принимает",
-   "Videokonverter-0.1.0-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает"
+   "Aristocrat-Videokonverter-0.1.0.exe: больше 100 МБ, GitFlic такие не принимает",
+   "Aristocrat-Videokonverter-0.1.0-x86_64.deb: больше 100 МБ, GitFlic такие не принимает",
+   "Aristocrat-Videokonverter-0.1.0-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает"
   ],
   "server": [
    "Happ-4.13.0.apk: сервер его ещё не забрал",
-   "Happ-4.8.17-arm64.exe: сервер его ещё не забрал",
    "Happ-4.8.17-x86_64.exe: сервер его ещё не забрал",
    "Happ-4.8.17-arm64.deb: сервер его ещё не забрал",
    "Happ-4.8.17-arm64.rpm: сервер его ещё не забрал",
    "Happ-4.8.17-x86_64.deb: сервер его ещё не забрал",
-   "Videokonverter-0.1.0.exe: сервер его ещё не забрал",
-   "Videokonverter-0.1.0-x86_64.deb: сервер его ещё не забрал",
-   "Videokonverter-0.1.0-x86_64.rpm: сервер его ещё не забрал"
+   "Aristocrat-Videokonverter-0.1.0.exe: сервер его ещё не забрал",
+   "Aristocrat-Videokonverter-0.1.0-x86_64.deb: сервер его ещё не забрал",
+   "Aristocrat-Videokonverter-0.1.0-x86_64.rpm: сервер его ещё не забрал"
   ]
  },
  "unchecked": {},
