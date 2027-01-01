@@ -135,6 +135,26 @@
           "file": "hranilishche.x86_64.rpm"
         }
       ]
+    },
+    {
+      "id": "hdrezka",
+      "name": "HDRezka",
+      "author": "Инкогнито",
+      "tagline": "",
+      "description": "",
+      "repo": "WeiterTrade/aristocrat-store-catalog",
+      "mirror": false,
+      "packages": [
+        {
+          "os": "android",
+          "file": "hdrezka_*_all.apk"
+        }
+      ],
+      "foreign": true,
+      "countries": [
+        "KZ"
+      ],
+      "icon": "icons/hdrezka-6b376846.png"
     }
   ]
 }
