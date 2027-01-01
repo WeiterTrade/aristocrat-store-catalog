@@ -1,0 +1,29 @@
+name: Выгрузка
+
+on:
+  push:
+    branches: ['upload/**']
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  take:
+    name: Принять файл
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q python3-pil icoutils rpm aapt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - run: /usr/bin/python3 intake.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # Правка от имени Actions сама ничего не запускает, поэтому просим разложить копии сразу.
+      - run: gh workflow run update.yml --ref main -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

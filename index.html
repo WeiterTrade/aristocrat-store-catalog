@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/webp;base64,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">
+<title>Aristocrat: управление</title>
+<style>
+:root { color-scheme: dark; --page:#090f1f; --card:#131d38; --panel:#1e2c50; --gold:#e3bd6b; --soft:#d4dbee; --muted:#aab4d0; --bad:#ffa39a; --good:#9be3b0 }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--page); color: #fff; font: 17px/1.45 system-ui, sans-serif }
+main { max-width: 720px; margin: 0 auto; padding: 20px 16px 120px }
+h1 { font-size: 28px; color: var(--gold); margin: 8px 0 20px; font-weight: 600 }
+h2 { font-size: 21px; margin: 0 }
+p { color: var(--soft); margin: 0 0 14px }
+a { color: #a9c4ff }
+button { font: inherit; font-weight: 600; min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: var(--panel); color: #fff; cursor: pointer }
+button.main { background: var(--gold); color: #1a1406 }
+button.bad { color: var(--bad) }
+button:disabled { opacity: .5; cursor: default }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
+label { display: block; margin: 0 0 16px; color: var(--muted); font-size: 15px }
+input:not([type=checkbox], [type=file]), textarea { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; font: inherit; font-size: 17px; color: #fff; background: var(--panel); border: 1px solid #33406a; border-radius: 12px }
+textarea { min-height: 120px; resize: vertical }
+label.tick { display: flex; gap: 12px; align-items: flex-start; color: #fff; font-size: 17px; padding: 6px 0 }
+label.tick input { width: 24px; height: 24px; flex: none; accent-color: var(--gold) }
+small { display: block; color: var(--muted); font-size: 14px; margin-top: 4px }
+.card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 12px }
+.row { display: flex; align-items: center; gap: 14px }
+.row > div { flex: 1; min-width: 0 }
+.icon { width: 60px; height: 60px; border-radius: 13px; object-fit: contain; flex: none; background: var(--panel) }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px }
+.mark { display: inline-block; border: 1px solid var(--gold); color: var(--gold); border-radius: 12px; padding: 0 9px; font-size: 13px; margin: 4px 6px 0 0 }
+.mark.off { border-color: var(--muted); color: var(--muted) }
+.tabs { display: flex; gap: 6px; align-items: center; margin: 0 0 22px; overflow-x: auto }
+.tabs img { flex: none } .tabs button { flex: 1 0 auto; padding: 0 6px; font-size: 15px }
+.tabs [aria-current] { background: #fff; color: #0b1226 }
+.where { color: var(--muted); font-size: 14px; margin: 10px 0 0 } .where b { font-weight: 600; color: var(--good) }
+.link { display: flex; gap: 10px; align-items: center; margin-top: 10px }
+.link > div { flex: 1; min-width: 0; font-size: 15px } .link code { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 13px }
+.link button { flex: none; min-height: 44px; padding: 0 16px; font-size: 15px }
+.drop { display: block; margin: 0 0 18px; padding: 24px 16px; text-align: center; border: 2px dashed #43528a; border-radius: 18px; color: var(--muted) }
+.drop b { display: block; margin-top: 12px; color: #fff; font-weight: 600; overflow-wrap: anywhere }
+progress { display: block; width: 100%; height: 12px; margin: 14px 0; accent-color: var(--gold) }
+details { margin: 0 0 16px; background: var(--card); border-radius: 18px; padding: 4px 16px } summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 600 } summary::before { content: '+'; width: 24px; color: var(--gold) } details[open] summary::before { content: '–' }
+.pick { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 24px; background: var(--panel); color: #fff; font-weight: 600; font-size: 17px }
+input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0 }
+label:has(input[type=file]:focus-visible) .pick { outline: 3px solid #fff; outline-offset: 2px }
+#say { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); background: #0e1934; text-align: center }
+#say.bad { color: var(--bad) } #say.good { color: var(--good) }
+[hidden] { display: none !important }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<div id="say" role="status" hidden></div>
+<script>
+'use strict'
+// Страница хранит ключ только в этом браузере и отправляет его только на api.github.com.
+const main = document.getElementById('main'), say = document.getElementById('say')
+const guess = location.hostname.endsWith('.github.io') ? `${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}` : 'WeiterTrade/aristocrat-store-catalog'
+let repo, key, data, sha, site, siteSha, copies, catalog, icons = {}
+
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag)
+  for (const [k, v] of Object.entries(props)) k in e ? e[k] = v : e.setAttribute(k, v)
+  e.append(...kids.filter(k => k != null && k !== false))
+  return e
+}
+function tell(text, kind = '') {
+  say.hidden = !text; say.textContent = text; say.className = kind
+  clearTimeout(tell.timer)
+  if (kind === 'good') tell.timer = setTimeout(() => { say.hidden = true }, 5000)
+}
+const toText = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)))
+function toBase64(bytes) {
+  let s = ''
+  for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192))
+  return btoa(s)
+}
+/** Запрос к GitHub. Адрес от репозитория каталога, а если начинается с «/», то целиком. */
+async function github(path, options = {}) {
+  let r
+  try {
+    r = await fetch(`https://api.github.com/repos/${path[0] === '/' ? path.slice(1) : `${repo}/${path}`}`, { cache: 'no-store', ...options,
+      headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${key}` } })
+  } catch { throw new Error('GitHub не отвечает. Проверьте интернет.') }
+  if (r.ok) return r.status === 204 ? null : r.json()
+  throw Object.assign(new Error({
+    401: 'GitHub не принял ключ. Создайте новый.',
+    403: 'У ключа нет права Contents: Read and write.',
+    404: 'Нет такого репозитория или у ключа нет к нему доступа.',
+    409: 'Каталог только что изменили в другом месте. Обновите страницу и повторите правку.',
+    422: 'Каталог только что изменили в другом месте. Обновите страницу и повторите правку.',
+  }[r.status] ?? `Ошибка GitHub ${r.status}`), { status: r.status })
+}
+const api = (path, options) => github(`contents/${path}`, options)
+const put = (path, content, message, old) => api(path, { method: 'PUT', body: JSON.stringify({ message, content, ...(old && { sha: old }) }) })
+
+async function load() {
+  const maybe = (path, other) => api(path).then(f => [JSON.parse(toText(f.content)), f.sha], e => { if (e.status === 404) return [other]; throw e })
+  const file = await api('apps.json')
+  ;[[site, siteSha], [copies], [catalog]] = await Promise.all([maybe('site.json', { files: [] }), maybe('mirrors.json', { files: {}, problems: {} }), maybe('catalog.json', { apps: [] })])
+  data = JSON.parse(toText(file.content)); sha = file.sha
+}
+async function saveSite(change, message) {
+  tell('Сохраняю…')
+  const next = structuredClone(site)
+  change(next)
+  const done = await put('site.json', toBase64(new TextEncoder().encode(JSON.stringify(next, null, 2) + '\n')), message, siteSha)
+  site = next; siteSha = done.content.sha
+  tell('Сохранено', 'good')
+}
+/** Правит свежую копию и сохраняет. Если не вышло, на экране остаётся прежнее. */
+async function save(change, message) {
+  tell('Сохраняю…')
+  const next = structuredClone(data)
+  change(next)
+  const done = await put('apps.json', toBase64(new TextEncoder().encode(JSON.stringify(next, null, 2) + '\n')), message, sha)
+  data = next; sha = done.content.sha
+  tell('Сохранено. В магазине появится через несколько минут.', 'good')
+}
+const attempt = fn => async e => {
+  e?.preventDefault?.()
+  const b = e?.submitter ?? e?.currentTarget
+  if (b) b.disabled = true
+  try { await fn() } catch (error) { tell(error.message, 'bad') } finally { if (b) b.disabled = false }
+}
+async function picture(img, path) {
+  if (!path) return
+  try {
+    if (!icons[path]) {
+      const f = await api(path)
+      const type = path.endsWith('.webp') ? 'image/webp' : path.endsWith('.jpg') ? 'image/jpeg' : 'image/png'
+      icons[path] = `data:${type};base64,${f.content.replace(/\s/g, '')}`
+    }
+    img.src = icons[path]
+  } catch { /* без картинки тоже можно работать */ }
+}
+/** В каких местах уже лежат файлы с такими суммами. */
+function places(sums) {
+  if (!sums.length) return null
+  const line = el('p', { className: 'where' }, 'Лежит: ', el('b', {}, 'GitHub'))
+  for (const [name, title] of [['gitflic', 'GitFlic'], ['server', 'сервер']]) {
+    if (!data.store[name]) continue
+    const n = sums.filter(s => copies.files[s]?.[name]).length
+    line.append(', ', n === sums.length ? el('b', {}, title) : `${title}: ${n ? `${n} из ${sums.length}` : 'ещё копируется'}`)
+  }
+  return line
+}
+function tabs(now) {
+  const one = (name, title, go) => el('button', { type: 'button', onclick: () => { tell(''); go() }, ...(name === now && { 'aria-current': 'page' }) }, title)
+  return el('nav', { className: 'tabs' }, el('img', { src: document.querySelector('link[rel=icon]').href, alt: '', width: 40, height: 40 }), one('apps', 'Программы', list), one('site', 'Для сайта', siteList), one('settings', 'Настройки', settings))
+}
+const field = (label, name, value = '', hint, props = {}) => el('label', {}, label, el(props.long ? 'textarea' : 'input', { name, value, ...props }), hint && el('small', {}, hint))
+const tick = (label, name, checked, hint) => el('label', { className: 'tick' }, el('input', { type: 'checkbox', name, checked: !!checked }), el('span', {}, label, hint && el('small', {}, hint)))
+
+function login(error) {
+  const form = el('form', {},
+    el('img', { src: document.querySelector('link[rel=icon]').href, alt: '', width: 96, height: 96, style: 'display:block;margin:12px 0 18px' }),
+    el('h1', {}, 'Aristocrat: управление'),
+    el('p', {}, 'Нужен ваш ключ GitHub. Он останется только в этом браузере.'),
+    field('Репозиторий каталога', 'repo', localStorage.repo || guess, null, { required: true, autocapitalize: 'off', spellcheck: false }),
+    field('Ключ GitHub', 'key', '', 'Only select repositories: репозиторий каталога. Permissions: Contents, Read and write.', { type: 'password', required: true, autocomplete: 'current-password' }),
+    el('p', {}, el('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener' }, 'Создать ключ на GitHub')),
+    tick('Запомнить на этом устройстве', 'keep', false, 'Включайте только на своём телефоне или компьютере.'),
+    el('div', { className: 'tools' }, el('button', { className: 'main' }, 'Войти')))
+  form.onsubmit = attempt(async () => {
+    repo = form.repo.value.trim(); key = form.key.value.trim()
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error('Репозиторий пишется так: имя/название')
+    tell('Проверяю ключ…')
+    await load()
+    localStorage.repo = repo
+    ;(form.keep.checked ? localStorage : sessionStorage).token = key
+    tell(''); list()
+  })
+  main.replaceChildren(form)
+  if (error) tell(error, 'bad')
+}
+
+function list() {
+  const cards = data.apps.map((a, i) => {
+    const img = el('img', { className: 'icon', alt: '' })
+    picture(img, a.icon)
+    const move = by => attempt(async () => {
+      await save(d => { const [x] = d.apps.splice(i, 1); d.apps.splice(i + by, 0, x) }, `Порядок: ${a.name}`)
+      list()
+    })
+    return el('section', { className: 'card' },
+      el('div', { className: 'row' }, img, el('div', {}, el('h2', {}, a.name), el('small', {}, a.tagline || ''),
+        a.foreign && el('span', { className: 'mark' }, 'Чужая разработка'),
+        a.countries?.length > 0 && el('span', { className: 'mark off' }, a.countries.join(', ')),
+        a.pinned && el('span', { className: 'mark off' }, 'Без обновлений'),
+        a.hidden && el('span', { className: 'mark off' }, 'Скрыта'))),
+      a.mirror && places((catalog.apps.find(c => c.id === a.id)?.packages ?? []).map(p => p.sha256)),
+      el('div', { className: 'tools' },
+        el('button', { onclick: () => edit(i) }, 'Изменить'),
+        el('button', { disabled: i === 0, 'aria-label': `Поднять: ${a.name}`, onclick: move(-1) }, 'Выше'),
+        el('button', { disabled: i === data.apps.length - 1, 'aria-label': `Опустить: ${a.name}`, onclick: move(1) }, 'Ниже')))
+  })
+  main.replaceChildren(
+    tabs('apps'), el('h1', {}, 'Программы'),
+    el('p', {}, 'Первая программа показана в магазине крупно.'),
+    el('div', { className: 'tools', style: 'margin:0 0 18px' }, el('button', { className: 'main', onclick: add }, 'Добавить программу')),
+    ...cards,
+    el('div', { className: 'tools' },
+      el('button', { onclick: () => { delete localStorage.token; delete sessionStorage.token; key = ''; login() } }, 'Выйти')))
+  scrollTo(0, 0)
+}
+
+const WINDOWS = ['android', 'windows', 'linux'], TITLES = { android: 'Android и телевизор', windows: 'Windows', linux: 'Linux' }
+function edit(i, draft) {
+  const fresh = i < 0, a = fresh ? { packages: [], ...draft } : data.apps[i]
+  const masks = os => (a.packages || []).filter(p => p.os === os).map(p => p.file).join('\n')
+  const img = el('img', { className: 'icon', alt: 'Иконка' })
+  picture(img, a.icon)
+  let chosen
+  const file = el('input', { type: 'file', accept: 'image/png,image/webp,image/jpeg', onchange: () => { chosen = file.files[0]; if (chosen) { const r = new FileReader(); r.onload = () => { img.src = r.result }; r.readAsDataURL(chosen) } } })
+  const form = el('form', {},
+    el('h1', {}, fresh ? 'Новая программа' : a.name),
+    !fresh && el('div', { className: 'tools', style: 'margin:0 0 20px' }, el('button', { type: 'button', onclick: () => upload({ app: a }) }, 'Выгрузить новую версию')),
+    field('Название', 'name', a.name, null, { required: true, maxLength: 60 }),
+    field('Коротко, одна строка', 'tagline', a.tagline, null, { maxLength: 90 }),
+    field('Описание', 'description', a.description, 'На главном экране видны первые три строки.', { long: true }),
+    el('div', { className: 'tools', style: 'margin:-4px 0 18px' }, el('button', { type: 'button', onclick: attempt(async () => {
+      const from = form.elements.repo.value.trim()
+      if (!from || from === repo) throw new Error('Сначала напишите ниже репозиторий программы')
+      tell('Читаю описание…')
+      const about = await aboutRepo(from)
+      if (!about.text) throw new Error('В репозитории нет описания')
+      form.elements.description.value = about.text
+      tell('Описание взято из репозитория. Его можно поправить.', 'good')
+    }) }, 'Взять описание из репозитория')),
+    tick('Чужая разработка', 'foreign', a.foreign, 'В магазине появится заметная пометка, что программу сделали не вы.'),
+    field('Автор', 'author', a.author, 'Кто сделал программу.'),
+    el('label', {}, 'Иконка', el('div', { className: 'row', style: 'margin-top:8px' }, img, el('span', { className: 'pick' }, 'Выбрать картинку'), file), !a.icon && el('small', {}, 'Можно не выбирать: возьмём из файла программы.')),
+    field('Страны', 'countries', (a.countries || []).join(', '), 'Две буквы через запятую, например KZ, RU. Пусто: видна везде.', { autocapitalize: 'characters' }),
+    tick('Скрыть из магазина', 'hidden', a.hidden),
+    el('details', { open: fresh }, el('summary', {}, 'Откуда брать файлы'),
+    field('Репозиторий GitHub', 'repo', a.repo, 'Например WeiterTrade/Aristocrat-NET. Новые версии из релизов найдутся сами.', { required: true, autocapitalize: 'off', spellcheck: false }),
+    ...WINDOWS.map(os => field(`Файлы для ${TITLES[os]}`, os, masks(os), os === 'android' ? 'Имя файла из релиза, вместо номера версии звёздочка: app-*.apk. Каждый файл с новой строки.' : null, { long: true, style: 'min-height:76px', autocapitalize: 'off', spellcheck: false })),
+    tick('Не проверять обновления', 'pinned', a.pinned, 'Останется версия, которая найдётся сейчас. Новые версии автора в магазин не попадут.')),
+    tick('Держать копии на GitFlic и на сервере', 'mirror', a.mirror, 'Для чужих программ включайте, только если их лицензия разрешает раздавать копии.'),
+    el('div', { className: 'tools' }, el('button', { className: 'main' }, 'Сохранить'), el('button', { type: 'button', onclick: list }, 'Назад'),
+      !fresh && el('button', { type: 'button', className: 'bad', onclick: attempt(async () => {
+        if (!confirm(`Убрать «${a.name}» из каталога? У людей, которые её поставили, она останется.`)) return
+        await save(d => d.apps.splice(i, 1), `Убрана программа: ${a.name}`); list()
+      }) }, 'Убрать')))
+  form.onsubmit = attempt(async () => {
+    const f = n => form.elements[n].value.trim(), on = n => form.elements[n].checked
+    if (!/^[\w.-]+\/[\w.-]+$/.test(f('repo'))) throw new Error('Репозиторий пишется так: имя/название')
+    const countries = f('countries').toUpperCase().split(/[\s,;]+/).filter(Boolean)
+    if (countries.some(c => !/^[A-Z]{2}$/.test(c))) throw new Error('Страна пишется двумя латинскими буквами: KZ, RU')
+    if (on('foreign') && !f('author')) throw new Error('Напишите, кто автор чужой программы')
+    const packages = WINDOWS.flatMap(os => f(os).split('\n').map(s => s.trim()).filter(Boolean).map(file => ({ ...(a.packages || []).find(p => p.os === os && p.file === file), os, file })))
+    if (!packages.length) throw new Error('Укажите хотя бы один файл')
+    const id = a.id || uniqueId(f('repo').split('/')[1])
+    let icon = a.icon
+    if (chosen) {
+      if (chosen.size > 1 << 20) throw new Error('Иконка больше 1 МБ, выберите поменьше')
+      const type = { 'image/png': 'png', 'image/webp': 'webp', 'image/jpeg': 'jpg' }[chosen.type]
+      if (!type) throw new Error('Иконка должна быть PNG, WebP или JPG')
+      tell('Загружаю иконку…')
+      // Новое имя на каждую иконку: старые магазины продолжают видеть прежнюю, пока не обновят каталог.
+      icon = `icons/${id}-${Date.now().toString(36)}.${type}`
+      await put(icon, toBase64(new Uint8Array(await chosen.arrayBuffer())), `Иконка: ${f('name')}`)
+      a.icon = icon; chosen = null
+    }
+    const next = { ...a, id, name: f('name'), author: f('author'), tagline: f('tagline'), description: f('description'), icon,
+      foreign: on('foreign') || undefined, countries: countries.length ? countries : undefined, hidden: on('hidden') || undefined,
+      repo: f('repo'), pinned: on('pinned') || undefined, mirror: on('mirror') || undefined, packages }
+    await save(d => { fresh ? d.apps.push(next) : d.apps[i] = next }, `${fresh ? 'Новая программа' : 'Правка'}: ${next.name}`)
+    list()
+  })
+  main.replaceChildren(form); scrollTo(0, 0)
+}
+
+// ---- Добавление ----
+const KINDS = { apk: 'android', exe: 'windows', deb: 'linux', rpm: 'linux' }
+const kind = name => name.split('.').pop().toLowerCase()
+const megabytes = n => `${(n / 1048576).toFixed(1).replace('.', ',')} МБ`
+const isRepo = s => /^[\w.-]+\/[\w.-]+$/.test(s)
+
+function add() {
+  const form = el('form', { className: 'card' }, el('h2', { style: 'margin-bottom:6px' }, 'Из репозитория GitHub'),
+    el('p', {}, 'Для программ, у которых файлы уже лежат в релизах. Новые версии найдутся сами.'),
+    field('Репозиторий', 'repo', '', 'Например WeiterTrade/Aristocrat-NET', { required: true, autocapitalize: 'off', spellcheck: false }),
+    el('button', {}, 'Найти программу'))
+  form.onsubmit = attempt(async () => {
+    const from = form.repo.value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/+$|\.git$/g, '')
+    if (!isRepo(from)) throw new Error('Репозиторий пишется так: имя/название')
+    tell('Смотрю, что есть в репозитории…')
+    const [about, releases] = await Promise.all([aboutRepo(from), github(`/${from}/releases?per_page=20`)])
+    const last = releases.find(r => !r.draft && !r.prerelease && r.assets.some(a => KINDS[kind(a.name)]))
+    if (!last) throw new Error('В релизах этого репозитория нет файлов APK, EXE, DEB или RPM')
+    // Вместо номера версии ставим звёздочку, чтобы находились и следующие версии.
+    const masks = [...new Set(last.assets.map(a => a.name).filter(n => KINDS[kind(n)]).map(n => n.replace(/\d+(\.\d+)+/g, '*')))]
+    const own = from.split('/')[0].toLowerCase() === repo.split('/')[0].toLowerCase()
+    edit(-1, { name: about.name, tagline: about.tagline, description: about.text, repo: from, foreign: !own, author: own ? data.apps.find(a => !a.foreign)?.author : from.split('/')[0], mirror: own,
+      packages: masks.map(file => ({ os: KINDS[kind(file)], file })) })
+    tell('Проверьте и сохраните', 'good')
+  })
+  main.replaceChildren(el('h1', {}, 'Добавить программу'),
+    el('section', { className: 'card' }, el('h2', { style: 'margin-bottom:6px' }, 'Файл с этого устройства'),
+      el('p', {}, 'APK, EXE, DEB или RPM. Название, версия и иконка возьмутся из самого файла.'),
+      el('button', { className: 'main', onclick: () => upload({}) }, 'Выбрать файл')),
+    form, el('div', { className: 'tools' }, el('button', { onclick: list }, 'Назад')))
+  scrollTo(0, 0)
+}
+
+/** Название и описание из репозитория: первый обычный абзац README, а если его нет, строка описания. */
+async function aboutRepo(from) {
+  const info = await github(`/${from}`).catch(e => { throw e.status === 404 ? new Error('Такого репозитория нет, или он закрытый и ключ его не видит') : e })
+  const readme = await github(`/${from}/readme`).then(f => toText(f.content), e => { if (e.status === 404) return ''; throw e })
+  const plain = s => s.replace(/<[^>]*>/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]|(?<!\w)_|_(?!\w)/g, '').replace(/\s+/g, ' ').trim()
+  const text = readme.replace(/```[\s\S]*?(```|$)/g, '').split(/\n\s*\n/).map(b => b.trim().replace(/^#.*\n/, '').trim()).filter(b => !/^([#>|=]|[-*+] |\d+\. )/.test(b)).map(plain).find(b => b.length > 30) ?? ''
+  const title = plain(readme.match(/^#\s+(.+)$/m)?.[1] ?? '').split(/:\s|\s[—–-]\s/)[0]
+  const line = info.description ?? ''
+  return { name: title && title.length <= 40 ? title : info.name, tagline: line.length <= 90 ? line : '', text: text || line }
+}
+
+/** Выгрузка файла. app: новая версия программы, site: true или запись файла для сайта. */
+function upload({ app, site: forSite }) {
+  const old = typeof forSite === 'object' ? forSite : null, back = forSite ? siteList : app ? () => edit(data.apps.indexOf(app)) : list
+  const name = el('b', {}, 'Файл ещё не выбран')
+  const file = el('input', { type: 'file', name: 'file', onchange: () => { const f = file.files[0]; if (f) name.textContent = `${f.name}, ${megabytes(f.size)}` } })
+  const author = field('Автор', 'author', '', 'Кто сделал программу.')
+  const rights = tick('Мне можно раздавать этот файл', 'rights', false, 'Автор разрешил, или это позволяет лицензия программы.')
+  const foreign = tick('Чужая разработка', 'foreign', false, forSite ? null : 'В магазине появится заметная пометка.')
+  const own = field('Репозиторий программы', 'from', '', 'Необязательно. Если указать, описание возьмётся оттуда.', { autocapitalize: 'off', spellcheck: false })
+  const swap = () => { const on = foreign.querySelector('input').checked; author.hidden = !on || !!forSite; rights.hidden = !on; own.hidden = on }
+  foreign.querySelector('input').onchange = swap
+  const form = el('form', {}, el('h1', {}, old ? `Новая версия: ${old.name}` : app ? `Новая версия: ${app.name}` : forSite ? 'Файл для сайта' : 'Новая программа'),
+    el('label', { className: 'drop' }, el('span', { className: 'pick' }, 'Выбрать файл'), file, name),
+    !app && !old && field('Название', 'name', '', forSite ? 'Можно оставить пустым.' : 'Можно оставить пустым: возьмётся из файла.', { maxLength: 60 }),
+    !app && !old && foreign, !app && !forSite && author, !app && !old && rights, !app && !forSite && own,
+    !app && !forSite && field('Страны', 'countries', '', 'Две буквы через запятую, например KZ, RU. Пусто: видна везде.', { autocapitalize: 'characters' }),
+    el('p', {}, 'Файл увидят все, у кого есть ссылка. ' + (forSite ? 'В магазине он не появится.' : 'В магазин он попадёт через несколько минут.')),
+    el('div', { className: 'tools' }, el('button', { className: 'main' }, 'Выгрузить'), el('button', { type: 'button', onclick: back }, 'Назад')))
+  swap()
+  form.onsubmit = attempt(async () => {
+    const f = file.files[0], v = n => form.elements[n]?.value.trim() ?? '', on = n => !!form.elements[n]?.checked
+    if (!f) throw new Error('Сначала выберите файл')
+    if (!forSite && !KINDS[kind(f.name)]) throw new Error('Для магазина подходят файлы APK, EXE, DEB и RPM')
+    if (f.size > 500 << 20) throw new Error('Файл больше 500 МБ')
+    if (on('foreign') && !forSite && !v('author')) throw new Error('Напишите, кто автор чужой программы')
+    if (on('foreign') && !on('rights')) throw new Error('Отметьте, что этот файл можно раздавать')
+    const countries = v('countries').toUpperCase().split(/[\s,;]+/).filter(Boolean)
+    if (countries.some(c => !/^[A-Z]{2}$/.test(c))) throw new Error('Страна пишется двумя латинскими буквами: KZ, RU')
+    const meta = { file: f.name, name: v('name') || undefined, target: forSite ? 'site' : undefined, site: old?.id, app: app?.id }
+    if (!app && !forSite) Object.assign(meta, { foreign: on('foreign') || undefined, author: on('foreign') ? v('author') : data.apps.find(a => !a.foreign)?.author, countries: countries.length ? countries : undefined })
+    if (!app && !forSite && !on('foreign') && v('from')) {
+      if (!isRepo(v('from'))) throw new Error('Репозиторий пишется так: имя/название')
+      const about = await aboutRepo(v('from'))
+      Object.assign(meta, { description: about.text, tagline: about.tagline })
+    }
+    const before = new Set((forSite ? site.files : data.apps).map(a => a.id))
+    await send(f, meta)
+    await load()
+    tell('Готово, файл принят', 'good')
+    if (forSite) return siteList()
+    const made = app ? app.id : data.apps.find(a => !before.has(a.id))?.id
+    made ? edit(data.apps.findIndex(a => a.id === made)) : list()
+  })
+  main.replaceChildren(form); scrollTo(0, 0)
+}
+
+/** Кладёт файл частями во временную ветку. Дальше его забирает intake.py: он выкладывает релиз и удаляет ветку. */
+async function send(file, meta) {
+  const PART = 15 << 20, bar = el('progress', { max: 1, value: 0, 'aria-label': 'Выгрузка' }), step = el('p', { role: 'status' }, 'Проверяю файл…')
+  const form = [...main.childNodes]
+  main.replaceChildren(el('h1', {}, 'Выгружаю файл'), el('section', { className: 'card' }, el('h2', {}, file.name), bar, step, el('small', {}, 'Не закрывайте страницу, пока файл выгружается.')))
+  tell('')
+  const leave = e => e.preventDefault()
+  addEventListener('beforeunload', leave)
+  const post = (path, body, method = 'POST') => github(path, { method, body: JSON.stringify(body) })
+  const branch = `upload/${Date.now().toString(36)}`
+  const again = async fn => { for (let n = 0; ; n++) try { return await fn() } catch (e) { if (n === 3 || (e.status && e.status < 500)) throw e; await new Promise(r => setTimeout(r, 2000 * (n + 1))) } }
+  try {
+    const sum = [...new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer()))].map(b => b.toString(16).padStart(2, '0')).join('')
+    const head = (await github('git/ref/heads/main')).object.sha, tree = []
+    for (let at = 0, n = 0; at < file.size; at += PART, n++) {
+      step.textContent = `Выгружено ${megabytes(at)} из ${megabytes(file.size)}`
+      const content = toBase64(new Uint8Array(await file.slice(at, at + PART).arrayBuffer()))
+      const blob = await again(() => post('git/blobs', { content, encoding: 'base64' }))
+      tree.push({ path: `upload/part-${String(n).padStart(3, '0')}`, mode: '100644', type: 'blob', sha: blob.sha })
+      bar.value = Math.min(1, (at + PART) / file.size) * .9
+    }
+    tree.push({ path: 'upload/meta.json', mode: '100644', type: 'blob', content: JSON.stringify({ ...meta, size: file.size, sha256: sum }) })
+    const base = (await github(`git/commits/${head}`)).tree.sha
+    const made = await post('git/trees', { base_tree: base, tree })
+    const commit = await post('git/commits', { message: `Выгрузка: ${file.name}`, tree: made.sha, parents: [head] })
+    await post('git/refs', { ref: `refs/heads/${branch}`, sha: commit.sha })
+    removeEventListener('beforeunload', leave)
+    step.textContent = 'Файл на GitHub. Читаю название, версию и иконку, это займёт пару минут…'
+    bar.removeAttribute('value')
+    for (let n = 0; n < 120; n++) {
+      await new Promise(r => setTimeout(r, window.POLL ?? 6000))
+      const gone = await github(`git/ref/heads/${branch}`).then(() => false, e => e.status === 404 || (e.status ? Promise.reject(e) : false))
+      if (gone) return
+      const bad = await api(`upload/result.json?ref=${branch}`).catch(() => null)
+      if (bad) { github(`git/refs/heads/${branch}`, { method: 'DELETE' }).catch(() => {}); throw new Error(JSON.parse(toText(bad.content)).error) }
+    }
+    throw new Error('GitHub долго не отвечает. Загляните в список программ позже.')
+  } catch (error) { main.replaceChildren(...form); throw error } finally { removeEventListener('beforeunload', leave) }
+}
+
+// ---- Файлы для сайта ----
+function siteList() {
+  const copy = url => attempt(async () => {
+    try { await navigator.clipboard.writeText(url) } catch { prompt('Скопируйте ссылку', url); return }
+    tell('Ссылка скопирована', 'good')
+  })
+  const link = (title, url) => el('div', { className: 'link' }, el('div', {}, title, el('code', {}, url.replace('https://', ''))), el('button', { onclick: copy(url), 'aria-label': `Скопировать: ${title}` }, 'Скопировать'))
+  const server = data.store.server?.replace(/\/+$/, '')
+  const cards = site.files.map((f, i) => {
+    const spare = copies.files[f.sha256] ?? {}
+    return el('section', { className: 'card' }, el('h2', {}, f.name), el('small', {}, [f.version && `Версия ${f.version}`, megabytes(f.size), f.updated?.split('-').reverse().join('.')].filter(Boolean).join(', ')),
+      places([f.sha256]),
+      server && link('Общая ссылка', `${server}/get/?${f.id}`),
+      el('details', { style: 'margin:14px 0 0;padding:0;background:none', open: !server }, el('summary', {}, 'Прямые ссылки'),
+        link('GitHub', f.url), spare.gitflic && link('GitFlic', spare.gitflic), spare.server && link('Сервер', spare.server),
+        el('small', {}, 'Ведут на эту версию. После выгрузки новой их надо заменить.')),
+      el('div', { className: 'tools' }, el('button', { onclick: () => upload({ site: f }) }, 'Новая версия'),
+        el('button', { onclick: attempt(async () => {
+          const title = prompt('Название файла', f.name)?.trim()
+          if (title) { await saveSite(s => { s.files[i].name = title }, `Название файла: ${title}`); siteList() }
+        }) }, 'Переименовать'),
+        el('button', { className: 'bad', onclick: attempt(async () => {
+          if (!confirm(`Удалить «${f.name}»? Ссылки на сайте перестанут работать.`)) return
+          await saveSite(s => s.files.splice(i, 1), `Удалён файл для сайта: ${f.name}`)
+          siteList()
+          for (const id of f.releases ?? []) await github(`releases/${id}`, { method: 'DELETE' }).catch(e => { if (e.status !== 404) throw e })
+        }) }, 'Удалить')))
+  })
+  main.replaceChildren(tabs('site'), el('h1', {}, 'Файлы для сайта'),
+    el('p', {}, server ? 'Этих файлов нет в магазине. Общая ссылка сама выбирает, откуда скачать, и не меняется с новой версией.' : 'Этих файлов нет в магазине. Общая ссылка, которая сама выбирает место, появится, когда в настройках будет адрес папки на сервере.'),
+    el('div', { className: 'tools', style: 'margin:0 0 18px' }, el('button', { className: 'main', onclick: () => upload({ site: true }) }, 'Выгрузить файл')),
+    ...(cards.length ? cards : [el('p', {}, 'Пока ничего не выгружено.')]))
+  scrollTo(0, 0)
+}
+
+function uniqueId(name) {
+  const base = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'app'
+  let id = base
+  for (let n = 2; data.apps.some(a => a.id === id); n++) id = `${base}-${n}`
+  return id
+}
+
+function settings() {
+  const s = data.store
+  const form = el('form', {},
+    tabs('settings'), el('h1', {}, 'Настройки магазина'),
+    field('Объявление', 'notice', s.notice, 'Одна строка вверху магазина. Пусто: не показывать.', { maxLength: 110 }),
+    field('Адреса каталога по порядку', 'catalogs', (s.catalogs || []).join('\n'), 'Если первый не открывается, магазин пробует следующий.', { long: true, autocapitalize: 'off', spellcheck: false }),
+    el('h2', { style: 'margin:22px 0 6px' }, 'Откуда скачивать'),
+    el('p', {}, 'Магазин пробует места по порядку: GitHub, потом GitFlic, потом ваш сервер.'),
+    field('Проект на GitFlic', 'gitflic', s.gitflic, 'Имя и название через черту, например weitertrade/store-files. Пусто: не использовать.', { autocapitalize: 'off', spellcheck: false }),
+    field('Папка на сервере', 'server', s.server, 'Адрес, по которому она открывается в браузере, например https://мой-сайт/store. Пусто: не использовать.', { autocapitalize: 'off', spellcheck: false, inputMode: 'url' }),
+    field('Код для Downloader', 'tvCode', s.tvCode, 'Цифры, по которым магазин ставят на телевизор. Появятся на странице «Как установить».', { inputMode: 'numeric', maxLength: 12 }),
+    ...Object.entries(copies.problems ?? {}).map(([k, lines]) => el('div', { className: 'card' }, el('b', {}, k === 'gitflic' ? 'GitFlic: не всё скопировано' : 'Сервер: не всё скопировано'), ...lines.slice(0, 5).map(x => el('small', {}, x)))),
+    el('div', { className: 'tools' }, el('button', { className: 'main' }, 'Сохранить'), el('button', { type: 'button', onclick: list }, 'Назад')))
+  form.onsubmit = attempt(async () => {
+    const lines = n => form.elements[n].value.split('\n').map(x => x.trim()).filter(Boolean)
+    for (const u of [...lines('catalogs'), ...lines('server')]) if (!/^https:\/\/[^\s/]+\//.test(u + '/')) throw new Error(`Адрес должен начинаться с https://: ${u}`)
+    if (!lines('catalogs').length) throw new Error('Нужен хотя бы один адрес каталога')
+    if (lines('gitflic')[0] && !isRepo(lines('gitflic')[0])) throw new Error('Проект на GitFlic пишется так: имя/название')
+    if (!/^\d*$/.test(form.tvCode.value.trim())) throw new Error('Код состоит только из цифр')
+    await save(d => Object.assign(d.store, { tvCode: form.tvCode.value.trim() || undefined, notice: form.notice.value.trim(), catalogs: lines('catalogs'), gitflic: lines('gitflic')[0] ?? '', server: (lines('server')[0] ?? '').replace(/\/+$/, '') }), 'Настройки магазина')
+    list()
+  })
+  main.replaceChildren(form); scrollTo(0, 0)
+}
+
+;(async () => {
+  repo = localStorage.repo || guess; key = sessionStorage.token || localStorage.token
+  if (!key) return login()
+  try { await load(); list() } catch (error) { login(error.message) }
+})()
+</script>
+</body>
+</html>

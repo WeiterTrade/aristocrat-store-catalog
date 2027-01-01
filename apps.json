@@ -1,0 +1,120 @@
+{
+  "store": {
+    "notice": "",
+    "catalogs": [
+      "https://raw.githubusercontent.com/WeiterTrade/aristocrat-store-catalog/main/catalog.json"
+    ],
+    "gitflic": "",
+    "server": ""
+  },
+  "apps": [
+    {
+      "id": "library",
+      "name": "Библиотека",
+      "author": "Aristocrat TEAM",
+      "tagline": "Книги и аудиокниги, можно без интернета",
+      "description": "Книги и аудиокниги на большом экране. Можно сохранить и слушать без интернета. Место в книге общее с сайтом и телефоном.",
+      "icon": "icons/library.webp",
+      "repo": "WeiterTrade/aristocrat-library-site",
+      "mirror": true,
+      "packages": [
+        {
+          "os": "android",
+          "file": "aristocrat-app-*.apk"
+        },
+        {
+          "os": "windows",
+          "file": "aristocrat-app-*.exe"
+        },
+        {
+          "os": "linux",
+          "file": "aristocrat-app-*.deb"
+        },
+        {
+          "os": "linux",
+          "file": "aristocrat-app-*.rpm"
+        }
+      ]
+    },
+    {
+      "id": "net",
+      "name": "Aristocrat NET",
+      "author": "Aristocrat TEAM",
+      "tagline": "Шифрование DNS и блокировка рекламы",
+      "description": "Защищает DNS-запросы шифрованием и убирает рекламу во всех приложениях. Управляется пультом.",
+      "icon": "icons/net.png",
+      "repo": "WeiterTrade/Aristocrat-NET",
+      "mirror": true,
+      "packages": [
+        {
+          "os": "android",
+          "file": "*-android-arm64-v8a.apk"
+        },
+        {
+          "os": "android",
+          "file": "*-android-armeabi-v7a.apk"
+        },
+        {
+          "os": "windows",
+          "file": "AristocratNET-Setup-*.exe"
+        },
+        {
+          "os": "linux",
+          "file": "obhod_*_amd64.deb"
+        },
+        {
+          "os": "linux",
+          "file": "obhod-*.x86_64.rpm"
+        }
+      ]
+    },
+    {
+      "id": "tube",
+      "name": "Aristocrat Tube",
+      "author": "Aristocrat TEAM, на основе SmartTube",
+      "tagline": "Видео на большом экране",
+      "description": "Видео с управлением от пульта. Сделано для телевизоров и приставок.",
+      "icon": "icons/tube.png",
+      "repo": "WeiterTrade/Aristocrat-Tube",
+      "mirror": true,
+      "packages": [
+        {
+          "os": "android",
+          "file": "AristocratTube_arm64.apk"
+        },
+        {
+          "os": "android",
+          "file": "AristocratTube_armv7.apk"
+        }
+      ]
+    },
+    {
+      "id": "hranilishche",
+      "name": "Хранилище",
+      "author": "Aristocrat TEAM",
+      "tagline": "Личное облако в вашем Telegram",
+      "description": "Облако в вашем Telegram: файлы под рукой на телефоне и компьютере.",
+      "icon": "icons/hran.png",
+      "repo": "WeiterTrade/Hranilishche",
+      "mirror": true,
+      "packages": [
+        {
+          "os": "android",
+          "file": "Hranilishche.apk"
+        },
+        {
+          "os": "windows",
+          "file": "Hranilishche-Setup.exe"
+        },
+        {
+          "os": "linux",
+          "file": "hranilishche_amd64.deb"
+        },
+        {
+          "os": "linux",
+          "file": "hranilishche.x86_64.rpm"
+        }
+      ]
+    }
+  ]
+}

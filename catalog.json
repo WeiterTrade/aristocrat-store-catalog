@@ -1,0 +1,284 @@
+{
+ "updated": "2027-01-01T06:36:40Z",
+ "format": 1,
+ "store": {
+  "notice": "",
+  "catalogs": [
+   "https://raw.githubusercontent.com/WeiterTrade/aristocrat-store-catalog/main/catalog.json"
+  ]
+ },
+ "apps": [
+  {
+   "id": "library",
+   "name": "Библиотека",
+   "author": "Aristocrat TEAM",
+   "tagline": "Книги и аудиокниги, можно без интернета",
+   "description": "Книги и аудиокниги на большом экране. Можно сохранить и слушать без интернета. Место в книге общее с сайтом и телефоном.",
+   "icon": "icons/library.webp",
+   "iconSha256": "4653608f297819b9b493d81b8adf993a33f65553142f40c8bf02ff414cf825bc",
+   "packages": [
+    {
+     "version": "2.0.5",
+     "sha256": "6476371728b57f4a6fbadc5e531f7bd97c9b9c06d9c048c6837cbe9f1e960ded",
+     "id": "io.github.weitertrade.biblioteka",
+     "code": 20005,
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+     ],
+     "devices": [
+      "tv",
+      "phone"
+     ],
+     "os": "android",
+     "format": "apk",
+     "size": 39816321,
+     "from": "aristocrat-app-*.apk",
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/app-2.0.5/aristocrat-app-2.0.5.apk"
+     ]
+    },
+    {
+     "version": "2.0.5",
+     "sha256": "2ed8f5884442d75c4abd8d741e214b369c29eba1a5934e56aef608664424178b",
+     "os": "windows",
+     "format": "exe",
+     "size": 18519296,
+     "from": "aristocrat-app-*.exe",
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.exe"
+     ]
+    },
+    {
+     "version": "2.0.5",
+     "sha256": "927142f0303c1dc5afa5dd2b27155aa884452863b535f2f035c86d5cc2250aed",
+     "os": "linux",
+     "format": "deb",
+     "size": 9163624,
+     "from": "aristocrat-app-*.deb",
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.deb"
+     ]
+    },
+    {
+     "version": "2.0.5",
+     "sha256": "0437d442fb9a5faf72919f3f962baee078324de19dd6402940bd95b038320652",
+     "os": "linux",
+     "format": "rpm",
+     "size": 9080969,
+     "from": "aristocrat-app-*.rpm",
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.rpm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "net",
+   "name": "Aristocrat NET",
+   "author": "Aristocrat TEAM",
+   "tagline": "Шифрование DNS и блокировка рекламы",
+   "description": "Защищает DNS-запросы шифрованием и убирает рекламу во всех приложениях. Управляется пультом.",
+   "icon": "icons/net.png",
+   "iconSha256": "f53499a886ae795dbf42a8b581e45817758560dd9346451c6313874c1561df95",
+   "packages": [
+    {
+     "version": "0.11.0.184",
+     "sha256": "f99c5ba365e97f71393393287e5a4df9dc2fd9478139afa3c79bc4ab0603b146",
+     "id": "org.obhod.app",
+     "code": 184,
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a"
+     ],
+     "devices": [
+      "tv",
+      "phone"
+     ],
+     "os": "android",
+     "format": "apk",
+     "size": 21532208,
+     "from": "*-android-arm64-v8a.apk",
+     "urls": [
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-arm64-v8a.apk"
+     ]
+    },
+    {
+     "version": "0.11.0.184",
+     "sha256": "02b97b42e40265641cf8f8674758d87da27dc3471caca7aabf7e4ea3c4afea4d",
+     "id": "org.obhod.app",
+     "code": 184,
+     "minSdk": 24,
+     "abis": [
+      "armeabi-v7a"
+     ],
+     "devices": [
+      "tv",
+      "phone"
+     ],
+     "os": "android",
+     "format": "apk",
+     "size": 21394664,
+     "from": "*-android-armeabi-v7a.apk",
+     "urls": [
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-armeabi-v7a.apk"
+     ]
+    },
+    {
+     "version": "0.11.0.184",
+     "sha256": "7ba48e2cbf935fe87a0f24982a96e4dfca9f2d4581624581b2aac937d30d2c6f",
+     "os": "windows",
+     "format": "exe",
+     "size": 30405219,
+     "from": "AristocratNET-Setup-*.exe",
+     "urls": [
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-Setup-0.11.0.184.exe"
+     ]
+    },
+    {
+     "version": "0.11.0.184",
+     "sha256": "91b9c6a38ba16c782ba4219fcf8e6db3549dd2d9c0d6223f64e832889092ab92",
+     "os": "linux",
+     "format": "deb",
+     "size": 36176900,
+     "from": "obhod_*_amd64.deb",
+     "urls": [
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/obhod_0.11.0.184-1_amd64.deb"
+     ]
+    },
+    {
+     "version": "0.11.0.184",
+     "sha256": "11c18501034cdead89b6b6fae677572c43c55cc067f488b0efcfad8c9c5db585",
+     "os": "linux",
+     "format": "rpm",
+     "size": 37331812,
+     "from": "obhod-*.x86_64.rpm",
+     "urls": [
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/obhod-0.11.0.184-1.x86_64.rpm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tube",
+   "name": "Aristocrat Tube",
+   "author": "Aristocrat TEAM, на основе SmartTube",
+   "tagline": "Видео на большом экране",
+   "description": "Видео с управлением от пульта. Сделано для телевизоров и приставок.",
+   "icon": "icons/tube.png",
+   "iconSha256": "6f31c66c712a4a4171b9127d77e09283af5cd16af1e28a4de391eb8d5b98f419",
+   "packages": [
+    {
+     "version": "32.86",
+     "sha256": "5b8fde8a26ce75ff1163233d9aa8bdee0bae9deb289e23e15a99ed493cd1acb7",
+     "id": "org.smarttube.beta",
+     "code": 2476,
+     "minSdk": 17,
+     "abis": [
+      "arm64-v8a"
+     ],
+     "devices": [
+      "tv",
+      "phone"
+     ],
+     "os": "android",
+     "format": "apk",
+     "size": 34034746,
+     "from": "AristocratTube_arm64.apk",
+     "urls": [
+      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_arm64.apk"
+     ]
+    },
+    {
+     "version": "32.86",
+     "sha256": "8c05d3783bf891dc58d4fcfddac3e4ce425db1d808264bcf1319d37fafd17015",
+     "id": "org.smarttube.beta",
+     "code": 2476,
+     "minSdk": 17,
+     "abis": [
+      "armeabi-v7a"
+     ],
+     "devices": [
+      "tv",
+      "phone"
+     ],
+     "os": "android",
+     "format": "apk",
+     "size": 31654859,
+     "from": "AristocratTube_armv7.apk",
+     "urls": [
+      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_armv7.apk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hranilishche",
+   "name": "Хранилище",
+   "author": "Aristocrat TEAM",
+   "tagline": "Личное облако в вашем Telegram",
+   "description": "Облако в вашем Telegram: файлы под рукой на телефоне и компьютере.",
+   "icon": "icons/hran.png",
+   "iconSha256": "8573f1e1272c71eeff1276cf5179d831c13e9945bca9eb25ebb08400f07564fa",
+   "packages": [
+    {
+     "version": "2.9.73",
+     "sha256": "4a88e3b4053676a51e3339aeda192ce3b732d11221e6fa0e45db431784449389",
+     "id": "kz.aristocrat.hranilishche",
+     "code": 73,
+     "minSdk": 21,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+     ],
+     "devices": [
+      "phone"
+     ],
+     "os": "android",
+     "format": "apk",
+     "size": 37878316,
+     "from": "Hranilishche.apk",
+     "urls": [
+      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/Hranilishche.apk"
+     ]
+    },
+    {
+     "version": "2.9.73",
+     "sha256": "325d05a048902220d88a54c09103b0cb80f8548f4e2fa4cc217f9210295d7449",
+     "os": "windows",
+     "format": "exe",
+     "size": 31389318,
+     "from": "Hranilishche-Setup.exe",
+     "urls": [
+      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/Hranilishche-Setup.exe"
+     ]
+    },
+    {
+     "version": "2.9.73",
+     "sha256": "11dbbf1038444ab52eb03b629da2313e3fa3858978fa7ecf7af8f835a95729a4",
+     "os": "linux",
+     "format": "deb",
+     "size": 14224430,
+     "from": "hranilishche_amd64.deb",
+     "urls": [
+      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/hranilishche_amd64.deb"
+     ]
+    },
+    {
+     "version": "2.9.73",
+     "sha256": "9e21c47e9b625f6f978805a41adcd308791c587972fee0f040daf1d7fa73be3d",
+     "os": "linux",
+     "format": "rpm",
+     "size": 16993158,
+     "from": "hranilishche.x86_64.rpm",
+     "urls": [
+      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/hranilishche.x86_64.rpm"
+     ]
+    }
+   ]
+  }
+ ]
+}

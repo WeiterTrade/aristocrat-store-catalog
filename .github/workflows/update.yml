@@ -1,0 +1,52 @@
+name: Каталог
+
+on:
+  push:
+    branches: [main]
+    paths: [apps.json, site.json, '*.py', 'icons/**']
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+
+jobs:
+  update:
+    name: Новые версии
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 update.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Найти программы без иконки
+        id: icons
+        run: echo "need=$(python3 icons.py check)" >> "$GITHUB_OUTPUT"
+      - name: Взять иконку из файла программы
+        if: steps.icons.outputs.need == 'yes'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q python3-pil icoutils rpm aapt
+          /usr/bin/python3 icons.py
+      - name: Разложить копии
+        run: python3 mirror.py
+        env:
+          GITFLIC_TOKEN: ${{ secrets.GITFLIC_TOKEN }}
+      - name: Дописать адреса копий
+        run: python3 update.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Сохранить
+        run: |
+          git add catalog.json mirrors.json files.txt links.json apps.json icons
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Обновлён каталог'
+          git pull -q --rebase
+          git push -q

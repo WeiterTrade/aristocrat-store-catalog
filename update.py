@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Собирает catalog.json для магазина из apps.json и релизов на GitHub.
+
+apps.json правит человек (или страница управления), catalog.json руками не трогают.
+Для каждого файла берётся самый новый релиз, где он есть: черновики и Pre-release не считаются.
+Чужие программы устроены так же: в "repo" указывают репозиторий автора.
+"""
+import fnmatch, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request
+from datetime import datetime, timezone
+from glob import glob
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ABIS = {'arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64'}
+
+
+def get(url, api=False):
+    headers = {'User-Agent': 'aristocrat-store'}
+    if api:
+        headers['Accept'] = 'application/vnd.github+json'
+        if os.environ.get('GITHUB_TOKEN'):
+            headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
+    for attempt in range(3):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60)
+        except urllib.error.HTTPError as error:
+            if error.code < 500 or attempt == 2:
+                raise
+        except OSError:
+            if attempt == 2:
+                raise
+        time.sleep(3 * (attempt + 1))
+
+
+def aapt():
+    found = shutil.which('aapt') or next(iter(sorted(glob(os.environ.get('ANDROID_HOME', '/none') + '/build-tools/*/aapt'), reverse=True)), None)
+    if not found:
+        sys.exit('Нужна программа aapt из Android SDK')
+    return found
+
+
+def read_apk(path):
+    text = subprocess.run([aapt(), 'dump', 'badging', path], capture_output=True, text=True).stdout
+    head = re.search(r"package: name='([^']+)' versionCode='(\d*)' versionName='([^']*)'", text)
+    if not head:
+        raise ValueError('файл не похож на APK')
+    native = re.search(r'^native-code: (.*)$', text, re.M)
+    extra = re.search(r'^alt-native-code: (.*)$', text, re.M)
+    abis = sorted(set(re.findall(r"'([^']+)'", ' '.join(m[1] for m in (native, extra) if m))) & ABIS)
+    sdk = re.search(r"^(?:sdkVersion|minSdkVersion):'(\d+)'", text, re.M)
+    devices = [kind for kind, line in (('tv', 'leanback-launchable-activity'), ('phone', 'launchable-activity')) if re.search(rf'^{line}', text, re.M)]
+    return {'id': head[1], 'code': int(head[2] or 0), 'version': head[3], 'minSdk': int(sdk[1]) if sdk else 0, 'abis': abis, 'devices': devices}
+
+
+def describe(asset):
+    """Скачивает файл, сверяет размер и сумму и, если это APK, читает его паспорт."""
+    with tempfile.NamedTemporaryFile(suffix='.apk') as out:
+        digest = hashlib.sha256()
+        with get(asset['browser_download_url']) as response:
+            while block := response.read(1 << 20):
+                digest.update(block)
+                out.write(block)
+        out.flush()
+        if out.tell() != asset['size']:
+            raise ValueError('файл скачался не полностью')
+        found = digest.hexdigest()
+        if (asset.get('digest') or f'sha256:{found}') != f'sha256:{found}':
+            raise ValueError('контрольная сумма не сошлась')
+        return {'sha256': found, **(read_apk(out.name) if asset['name'].lower().endswith('.apk') else {})}
+
+
+def version_of(release, name):
+    for text in (name, release['tag_name']):
+        found = re.search(r'\d+(?:\.\d+)+', text)
+        if found:
+            return found[0]
+    return release['tag_name']
+
+
+def spare(app, sha, mirrors):
+    """Запасные адреса по порядку: GitFlic, потом сервер. Только те, где файл уже лежит (проверяет mirror.py)."""
+    place = mirrors.get(sha, {}) if app.get('mirror') else {}
+    return [place[k] for k in ('gitflic', 'server') if place.get(k)]
+
+
+def package(app, want, releases, known, mirrors):
+    for release in releases:
+        asset = next((a for a in release['assets'] if fnmatch.fnmatchcase(a['name'], want['file'])), None)
+        if asset:
+            break
+    else:
+        raise ValueError(f"нет файла {want['file']} ни в одном релизе {want.get('repo') or app['repo']}")
+    url = asset['browser_download_url']
+    sha = (asset.get('digest') or '').removeprefix('sha256:')
+    old = known.get(sha)
+    if old and old['urls'][0] == url:
+        made = {k: v for k, v in old.items() if k != 'urls'}
+    else:
+        made = {'version': version_of(release, asset['name']), **describe(asset)}
+    made = {**made, 'os': want['os'], 'from': want['file'], 'format': asset['name'].rsplit('.', 1)[-1].lower(), 'size': asset['size']}
+    # Устройства и архитектуру программа узнаёт сама, но в apps.json их можно задать вручную.
+    made.update({k: want[k] for k in ('devices', 'abis') if want.get(k)})
+    return {**made, 'urls': [url, *spare(app, made['sha256'], mirrors)]}
+
+
+def build(source, previous, mirrors=None):
+    known = {p['sha256']: p for a in [*previous.get('apps', []), previous.get('store', {}).get('app') or {}] for p in a.get('packages', [])}
+    before = {a['id']: a for a in previous.get('apps', [])}
+    store, problems = source['store'], []
+    mirrors = mirrors or {}
+
+    lists = {}
+
+    def releases_of(repo):
+        if repo not in lists:
+            page = json.load(get(f'https://api.github.com/repos/{repo}/releases?per_page=100', api=True))
+            lists[repo] = sorted((r for r in page if not r['draft'] and not r['prerelease']), key=lambda r: r['published_at'], reverse=True)
+        return lists[repo]
+
+    def one(app):
+        made = {k: app[k] for k in ('id', 'name', 'author', 'tagline', 'description', 'icon') if app.get(k)}
+        if app.get('icon'):
+            made['iconSha256'] = hashlib.sha256((HERE / app['icon']).read_bytes()).hexdigest()
+        if app.get('foreign'):
+            made['foreign'] = True
+        if app.get('countries'):
+            made['countries'] = app['countries']
+        made['packages'] = []
+        wants = app.get('packages', [])
+        if app.get('pinned'):
+            # Обновления выключены: что уже найдено, то и остаётся. Ищем только файлы, которых ещё не было.
+            for p in before.get(app['id'], {}).get('packages', []):
+                if any(w['os'] == p['os'] and w['file'] == p.get('from') and f"/{w.get('repo') or app['repo']}/".lower() in p['urls'][0].lower() for w in wants):
+                    url = p['urls'][0]
+                    made['packages'].append({**p, 'urls': [url, *spare(app, p['sha256'], mirrors)]})
+            found = {(p['os'], p['from']) for p in made['packages']}
+            wants = [w for w in wants if (w['os'], w['file']) not in found]
+            if not wants:
+                return made
+        try:
+            # У отдельного файла может быть свой репозиторий: например, его выгрузили через страницу управления.
+            releases = {w.get('repo') or app['repo']: releases_of(w.get('repo') or app['repo']) for w in wants}
+        except Exception as error:
+            # GitHub не ответил: оставляем то, что было, чтобы программа не пропала из магазина.
+            problems.append(f"{app['name']}: {error}")
+            made['packages'] = before.get(app['id'], {}).get('packages', [])
+            return made
+        for want in wants:
+            try:
+                made['packages'].append(package(app, want, releases[want.get('repo') or app['repo']], known, mirrors))
+            except Exception as error:
+                problems.append(f"{app['name']}: {error}")
+        return made
+
+    result = {
+        'format': 1,
+        'store': {'notice': store.get('notice', ''), 'catalogs': store.get('catalogs', [])},
+        'apps': [one(a) for a in source['apps'] if not a.get('hidden')],
+    }
+    if store.get('tvCode'):
+        result['store']['tvCode'] = store['tvCode']
+    if store.get('app'):
+        result['store']['app'] = one(store['app'])
+    return result, problems
+
+
+def main():
+    source = json.loads((HERE / 'apps.json').read_text('utf8'))
+    target = HERE / 'catalog.json'
+    previous = json.loads(target.read_text('utf8')) if target.exists() else {}
+    copies = HERE / 'mirrors.json'
+    result, problems = build(source, previous, json.loads(copies.read_text('utf8'))['files'] if copies.exists() else {})
+    for line in problems:
+        print('::warning::' + line)
+    if {k: v for k, v in previous.items() if k != 'updated'} == result:
+        print('Каталог не изменился')
+        return
+    result = {'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), **result}
+    target.write_text(json.dumps(result, ensure_ascii=False, indent=1) + '\n', 'utf8')
+    print('Каталог обновлён')
+
+
+if __name__ == '__main__':
+    main()

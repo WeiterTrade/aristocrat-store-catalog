@@ -1,0 +1,105 @@
+"""Приём файла целиком: настоящий git, вместо GitHub папка на диске. Нужны git, aapt и Pillow."""
+import hashlib, io, json, os, shutil, subprocess, sys, tempfile, unittest
+from pathlib import Path
+from unittest import mock
+
+os.environ['GITHUB_REPOSITORY'] = 'me/cat'
+import intake, passport
+
+HERE = Path(__file__).resolve().parent
+sh = lambda *a, cwd: subprocess.run(a, cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+# Вместо настоящего update.py: каталог собирается из того, что «выложено».
+FAKE_UPDATE = '''
+import json, fnmatch, os
+s = json.load(open('apps.json')); names = os.listdir(os.environ['RELEASES'])
+json.dump({'apps': [{'id': a['id'], 'packages': [{'os': p['os'], 'from': p['file'], 'format': p['file'].rsplit('.')[-1], 'id': 'x.y', 'abis': [], 'file': n} for p in a['packages'] for n in sorted(names)[-1:] if fnmatch.fnmatch(n, p['file'])]} for a in s['apps']]}, open('catalog.json', 'w'))
+'''
+
+
+class Intake(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.dir)
+        self.origin, self.work, self.releases = self.dir / 'origin', self.dir / 'work', self.dir / 'releases'
+        self.releases.mkdir()
+        sh('git', 'init', '-q', '--bare', '-b', 'main', str(self.origin), cwd=self.dir)
+        sh('git', 'clone', '-q', str(self.origin), str(self.work), cwd=self.dir)
+        for k, v in (('user.name', 't'), ('user.email', 't@t')):
+            sh('git', 'config', k, v, cwd=self.work)
+        (self.work / 'icons').mkdir()
+        (self.work / 'apps.json').write_text(json.dumps({'store': {}, 'apps': []}))
+        (self.work / 'update.py').write_text(FAKE_UPDATE)
+        (self.work / 'catalog.json').write_text('{}')
+        sh('git', 'checkout', '-qb', 'main', cwd=self.work)
+        sh('git', 'add', '-A', cwd=self.work); sh('git', 'commit', '-qm', '1', cwd=self.work); sh('git', 'push', '-q', 'origin', 'main', cwd=self.work)
+        os.environ.update(RELEASES=str(self.releases), GITHUB_REF_NAME='upload/1')
+
+    def upload(self, found, data=b'12345678', broken=False, **meta):
+        from PIL import Image
+        sh('git', 'fetch', '-q', cwd=self.work); sh('git', 'checkout', '-q', '-B', 'upload/1', 'origin/main', cwd=self.work)
+        up = self.work / 'upload'; up.mkdir()
+        (up / 'part-000').write_bytes(data[:5]); (up / 'part-001').write_bytes(data[5:])
+        (up / 'meta.json').write_text(json.dumps({'file': 'a.apk', 'size': len(data), 'sha256': '0' if broken else hashlib.sha256(data).hexdigest(), **meta}))
+        sh('git', 'add', '-A', cwd=self.work); sh('git', 'commit', '-qm', 'u', cwd=self.work); sh('git', 'push', '-qf', 'origin', 'upload/1', cwd=self.work)
+        whole = {'os': 'android', 'format': 'apk', 'name': 'Моя программа', 'version': '1.0', 'id': 'x.y', 'abis': [], 'tagline': '', 'icon': Image.new('RGBA', (600, 600)), **found}
+        def publish(name, title, body, path):
+            (self.releases / name).write_bytes(Path(path).read_bytes())
+            if self.race:
+                self.race()
+            return 'tag', 7
+        with mock.patch.object(intake, 'HERE', self.work), mock.patch.object(passport, 'read', lambda p, n: whole), mock.patch.object(intake, 'publish', publish):
+            intake.main()
+        return json.loads(sh('git', 'show', 'main:site.json', cwd=self.origin))['files'] if meta.get('target') else json.loads(sh('git', 'show', 'main:apps.json', cwd=self.origin))['apps']
+
+    race = None
+
+    def branches(self):
+        return sh('git', 'branch', '--format=%(refname:short)', cwd=self.origin).split()
+
+    def test_new_then_next_version(self):
+        apps = self.upload({}, foreign=True, author='Автор', countries=['KZ'])
+        self.assertEqual(apps[0] | {'icon': ''}, {'id': 'moya-programma', 'name': 'Моя программа', 'author': 'Автор', 'tagline': '', 'description': '', 'repo': 'me/cat', 'mirror': True,
+                         'packages': [{'os': 'android', 'file': 'moya-programma_*_all.apk'}], 'foreign': True, 'countries': ['KZ'], 'icon': ''})
+        self.assertIn(apps[0]['icon'], sh('git', 'ls-tree', '-r', '--name-only', 'main', cwd=self.origin))
+        self.assertEqual(self.branches(), ['main'])
+        # та же программа без указания id узнаётся по паспорту APK
+        again = self.upload({'version': '2.0'})
+        self.assertEqual(again, apps)
+        self.assertEqual(sorted(p.name for p in self.releases.iterdir()), ['moya-programma_1.0_all.apk', 'moya-programma_2.0_all.apk'])
+        # второй пакет, для Windows
+        more = self.upload({'os': 'windows', 'format': 'exe', 'id': ''}, app='moya-programma')
+        self.assertEqual([p['os'] for p in more[0]['packages']], ['android', 'windows'])
+
+    def test_site_file_stays_out_of_the_store(self):
+        one = self.upload({}, target='site', file='Мой Архив 1.zip', name='')
+        self.assertEqual(one[0] | {'updated': ''}, {'id': 'moya-programma', 'name': 'Моя программа', 'version': '1.0', 'file': 'Moy-Arhiv-1.zip', 'size': 8, 'updated': '',
+                         'sha256': hashlib.sha256(b'12345678').hexdigest(), 'url': 'https://github.com/me/cat/releases/download/tag/Moy-Arhiv-1.zip', 'releases': [7]})
+        self.assertEqual(json.loads(sh('git', 'show', 'main:apps.json', cwd=self.origin))['apps'], [])
+        two = self.upload({'version': '2.0'}, b'new-version', target='site', site='moya-programma')
+        self.assertEqual([(f['id'], f['version'], f['size'], f['releases']) for f in two], [('moya-programma', '2.0', 11, [7, 7])])
+
+    def test_main_changed_meanwhile(self):
+        other = self.dir / 'other'
+        def race():
+            self.race = None
+            sh('git', 'clone', '-q', str(self.origin), str(other), cwd=self.dir)
+            (other / 'apps.json').write_text(json.dumps({'store': {}, 'apps': [{'id': 'z', 'name': 'Z', 'packages': []}]}))
+            sh('git', '-c', 'user.name=t', '-c', 'user.email=t', 'commit', '-qam', 'x', cwd=other); sh('git', 'push', '-q', cwd=other)
+        self.race = race
+        self.assertEqual([a['id'] for a in self.upload({})], ['z', 'moya-programma'])
+
+    def test_refused(self):
+        def why(*a, **k):
+            with self.assertRaises(intake.Refused):
+                self.upload(*a, **k)
+            self.assertEqual(sh('git', 'ls-tree', '-r', '--name-only', 'upload/1', 'upload/', cwd=self.origin), 'upload/result.json')
+            shutil.rmtree(self.work / 'upload')
+            return json.loads(sh('git', 'show', 'upload/1:upload/result.json', cwd=self.origin))['error']
+        self.assertIn('не полностью', why({}, broken=True))
+        sh('git', 'checkout', '-qf', 'main', cwd=self.work)
+        self.upload({})
+        self.assertIn('другая программа', why({'id': 'evil.app'}, app='moya-programma'))
+
+
+if __name__ == '__main__':
+    unittest.main()
