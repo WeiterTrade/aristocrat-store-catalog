@@ -1,4 +1,8 @@
 {
  "files": {},
- "problems": {}
+ "problems": {
+  "gitflic": [
+   "у ключа не хватает прав (403, POST /: {\"type\":\"org.springframework.security.access.AccessDeniedException.type\",\"title\":\"org.springframework.security.access.AccessDeniedException.title\",\"status\":403,\"detail\":\"org.springframework.security.a)"
+  ]
+ }
 }
