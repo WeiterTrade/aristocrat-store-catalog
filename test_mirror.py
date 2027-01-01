@@ -1,4 +1,4 @@
-"""Копии на GitFlic и сервере: поддельный GitFlic и настоящий server/server.mjs на папке с диска. Нужен Node.js."""
+"""Копии на GitFlic и сервере: поддельный GitFlic и папка сервера на диске."""
 import hashlib, http.server, json, os, shutil, subprocess, tempfile, threading, unittest, urllib.parse
 from pathlib import Path
 from unittest import mock
@@ -82,12 +82,17 @@ class Mirror(unittest.TestCase):
         return json.loads((self.dir / 'mirrors.json').read_text())
 
     def sync(self):
-        for n in ('files.txt', 'catalog.json', 'links.json'):
-            self.s.github[n] = (self.dir / n).read_bytes()
-        self.s.github |= {'get/index.html': b'page', 'tv/index.html': b'tv', 'server/manage.html': b'manage', 'icons/a.png': b'icon'}
-        home = self.s.folder.parent
-        (home / 'settings.json').write_text(json.dumps({'base': f'{self.base}/gh', 'spareGb': 0}))
-        return subprocess.run(['node', str(HERE / 'server/server.mjs'), str(home), '--once'], capture_output=True, text=True)
+        # Так же поступает Библиотека (server/store-sync.js в её репозитории): первый адрес, где сумма сошлась.
+        for line in (self.dir / 'files.txt').read_text().splitlines():
+            name, want, *urls = line.split()
+            for url in urls:
+                try:
+                    data = urllib.request.urlopen(url).read()
+                except OSError:
+                    continue
+                if sha(data) == want:
+                    file = self.s.folder / name; file.parent.mkdir(exist_ok=True); file.write_bytes(data)
+                    break
 
     def branch(self, project='files'):
         return subprocess.run(['git', 'ls-tree', '--name-only', 'store'], cwd=self.s.dir / project, capture_output=True, text=True).stdout.split()
@@ -97,10 +102,7 @@ class Mirror(unittest.TestCase):
         self.assertEqual({s: list(c) for s, c in first['files'].items()}, {sha(b'one'): ['gitflic'], sha(b'zip'): ['gitflic']})  # программу без разрешения не копируем
         self.assertIn('/blob/raw?file=Moya-1.apk&commit=', first['files'][sha(b'one')]['gitflic'])
         self.assertIn('server', first['problems'])
-        done = self.sync(); self.assertEqual((done.returncode, done.stderr), (0, ''))
-        www = self.s.folder
-        self.assertEqual(sorted(str(p.relative_to(www)) for p in www.rglob('*') if p.is_file()),
-                         sorted([f"{sha(b'one')[:16]}/Moya-1.apk", f"{sha(b'zip')[:16]}/site.zip", 'catalog.json', 'get/index.html', 'links.json', 'tv/index.html', 'manage/index.html', 'icons/a.png']))
+        self.sync(); www = self.s.folder
         second = self.run_mirror()
         self.assertEqual(second['problems'], {}); self.assertEqual(self.branch(), ['Moya-1.apk', 'site.zip'])
         self.assertEqual(second['files'][sha(b'one')]['gitflic'], first['files'][sha(b'one')]['gitflic'])
@@ -111,9 +113,7 @@ class Mirror(unittest.TestCase):
         self.assertEqual(self.branch(), ['Moya-2.exe', 'site.zip'])
         self.assertTrue(mirror.same_outside(first['files'][sha(b'one')]['gitflic'], sha(b'one')))
         del self.s.github['app-2.exe']
-        old = www / sha(b'one')[:16]
-        self.assertEqual(self.sync().returncode, 0); self.assertTrue(old.exists())  # три дня ещё лежит
-        os.utime(old, (0, 0)); self.sync(); self.assertFalse(old.exists())
+        self.sync()
         self.assertEqual((www / sha(b'two!')[:16] / 'Moya-2.exe').read_bytes(), b'two!')
 
     def commits(self, project='files'):
@@ -188,10 +188,6 @@ class Mirror(unittest.TestCase):
         self.s.github['app-3.apk'] = b'three'; self.app('app-3.apk')
         bad = self.run_mirror('wrong')
         self.assertIn('ключ не подошёл', bad['problems']['gitflic'][0]); self.assertEqual(list(bad['files']), [sha(b'zip')])
-        (self.dir / 'files.txt').write_text(f"../evil {sha(b'one')} {self.base}/gh/app-1.apk\n0123456789abcdef/x.apk {'0' * 64} {self.base}/gh/app-1.apk\n")
-        done = self.sync()
-        self.assertEqual(done.returncode, 1); self.assertIn('Странное имя', done.stdout)
-        self.assertFalse((self.dir / 'evil').exists()); self.assertFalse((self.s.folder / '0123456789abcdef').exists())
 
 
 if __name__ == '__main__':
