@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:30:23Z",
+ "updated": "2027-01-01T08:37:27Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -37,8 +37,7 @@
      "size": 39816321,
      "from": "aristocrat-app-*.apk",
      "urls": [
-      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/app-2.0.5/aristocrat-app-2.0.5.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/a2d1a108-a7c5-4c7c-ab08-7938f06be8aa/download"
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/app-2.0.5/aristocrat-app-2.0.5.apk"
      ]
     },
     {
@@ -103,8 +102,7 @@
      "size": 21532208,
      "from": "*-android-arm64-v8a.apk",
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-arm64-v8a.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/bf198c8e-ce34-483b-ba78-d9d2f15b6d9a/download"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-arm64-v8a.apk"
      ]
     },
     {
@@ -125,8 +123,7 @@
      "size": 21394664,
      "from": "*-android-armeabi-v7a.apk",
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-armeabi-v7a.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/c1568e46-4625-440f-9945-1472b40a73bd/download"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-armeabi-v7a.apk"
      ]
     },
     {
@@ -229,8 +226,7 @@
      "size": 34034746,
      "from": "AristocratTube_arm64.apk",
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_arm64.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/57245b33-3fe9-4499-906d-424c8794ee72/download"
+      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_arm64.apk"
      ]
     },
     {
@@ -251,8 +247,7 @@
      "size": 31654859,
      "from": "AristocratTube_armv7.apk",
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_armv7.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/99e88489-f488-4cb4-bbde-0b10946dfd6f/download"
+      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_armv7.apk"
      ]
     }
    ]
@@ -285,8 +280,7 @@
      "size": 37878316,
      "from": "Hranilishche.apk",
      "urls": [
-      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/Hranilishche.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/67620bcd-877e-4610-a119-279317679b94/download"
+      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/Hranilishche.apk"
      ]
     },
     {
