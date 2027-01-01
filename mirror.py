@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
 """Раскладывает файлы по запасным местам: GitFlic и сервер. Запускается после update.py.
 
-GitFlic: файлы кладём сами, в один релиз проекта store.gitflic. Ключ в секрете GITFLIC_TOKEN.
+GitFlic: файлы кладём сами, в ветку store проекта store.gitflic. Ключ в секрете GITFLIC_TOKEN.
 Сервер: он забирает файлы сам скриптом server/sync.sh по списку files.txt, ключа к нему здесь нет. Мы только проверяем, что файл уже там.
 В mirrors.json попадают лишь копии, которые действительно скачиваются без входа и совпадают с оригиналом.
 """
 import hashlib, json, os, re, subprocess, tempfile, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
+from names import nice_name
 from update import get
 
 HERE = Path(__file__).resolve().parent
-API = 'https://api.gitflic.ru'
 SITE = 'https://gitflic.ru'
-RELEASE = 'Файлы магазина'
-TAG = 'files'
-SAFE = r'[0-9A-Za-z_.+-]+'
+BRANCH = 'store'
 
 
 def digest_of(response, out=None):
@@ -27,122 +25,106 @@ def digest_of(response, out=None):
     return digest.hexdigest()
 
 
-class Refused(OSError):
-    def __init__(self, text, code):
-        super().__init__(text)
-        self.code = code
+class Guarded(OSError):
+    """Защита GitFlic не пускает серверы GitHub. Откроется ли у людей, отсюда не узнать."""
 
 
 class GitFlic:
-    def __init__(self, project, token):
+    """Ветка store обычного git-проекта. Файл из неё скачивается под своим именем, а в релизах GitFlic имя теряется и нельзя EXE, DEB и RPM.
+
+    Адрес привязан к коммиту, в котором файл добавлен, поэтому старые ссылки живут дальше. В саму ветку скачивать всё не нужно: берём только список.
+    """
+    def __init__(self, project, token, folder):
         if not re.fullmatch(r'[\w.-]+/[\w.-]+', project):
             raise ValueError('проект пишется так: имя/название')
-        self.name = project
-        self.project, self.token = f'{API}/project/{project}', token
-        self.base = f'{self.project}/release'
+        self.project, self.folder = project, folder
+        self.env = {**os.environ, 'GITFLIC_TOKEN': token, 'GITFLIC_USER': project.split('/')[0], 'GIT_TERMINAL_PROMPT': '0',
+                    'GIT_AUTHOR_NAME': 'Aristocrat Store', 'GIT_AUTHOR_EMAIL': 'store@localhost', 'GIT_COMMITTER_NAME': 'Aristocrat Store', 'GIT_COMMITTER_EMAIL': 'store@localhost'}
+        self.git('init', '-q')
+        # Ключ git спрашивает у этой команды, поэтому в адрес и в журнал он не попадает.
+        self.git('config', 'credential.helper', '!f() { echo "username=$GITFLIC_USER"; echo "password=$GITFLIC_TOKEN"; }; f')
+        self.git('remote', 'add', 'origin', f'{SITE}/project/{project}.git')
+        self.tip = None
+        if self.git('ls-remote', 'origin', f'refs/heads/{BRANCH}', step='вход'):
+            self.git('fetch', '-q', '--depth=1', '--filter=blob:none', 'origin', BRANCH, step='чтение')
+            self.tip = self.git('rev-parse', 'FETCH_HEAD')
+            self.git('read-tree', self.tip)
 
-    def call(self, method, path='', body=None, step=None):
-        request = urllib.request.Request(path if path.startswith(API) else self.base + path, method=method, data=None if body is None else json.dumps(body).encode(),
-                                         headers={'Authorization': f'token {self.token}', 'Content-Type': 'application/json', 'User-Agent': 'aristocrat-store'})
-        try:
-            with urllib.request.urlopen(request, timeout=120) as response:
-                text = response.read()
-        except urllib.error.HTTPError as error:
-            why = {401: 'ключ не подошёл', 403: 'у ключа не хватает прав', 404: 'нет такого проекта или ключ его не видит'}.get(error.code, f'GitFlic ответил ошибкой {error.code}')
-            step = step or {'GET': 'чтение релизов', 'DELETE': 'удаление старых файлов'}.get(method, 'создание релиза')
-            # Имя ошибки внутри GitFlic без подробностей: журнал и mirrors.json видны всем.
-            name = re.search(rb'(\w+)Exception', error.read())
-            raise Refused(f"{step}: {why}{f' ({name[1].decode()})' if name else ''}", error.code) from None
-        return json.loads(text) if text.strip() else {}
-
-    def release(self):
-        page = self.call('GET')
-        lists = page.get('_embedded', page)
-        found = next((r for group in lists.values() if isinstance(group, list) for r in group if r.get('title') == RELEASE), None)
-        if found:
-            return found
-        self.tag()
-        return self.call('POST', body={'title': RELEASE, 'description': 'Запасные копии программ магазина Aristocrat.', 'tagName': TAG, 'preRelease': False, 'attachProjectArchive': False})
-
-    def tag(self):
-        """Релиз можно сделать только на готовом теге, а тег только на ветке, где что-то есть."""
-        tags = self.call('GET', f'{self.project}/tag', step='чтение тегов').get('_embedded', {}).get('tagList', [])
-        if any(t.get('name') == TAG for t in tags):
-            return
-        try:
-            branch = self.call('GET', f'{self.project}/branch/default', step='чтение ветки')
-        except Refused as error:
-            raise OSError('проект на GitFlic пустой, добавьте в него файл README') if error.code == 404 else error
-        self.call('POST', f'{self.project}/tag/create', {'tagName': TAG, 'commitId': branch['lastCommit']['hash'], 'message': RELEASE}, 'создание тега')
-
-    def upload(self, release, path):
-        # Ключ отдаём через ввод, чтобы его не было видно в списке процессов.
-        done = subprocess.run(['curl', '-sS', '--fail-with-body', '-m', '900', '-K', '-', '-F', f'files=@{path}', f"{self.base}/{release['id']}/file"],
-                              input=f'header = "Authorization: token {self.token}"\n', capture_output=True, text=True)
+    def git(self, *args, step=None):
+        done = subprocess.run(['git', *args], cwd=self.folder, env=self.env, capture_output=True, text=True, timeout=1200)
         if done.returncode:
-            if 'MediaTypeNotSupported' in done.stdout:
-                raise WrongKind('GitFlic не принимает файлы такого вида')
-            raise OSError(f'файл не принят (curl {done.returncode})')
-        return json.loads(done.stdout)
+            text = done.stderr.lower()
+            why = next((w for k, w in (('authentication', 'ключ не подошёл'), ('403', 'у ключа не хватает прав'), ('not found', 'нет такого проекта'), ('413', 'файл слишком большой'), ('too large', 'файл слишком большой'), ('exceed', 'файл слишком большой или кончилось место')) if k in text), f'ошибка git {done.returncode}')
+            raise OSError(f'{step or args[0]}: {why}')
+        return done.stdout.strip()
 
-    def link(self, release, file):
-        """Адрес для людей. В ответе API стоит другой, он без ключа не открывается."""
-        return f"{SITE}/project/{self.name}/release/{release['id']}/{file['uuid']}/download"
+    def commit(self, text):
+        tree = self.git('write-tree', '--missing-ok')
+        made = self.git('commit-tree', tree, *(['-p', self.tip] if self.tip else []), '-m', text)
+        try:
+            self.git('push', '-q', 'origin', f'{made}:refs/heads/{BRANCH}', step='отправка')
+        except OSError:
+            self.git('read-tree', self.tip or '--empty')
+            raise
+        self.tip = made
 
+    def add(self, path):
+        blob = self.git('hash-object', '-w', str(path))
+        self.git('update-index', '--add', '--cacheinfo', f'100644,{blob},{path.name}')
+        self.commit(path.name)
+        return f'{SITE}/project/{self.project}/blob/raw?' + urllib.parse.urlencode({'file': path.name, 'commit': self.tip})
 
-class WrongKind(OSError):
-    pass
-
-
-class Guarded(OSError):
-    """Защита GitFlic не пускает серверы GitHub. Откроется ли у людей, отсюда не узнать."""
+    def keep(self, names):
+        """Убирает из ветки старые версии."""
+        old = [n for n in self.git('ls-files').splitlines() if n not in names]
+        if old:
+            self.git('update-index', '--force-remove', '--', *old)
+            self.commit('Убраны старые версии')
 
 
 def same_outside(url, sha):
     """Скачивает файл так же, как магазин: без ключа. Сверяет сумму."""
     try:
         with get(url) as response:
-            print('имя файла:', response.headers.get('Content-Disposition'), response.headers.get('Content-Type'), urllib.parse.urlsplit(response.url)._replace(query='').geturl())
             return digest_of(response) == sha
     except urllib.error.HTTPError as error:
-        # Кто именно отказал: сам GitFlic, его защита от роботов или хранилище, куда он перенаправил.
         if error.code == 403 and 'ddos-guard' in (error.headers.get('Server') or '').lower():
             raise Guarded() from None
-        where = urllib.parse.urlsplit(error.url or url).hostname
-        raise OSError(f"копия есть, но без входа не скачивается ({where} ответил {error.code}, {error.headers.get('Server') or 'без подписи'})") from None
+        raise OSError(f'копия есть, но без входа не скачивается ({error.code})') from None
 
 
-def to_gitflic(service, wanted, before, refused, unchecked):
-    release = service.release()
-    files = {f['hashSha256'].lower(): f for f in release.get('attachmentFiles') or [] if f.get('hashSha256')}
-    copies, problems = {}, []
-    for sha, (name, url, _) in wanted.items():
-        try:
-            if sha in refused:
-                continue
-            if sha not in files:
-                with tempfile.TemporaryDirectory() as folder:
+def to_gitflic(project, token, wanted, before, waiting, keep):
+    """before: проверенные адреса, waiting: выложенные, но ещё не проверенные, keep: копии, которые не перекладываем."""
+    copies, unchecked, problems = {}, {}, []
+    with tempfile.TemporaryDirectory() as folder:
+        service = None
+        for sha, (name, url, _) in wanted.items():
+            try:
+                link = before.get(sha) or waiting.get(sha)
+                if link and '/release/' in link and sha not in keep:
+                    link = None  # прежний адрес из релиза, там имя из случайных букв
+                if not link:
+                    service = service or GitFlic(project, token, folder)
                     path = Path(folder) / name
                     with open(path, 'wb') as out, get(url) as response:
                         if digest_of(response, out) != sha:
                             raise OSError('файл на GitHub не совпал с каталогом')
-                    release = service.upload(release, path)
-                files = {f['hashSha256'].lower(): f for f in release.get('attachmentFiles') or [] if f.get('hashSha256')}
-            link = service.link(release, files[sha])
-            if (before.get(sha) != link or name.startswith('Hranilishche.apk')) and not same_outside(link, sha):
-                raise OSError('копия скачивается с ошибкой')
-            copies[sha] = link
-        except WrongKind:
-            refused.append(sha)  # EXE, DEB и RPM в релизы GitFlic не берёт: запоминаем, чтобы не качать их каждый час
-        except Guarded:
-            unchecked[sha] = link
-        except Exception as error:
-            problems.append(f'{name}: {error}')
-    # Старые версии убираем, только когда все новые на месте.
-    old = [f['uuid'] for sha, f in files.items() if sha not in wanted]
-    if old and not problems:
-        service.call('DELETE', f"/{release['id']}/file", old)
-    return copies, problems
+                    try:
+                        link = service.add(path)
+                    finally:
+                        path.unlink()
+                if before.get(sha) != link and not same_outside(link, sha):
+                    raise OSError('копия скачивается с ошибкой')
+                copies[sha] = link
+            except Guarded:
+                unchecked[sha] = link
+            except Exception as error:
+                problems.append(f'{name}: {error}')
+                if sha in before:
+                    copies[sha] = before[sha]
+        if service and not problems:
+            service.keep({name for name, _, _ in wanted.values()})
+    return copies, unchecked, problems
 
 
 def on_server(base, wanted):
@@ -166,30 +148,29 @@ def main():
     read = lambda n, default: json.loads((HERE / n).read_text('utf8')) if (HERE / n).exists() else default
     source, catalog, old = read('apps.json', {}), read('catalog.json', {}), read('mirrors.json', {'files': {}, 'problems': {}})
     allowed = {a['id'] for a in source['apps'] if a.get('mirror')}
-    store, wanted = source['store'], {}
+    store, wanted, foreign = source['store'], {}, set()
     for app in catalog.get('apps', []):
         for p in app['packages'] if app['id'] in allowed else []:
-            name = p['urls'][0].rsplit('/', 1)[-1]
-            if re.fullmatch(SAFE, name):
-                wanted[p['sha256']] = (name, p['urls'][0], p['size'])
+            wanted[p['sha256']] = (nice_name(app, p), p['urls'][0], p['size'])
+            if app.get('foreign'):
+                foreign.add(p['sha256'])
     site = read('site.json', {'files': []})['files']
     for f in site:
         wanted[f['sha256']] = (f['file'], f['url'], f['size'])
     places, problems, unchecked = {}, {}, {}
-    refused = [s for s in old.get('refused', []) if s in wanted]
     if store.get('gitflic'):
         before = {sha: c['gitflic'] for sha, c in old['files'].items() if c.get('gitflic')}
         try:
             if not os.environ.get('GITFLIC_TOKEN'):
                 raise ValueError('нет секрета GITFLIC_TOKEN')
-            places['gitflic'], problems['gitflic'] = to_gitflic(GitFlic(store['gitflic'], os.environ['GITFLIC_TOKEN'].strip()), wanted, before, refused, unchecked)
+            places['gitflic'], unchecked, problems['gitflic'] = to_gitflic(store['gitflic'], os.environ['GITFLIC_TOKEN'].strip(), wanted, before, old.get('unchecked', {}), foreign)
         except Exception as error:
             # GitFlic не ответил: прежние копии, скорее всего, на месте.
             places['gitflic'], problems['gitflic'] = {s: u for s, u in before.items() if s in wanted}, [str(error)]
     if store.get('server'):
         places['server'], problems['server'] = on_server(store['server'], wanted)
     files = {sha: {k: place[sha] for k, place in places.items() if sha in place} for sha in wanted}
-    result = {'files': {s: c for s, c in files.items() if c}, 'problems': {k: v for k, v in problems.items() if v}, 'refused': refused, 'unchecked': unchecked}
+    result = {'files': {s: c for s, c in files.items() if c}, 'problems': {k: v for k, v in problems.items() if v}, 'unchecked': unchecked}
     for kind, lines in result['problems'].items():
         for line in lines:
             print(f'::warning::{kind}: {line}')

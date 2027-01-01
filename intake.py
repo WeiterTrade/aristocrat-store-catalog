@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import passport
+from names import latin, site_name
 
 HERE = Path(__file__).resolve().parent
 REPO, TOKEN = os.environ.get('GITHUB_REPOSITORY', ''), os.environ.get('GITHUB_TOKEN', '')
@@ -47,11 +48,6 @@ def assemble(folder, target):
     return meta
 
 
-def latin(text):
-    letters = dict(zip('абвгдеёжзийклмнопрстуфхцчшщъыьэюя', 'a b v g d e e zh z i y k l m n o p r s t u f h c ch sh sch  y  e yu ya'.split(' ')))
-    return ''.join(letters[c.lower()].capitalize() if c.isupper() and c.lower() in letters else letters.get(c, c) for c in text)
-
-
 def slug(text, taken):
     base = re.sub(r'[^a-z0-9]+', '-', latin(text).lower()).strip('-') or 'app'
     name, n = base, 2
@@ -75,7 +71,7 @@ def place(source, catalog, meta, found, icon_name):
     if not app:
         app = {'id': slug(meta.get('name') or found['name'], {a['id'] for a in apps}), 'name': meta.get('name') or found['name'],
                'author': meta.get('author', ''), 'tagline': meta.get('tagline') or found['tagline'], 'description': meta.get('description', ''),
-               'repo': REPO, 'mirror': True, 'packages': []}
+               'repo': REPO, 'mirror': not meta.get('foreign'), 'packages': []}
         for key in ('foreign', 'countries'):
             if meta.get(key):
                 app[key] = meta[key]
@@ -103,11 +99,6 @@ def publish(name, title, body, path):
     github('POST', f"https://uploads.github.com/repos/{REPO}/releases/{release['id']}/assets?name={name}", Path(path).read_bytes(), 'application/octet-stream')
     github('PATCH', f"https://api.github.com/repos/{REPO}/releases/{release['id']}", {'draft': False, 'make_latest': 'false'})
     return tag, release['id']
-
-
-def site_name(file):
-    """Имя файла для ссылки: латиница, цифры, точка, дефис."""
-    return re.sub(r'[^0-9A-Za-z._+]+', '-', latin(file)).strip('-.') or 'file'
 
 
 def site_entry(files, meta, found):

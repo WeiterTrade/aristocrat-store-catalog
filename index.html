@@ -147,13 +147,11 @@ function places(sums) {
   const line = el('p', { className: 'where' }, 'Лежит: ', el('b', {}, 'GitHub'))
   for (const [name, title] of [['gitflic', 'GitFlic'], ['server', 'сервер']]) {
     if (!data.store[name]) continue
-    const own = name === 'gitflic' ? sums.filter(s => !copies.refused?.includes(s)) : sums
-    if (!own.length) { line.append(', GitFlic не берёт такие файлы'); continue }
-    const waits = name === 'gitflic' && own.some(s => copies.unchecked?.[s])
-    const n = own.filter(s => copies.files[s]?.[name]).length
+    const waits = name === 'gitflic' && sums.some(s => copies.unchecked?.[s])
+    const n = sums.filter(s => copies.files[s]?.[name]).length
     // Сервер забирает файлы сам по расписанию, для него ожидание не ошибка.
     const failed = name === 'gitflic' && copies.problems?.gitflic?.length
-    line.append(', ', n === own.length ? el('b', {}, title) : waits ? `${title}: копия есть, проверяем скачивание` : failed ? el('span', { className: 'fail' }, `${title}: ${n ? `скопировано ${n} из ${own.length}` : 'не скопировано'}`) : `${title}: ${n ? `${n} из ${own.length}` : 'ещё копируется'}`)
+    line.append(', ', n === sums.length ? el('b', {}, title) : waits ? `${title}: копия есть, проверяем скачивание` : failed ? el('span', { className: 'fail' }, `${title}: ${n ? `скопировано ${n} из ${sums.length}` : 'не скопировано'}`) : `${title}: ${n ? `${n} из ${sums.length}` : 'ещё копируется'}`)
   }
   return line
 }
