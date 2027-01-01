@@ -375,27 +375,70 @@ function upload({ app, site: forSite }) {
   main.replaceChildren(form); scrollTo(0, 0)
 }
 
+/** Base64 без подвисаний: кодирует сам браузер, а не страница. */
+const encode = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(',') + 1)); r.onerror = () => no(new Error('Не получилось прочитать файл. Выберите его ещё раз.')); r.readAsDataURL(blob) })
+
+/** Отправляет одну часть. Если за 40 секунд не ушло ни байта, обрывает и бросает ошибку, которую можно повторить. */
+const STALL = 40000
+function sendPart(content, progress) {
+  return new Promise((ok, no) => {
+    const x = new XMLHttpRequest(), fail = (text, more) => { clearTimeout(timer); no(Object.assign(new Error(text), more)) }
+    let timer
+    const wait = () => { clearTimeout(timer); timer = setTimeout(() => x.abort(), window.STALL_TEST ?? STALL) }
+    x.open('POST', `https://api.github.com/repos/${repo}/git/blobs`)
+    x.setRequestHeader('Accept', 'application/vnd.github+json'); x.setRequestHeader('Authorization', `Bearer ${key}`)
+    x.upload.onprogress = e => { wait(); progress(e.loaded / e.total) }
+    x.onerror = () => fail('Связь с GitHub оборвалась', { again: true })
+    x.onabort = () => fail('GitHub долго не отвечает', { again: true })
+    x.onload = () => {
+      clearTimeout(timer)
+      if (x.status === 201) return ok(JSON.parse(x.responseText).sha)
+      if (x.status === 429 || (x.status === 403 && /rate limit/i.test(x.responseText))) return fail('GitHub просит подождать', { again: true, pause: 1000 * (+x.getResponseHeader('retry-after') || 60) })
+      if (x.status >= 500) return fail(`Ошибка GitHub ${x.status}`, { again: true })
+      fail({ 401: 'GitHub не принял ключ. Создайте новый.', 403: 'У ключа нет права Contents: Read and write.', 404: 'У ключа нет доступа к репозиторию каталога.' }[x.status] ?? `Ошибка GitHub ${x.status}`)
+    }
+    wait(); x.send(JSON.stringify({ content, encoding: 'base64' }))
+  })
+}
+// Части, которые уже дошли. После обрыва та же выгрузка продолжится с них.
+const sentParts = new Map()
+
 /** Кладёт файл частями во временную ветку. Дальше его забирает intake.py: он выкладывает релиз и удаляет ветку. */
 async function send(file, meta) {
-  const PART = 15 << 20, bar = el('progress', { max: 1, value: 0, 'aria-label': 'Выгрузка' }), step = el('p', { role: 'status' }, 'Проверяю файл…')
+  // Части небольшие, чтобы на медленной связи терять при обрыве немного. Но не больше 60: GitHub не любит частых запросов.
+  const PART = Math.max(2 << 20, Math.ceil(file.size / 60)), bar = el('progress', { max: 1, value: 0, 'aria-label': 'Выгрузка' }), step = el('p', { role: 'status' }, 'Проверяю файл…')
   const form = [...main.childNodes]
-  main.replaceChildren(el('h1', {}, 'Выгружаю файл'), el('section', { className: 'card' }, el('h2', {}, file.name), bar, step, el('small', {}, 'Не закрывайте страницу, пока файл выгружается.')))
+  main.replaceChildren(el('h1', {}, 'Выгружаю файл'), el('section', { className: 'card' }, el('h2', {}, file.name), bar, step, el('small', {}, 'Не закрывайте страницу и не сворачивайте браузер, пока файл выгружается.')))
   tell('')
   const leave = e => e.preventDefault()
   addEventListener('beforeunload', leave)
   const post = (path, body, method = 'POST') => github(path, { method, body: JSON.stringify(body) })
   const branch = `upload/${Date.now().toString(36)}`
-  const again = async fn => { for (let n = 0; ; n++) try { return await fn() } catch (e) { if (n === 3 || (e.status && e.status < 500)) throw e; await new Promise(r => setTimeout(r, 2000 * (n + 1))) } }
+  const shown = done => { step.textContent = `Выгружено ${megabytes(done)} из ${megabytes(file.size)}`; bar.value = Math.min(1, done / file.size) * .95 }
+  const again = async (fn, done) => {
+    for (let n = 1; ; n++) try { return await fn() } catch (e) {
+      if (!e.again) throw e
+      if (n === 6) throw new Error(`${e.message}. Проверьте интернет и нажмите «Выгрузить» ещё раз: продолжим с ${megabytes(done)}.`)
+      step.textContent = `${e.message}. Пробую ещё раз, попытка ${n + 1} из 6…`
+      await new Promise(r => setTimeout(r, window.STALL_TEST ? 20 : e.pause ?? 2000 * n))
+    }
+  }
+  // Чтобы экран не погас и телефон не усыпил страницу. Поддерживается не везде, без этого тоже работает.
+  let awake
+  navigator.wakeLock?.request('screen').then(w => { awake = w }, () => {})
   try {
     const sum = [...new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer()))].map(b => b.toString(16).padStart(2, '0')).join('')
     const head = (await github('git/ref/heads/main')).object.sha, tree = []
     for (let at = 0, n = 0; at < file.size; at += PART, n++) {
-      step.textContent = `Выгружено ${megabytes(at)} из ${megabytes(file.size)}`
-      const content = toBase64(new Uint8Array(await file.slice(at, at + PART).arrayBuffer()))
-      const blob = await again(() => post('git/blobs', { content, encoding: 'base64' }))
-      tree.push({ path: `upload/part-${String(n).padStart(3, '0')}`, mode: '100644', type: 'blob', sha: blob.sha })
-      bar.value = Math.min(1, (at + PART) / file.size) * .9
+      const id = `${repo} ${sum} ${PART} ${at}`, size = Math.min(PART, file.size - at)
+      shown(at)
+      if (!sentParts.has(id)) {
+        const content = await encode(file.slice(at, at + PART))
+        sentParts.set(id, await again(() => sendPart(content, k => shown(at + size * k)), at))
+      }
+      tree.push({ path: `upload/part-${String(n).padStart(3, '0')}`, mode: '100644', type: 'blob', sha: sentParts.get(id) })
     }
+    shown(file.size)
     tree.push({ path: 'upload/meta.json', mode: '100644', type: 'blob', content: JSON.stringify({ ...meta, size: file.size, sha256: sum }) })
     const base = (await github(`git/commits/${head}`)).tree.sha
     const made = await post('git/trees', { base_tree: base, tree })
@@ -412,7 +455,7 @@ async function send(file, meta) {
       if (bad) { github(`git/refs/heads/${branch}`, { method: 'DELETE' }).catch(() => {}); throw new Error(JSON.parse(toText(bad.content)).error) }
     }
     throw new Error('GitHub долго не отвечает. Загляните в список программ позже.')
-  } catch (error) { main.replaceChildren(...form); throw error } finally { removeEventListener('beforeunload', leave) }
+  } catch (error) { main.replaceChildren(...form); throw error } finally { removeEventListener('beforeunload', leave); awake?.release().catch(() => {}) }
 }
 
 // ---- Файлы для сайта ----

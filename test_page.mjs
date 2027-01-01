@@ -13,7 +13,7 @@ page.on('dialog', d => d.accept())
 page.on('pageerror', e => errors.push(e.message))
 await page.route('https://store.test/', r => r.fulfill({ contentType: 'text/html', body: readFileSync(new URL('index.html', import.meta.url)) }))
 const blobs = [], sent = [], deleted = []
-let trees, branch, verdict = null
+let drop = 0, trees, branch, verdict = null
 // Вместо Actions: «принимает» выгруженный файл.
 const accept = meta => {
   branch = null
@@ -29,13 +29,14 @@ const accept = meta => {
   }
 }
 const b64 = t => Buffer.from(t).toString('base64')
-await page.addInitScript(() => { window.POLL = 50 })
+await page.addInitScript(() => { window.POLL = 50; window.STALL_TEST = 3000 })
 await page.route('https://api.github.com/**', r => {
   const q = r.request(), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' }
   if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors })
   const json = (status, body) => r.fulfill({ status, headers: cors, json: body })
   if (q.headers().authorization !== 'Bearer good') return json(401, {})
   const url = q.url().split('/repos/')[1], m = q.method(), at = (...x) => x.some(s => url.includes(s))
+  if (url.endsWith('/git/blobs') && drop > 0) { drop--; return r.abort() }
   if (url.endsWith('/git/blobs')) { blobs.push(Buffer.from(q.postDataJSON().content, 'base64')); return json(201, { sha: `b${blobs.length - 1}` }) }
   if (url.endsWith('/git/trees')) { trees = q.postDataJSON(); return json(201, { sha: 't' }) }
   if (url.endsWith('/git/commits')) return json(201, { sha: 'c' })
@@ -90,12 +91,15 @@ assert.equal(await page.getByLabel('Файлы для Linux').inputValue(), 'rad
 assert.ok(await page.getByLabel('Чужая разработка').isChecked()); assert.ok(!await page.getByLabel('Держать копии').isChecked())
 await press('Назад')
 // файл с устройства: две части, одна сумма
-const big = Buffer.alloc((15 << 20) + 5, 7), pick = (name, buffer) => page.locator('input[type=file]').setInputFiles({ name, mimeType: 'application/octet-stream', buffer })
+const big = Buffer.alloc((2 << 20) + 5, 7), pick = (name, buffer) => page.locator('input[type=file]').setInputFiles({ name, mimeType: 'application/octet-stream', buffer })
 await press('Добавить программу'); await press('Выбрать файл')
 await pick('kartinka.png', Buffer.from('x')); await press('Выгрузить'); await said('подходят файлы')
 await pick('nova-1.0.apk', big); await page.getByLabel('Чужая разработка').check()
 await fill('Автор', 'Кто-то'); await press('Выгрузить'); await said('можно раздавать')
-verdict = 'Файл не похож на APK'; await page.getByLabel('Мне можно раздавать').check(); await press('Выгрузить'); await said('не похож'); verdict = null
+await page.getByLabel('Мне можно раздавать').check()
+drop = 6; await press('Выгрузить'); await said('продолжим с 0,0 МБ'); assert.equal(blobs.length, 0)
+drop = 2; verdict = 'Файл не похож на APK'; await press('Выгрузить'); await said('не похож'); verdict = null
+assert.equal(blobs.length, 2) // обрывы повторяются сами, готовые части второй раз не уходят
 await page.getByLabel('Чужая разработка').uncheck(); await quiet(); await shot('6-vygruzka')
 await page.getByLabel('Репозиторий программы').fill('autor/Radio'); await press('Выгрузить')
 await page.getByText('Читаю название').waitFor(); await shot('7-idet')
