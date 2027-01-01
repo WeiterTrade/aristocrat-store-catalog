@@ -42,6 +42,16 @@ class Update(unittest.TestCase):
         self.assertEqual(a['countries'], ['KZ'])
         self.assertEqual(self.build({'hidden': True}, r)[0]['apps'], [])
 
+    def test_files_in_other_repos_and_processors(self):
+        want = [{'os': 'windows', 'file': 'setup.x64.exe', 'repo': 'o/desktop'}, {'os': 'windows', 'file': 'setup.arm64.exe', 'repo': 'o/desktop'}, {'os': 'linux', 'file': 'a_amd64.deb'}]
+        r = [release('1.2', '2026-01-01', [('setup.x64.exe', 'a'), ('setup.arm64.exe', 'b'), ('a_amd64.deb', 'c')])]
+        result = self.build({'packages': want}, r)[0]
+        self.assertEqual([(p['abis'], p['version']) for p in result['apps'][0]['packages']], [(['x86_64'], '1.2'), (['arm64'], '1.2'), (['x86_64'], '1.2')])
+        self.assertEqual([update.arch_of(n) for n in ('app-1.2.exe', 'app.x86_64.rpm', 'app-win32.exe', 'x640.exe')], [[], ['x86_64'], ['x86'], []])
+        del result['apps'][0]['packages'][2]['id']  # старая запись без имени пакета дочитывается один раз
+        self.build({'packages': want}, r, result)
+        self.assertEqual(self.described, ['a_amd64.deb'])
+
     def test_known_file_is_not_downloaded_again(self):
         r = [release('1.0', '2026-01-01', [('app-1.0.apk', 'a')])]
         first = self.build({}, r)[0]

@@ -75,11 +75,13 @@ class Intake(unittest.TestCase):
             self.assertEqual([c[0] for c in calls], ['GET', 'POST', 'POST', 'PATCH'])
             calls.clear(); self.upload({'id': intake.STORE_ID, 'code': 4, 'version': '0.1.4'}, target='store')
             self.assertEqual([c[0] for c in calls], ['GET', 'POST', 'DELETE', 'PATCH'])  # прежний стёрт, только когда новый уже на месте
+            calls.clear(); self.upload({'os': 'windows', 'format': 'exe', 'id': '', 'name': 'Aristocrat Store', 'version': '0.1.9'}, target='store')
+            self.assertEqual(calls[-1][0], 'PATCH')
         source = json.loads(sh('git', 'show', 'main:apps.json', cwd=self.origin))
-        self.assertEqual((source['apps'], source['store']['app']['packages']), ([], [{'os': 'android', 'file': 'aristocrat-store_*_all.apk'}]))
+        self.assertEqual((source['apps'], source['store']['app']['packages']), ([], [{'os': 'android', 'file': 'aristocrat-store_*_all.apk'}, {'os': 'windows', 'file': 'aristocrat-store_*_all.exe'}]))
         with mock.patch.object(intake, 'github', github), self.assertRaises(intake.Refused):
-            self.upload({'code': 9}, target='store')  # чужой файл
-        self.assertEqual(sorted(p.name for p in self.releases.iterdir()), ['aristocrat-store_0.1.3_all.apk', 'aristocrat-store_0.1.4_all.apk'])
+            self.upload({'os': 'windows', 'format': 'exe', 'id': '', 'name': 'Другая', 'version': '9'}, target='store')  # чужой файл
+        self.assertEqual(sorted(p.name for p in self.releases.iterdir()), ['aristocrat-store_0.1.3_all.apk', 'aristocrat-store_0.1.4_all.apk', 'aristocrat-store_0.1.9_all.exe'])
 
     def branches(self):
         return sh('git', 'branch', '--format=%(refname:short)', cwd=self.origin).split()

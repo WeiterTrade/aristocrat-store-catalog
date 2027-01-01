@@ -90,7 +90,24 @@ def describe(asset):
         found = digest.hexdigest()
         if (asset.get('digest') or f'sha256:{found}') != f'sha256:{found}':
             raise ValueError('контрольная сумма не сошлась')
-        return {'sha256': found, **(read_apk(out.name) if asset['name'].lower().endswith('.apk') else {})}
+        kind = asset['name'].lower().rsplit('.', 1)[-1]
+        if kind == 'apk':
+            return {'sha256': found, **read_apk(out.name)}
+        # По имени пакета магазин на Linux узнаёт, стоит ли программа.
+        return {'sha256': found, **({'id': linux_name(out.name, kind)} if kind in ('deb', 'rpm') else {})}
+
+
+def linux_name(path, kind):
+    command = ['dpkg-deb', '-f', path, 'Package'] if kind == 'deb' else ['rpm', '-qp', '--nosignature', '--queryformat', '%{NAME}', path]
+    return subprocess.run(command, capture_output=True, text=True).stdout.strip() if shutil.which(command[0]) else ''
+
+
+def arch_of(name):
+    """Процессор компьютера по имени файла: у одной программы бывают отдельные установщики для x64 и arm64."""
+    for abi, words in (('arm64', 'arm64|aarch64'), ('x86_64', r'x64|x86[_-]64|amd64|win64'), ('x86', 'x86|ia32|i[36]86|win32')):
+        if re.search(rf'(?<![a-z0-9])({words})(?![a-z0-9])', name, re.I):
+            return [abi]
+    return []
 
 
 def version_of(release, name):
@@ -117,11 +134,13 @@ def package(app, want, releases, known, mirrors):
     url = asset['browser_download_url']
     sha = (asset.get('digest') or '').removeprefix('sha256:')
     old = known.get(sha)
-    if old and old['urls'][0] == url:
+    if old and old['urls'][0] == url and (want['os'] != 'linux' or 'id' in old):
         made = {k: v for k, v in old.items() if k != 'urls'}
     else:
         made = {'version': version_of(release, asset['name']), **describe(asset)}
     made = {**made, 'os': want['os'], 'from': want['file'], 'format': asset['name'].rsplit('.', 1)[-1].lower(), 'size': asset['size']}
+    if want['os'] != 'android' and arch_of(asset['name']):
+        made['abis'] = arch_of(asset['name'])
     # Архитектуру программа узнаёт сама, но в apps.json её можно задать вручную.
     if want.get('abis'):
         made['abis'] = want['abis']

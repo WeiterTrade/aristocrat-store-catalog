@@ -30,7 +30,7 @@ const accept = meta => {
     else old ? Object.assign(old, f, { version: '1.5' }) : s.files.push({ id: 'moy-arhiv', name: meta.name, ...f })
     files['site.json'] = Buffer.from(JSON.stringify(s))
   } else if (meta.target === 'store') {
-    const d = JSON.parse(files['apps.json']); d.store.app = { id: 'aristocrat-store' }; files['apps.json'] = Buffer.from(JSON.stringify(d))
+    const d = JSON.parse(files['apps.json']); d.store.app = { id: 'aristocrat-store', packages: [{ os: 'android', file: 'aristocrat-store_*_all.apk' }] }; files['apps.json'] = Buffer.from(JSON.stringify(d))
   } else {
     const d = JSON.parse(files['apps.json'])
     d.apps.push({ id: 'nova', name: 'Нова', author: meta.author, tagline: meta.tagline, description: meta.description, icon: 'icons/net.png', repo: 'me/cat', mirror: true, packages: [{ os: 'android', file: 'nova_*_all.apk' }] })
@@ -44,6 +44,7 @@ await page.route('https://api.github.com/**', r => {
   if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors })
   const json = (status, body) => r.fulfill({ status, headers: cors, json: body })
   if (q.headers().authorization !== 'Bearer good') return json(401, {})
+  if (q.url().includes('/users/Happ-proxy/repos')) return json(200, [['happ-android', 'Happ'], ['happ-desktop', ''], ['docs', '']].map(([n, description]) => ({ full_name: `Happ-proxy/${n}`, description })))
   const url = q.url().split('/repos/')[1], m = q.method(), at = (...x) => x.some(s => url.includes(s))
   if (url.endsWith('/git/blobs') && drop > 0) { drop--; return r.abort() }
   if (url.endsWith('/git/blobs')) { blobs.push(Buffer.from(q.postDataJSON().content, 'base64')); return json(201, { sha: `b${blobs.length - 1}` }) }
@@ -62,6 +63,10 @@ await page.route('https://api.github.com/**', r => {
   if (at('/git/ref/heads/upload')) return branches.has(url.split('/git/ref/heads/')[1]) ? json(200, {}) : json(404, {})
   if (m === 'DELETE') { deleted.push(url.split('/').slice(2).join('/')); return r.fulfill({ status: 204, headers: cors }) }
   if (at('upload/result.json')) return verdict || (refuse && sent.find(x => x.meta.file === refuse && url.endsWith(x.branch))) ? json(200, { content: b64(JSON.stringify({ error: verdict ?? 'Не вышло' })) }) : json(404, {})
+  if (url.startsWith('Happ-proxy/')) {
+    const list = { 'happ-android': ['Happ.apk', 'Happ_beta.apk'], 'happ-desktop': ['setup-Happ.x64.exe', 'setup-Happ.arm64.exe', 'Happ.linux.x64.deb', 'Happ.linux.x64.rpm', 'Happ.macOS.universal.dmg'] }[url.split(/[/?]/)[1]] ?? []
+    return at('/releases') ? json(200, [{ assets: list.map(name => ({ name })) }]) : url.endsWith('/readme') ? json(404, {}) : json(200, { name: url.split('/')[1], description: 'Happ' })
+  }
   if (url.startsWith('autor/Radio')) return json(200, url.endsWith('/readme') ? { content: b64('# Radio Box: player\n\n![x](y.png)\n\n- one\n\nСлушает **радио** со всего мира, [сайт](http://x) не нужен.\n') }
     : at('/releases') ? [{ assets: [{ name: 'src.zip' }] }, { assets: ['radio-1.2.3-arm64.apk', 'Radio-Setup.exe', 'radio_1.2.3_amd64.deb'].map(name => ({ name })) }] : { name: 'Radio', description: 'Радио для телевизора' })
   const path = decodeURIComponent(url.split('/contents/')[1])
@@ -131,6 +136,18 @@ assert.equal(await page.getByLabel('Файлы для Android').inputValue(), 'r
 assert.equal(await page.getByLabel('Файлы для Linux').inputValue(), 'radio_*_amd64.deb')
 assert.ok(await page.getByLabel('Чужая разработка').isChecked()); assert.ok(!await page.getByLabel('Держать копии').isChecked())
 await press('Назад')
+// страница автора: файлы для разных систем лежат в разных репозиториях
+await press('Добавить программу'); await page.getByLabel('Репозиторий').fill('https://github.com/Happ-proxy/'); await press('Найти программу'); await said('Нашлось репозиториев с файлами: 2')
+assert.ok(await page.getByLabel('happ-desktop').isChecked()); await quiet(); await shot('18-avtor'); await press('Дальше'); await said('Проверьте и сохраните')
+assert.equal(await page.getByLabel('Название').inputValue(), 'happ'.replace('h', 'H'))
+assert.equal(await page.getByLabel('Файлы для Android').inputValue(), 'Happ.apk')
+assert.equal(await page.getByLabel('Файлы для Windows').inputValue(), 'Happ-proxy/happ-desktop/setup-Happ.x64.exe\nHapp-proxy/happ-desktop/setup-Happ.arm64.exe')
+await page.getByLabel('Файлы для Android').scrollIntoViewIfNeeded(); await shot('19-fayly')
+const before0 = apps().length; await page.getByRole('button', { name: 'Сохранить' }).click(); await said('Сохранено')
+assert.equal(apps().length, before0 + 1); assert.equal(apps().at(-1).repo, 'Happ-proxy/happ-android')
+assert.deepEqual(apps().at(-1).packages.slice(0, 2), [{ os: 'android', file: 'Happ.apk' }, { os: 'windows', file: 'setup-Happ.x64.exe', repo: 'Happ-proxy/happ-desktop' }])
+await open('Happ'); await page.getByLabel('Описание').waitFor(); await press('Сохранить'); await said('Сохранено'); assert.equal(apps().at(-1).packages.length, 5)
+await open('Happ'); await press('Убрать'); await said('Сохранено')
 // файл с устройства: две части, одна сумма
 const big = Buffer.alloc((2 << 20) + 5, 7), pick = (name, buffer) => page.locator('input[type=file]').setInputFiles({ name, mimeType: 'application/octet-stream', buffer })
 await press('Добавить программу'); await press('Выбрать файл')
@@ -224,7 +241,7 @@ assert.deepEqual(JSON.parse(files['apps.json']).store.server, 'https://files.exa
 await press('Настройки'); await pick('foto.zip', Buffer.from('x')); await press('Выложить'); await said('Нужен файл APK')
 await pick('aristocrat-store-0.1.3.apk', Buffer.from('store')); await page.evaluate(() => { document.getElementById('say').hidden = true }); await shot('10-sam-magazin'); await press('Выложить'); await said('магазин выложен')
 assert.deepEqual([sent.at(-1).meta.target, sent.at(-1).meta.file], ['store', 'aristocrat-store-0.1.3.apk'])
-await page.getByRole('button', { name: 'Скопировать: Постоянный адрес' }).click(); await said('скопирована'); await shot('11-adres')
+await page.getByRole('button', { name: 'Скопировать: Постоянный адрес: Телевизор и телефон' }).click(); await said('скопирована'); await shot('11-adres')
 assert.match(await page.evaluate(() => navigator.clipboard.readText()), /\/releases\/download\/store\/Aristocrat-Store\.apk$/)
 assert.deepEqual(errors, [])
 await browser.close()

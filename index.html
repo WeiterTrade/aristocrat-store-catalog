@@ -84,11 +84,11 @@ function toBase64(bytes) {
   for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192))
   return btoa(s)
 }
-/** Запрос к GitHub. Адрес от репозитория каталога, а если начинается с «/», то целиком. */
+/** Запрос к GitHub. Адрес от репозитория каталога, «/» в начале: чужой репозиторий, «//»: адрес целиком. */
 async function github(path, options = {}) {
   let r
   try {
-    r = await fetch(`https://api.github.com/repos/${path[0] === '/' ? path.slice(1) : `${repo}/${path}`}`, { cache: 'no-store', ...options,
+    r = await fetch(`https://api.github.com/${path.startsWith('//') ? path.slice(2) : path[0] === '/' ? `repos${path}` : `repos/${repo}/${path}`}`, { cache: 'no-store', ...options,
       headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${key}` } })
   } catch { throw new Error('GitHub не отвечает. Проверьте интернет.') }
   if (r.ok) return r.status === 204 ? null : r.json()
@@ -289,7 +289,7 @@ function shownOn(a) {
 const WINDOWS = ['android', 'windows', 'linux'], TITLES = { android: 'Android и телевизор', windows: 'Windows', linux: 'Linux' }
 function edit(i, draft) {
   const fresh = i < 0, a = fresh ? { packages: [], ...draft } : data.apps[i]
-  const masks = os => (a.packages || []).filter(p => p.os === os).map(p => p.file).join('\n')
+  const masks = os => (a.packages || []).filter(p => p.os === os).map(p => p.repo && p.repo !== a.repo ? `${p.repo}/${p.file}` : p.file).join('\n')
   const img = el('img', { className: 'icon', alt: 'Иконка' })
   picture(img, a.icon)
   let chosen
@@ -324,7 +324,7 @@ function edit(i, draft) {
     tick('Скрыть из магазина', 'hidden', a.hidden),
     el('details', { open: fresh }, el('summary', {}, 'Откуда брать файлы'),
     field('Репозиторий GitHub', 'repo', a.repo, 'Например WeiterTrade/Aristocrat-NET. Новые версии из релизов найдутся сами.', { required: true, autocapitalize: 'off', spellcheck: false }),
-    ...WINDOWS.map(os => field(`Файлы для ${TITLES[os]}`, os, masks(os), os === 'android' ? 'Имя файла из релиза, вместо номера версии звёздочка: app-*.apk. Каждый файл с новой строки.' : null, { long: true, style: 'min-height:76px', autocapitalize: 'off', spellcheck: false })),
+    ...WINDOWS.map(os => field(`Файлы для ${TITLES[os]}`, os, masks(os), os === 'android' ? 'Имя файла из релиза, вместо номера версии звёздочка: app-*.apk. Каждый файл с новой строки. Если файл в другом репозитории, напишите его перед именем: имя/репозиторий/файл.' : null, { long: true, style: 'min-height:76px', autocapitalize: 'off', spellcheck: false })),
     tick('Не проверять обновления', 'pinned', a.pinned, 'Останется версия, которая найдётся сейчас. Новые версии автора в магазин не попадут.')),
     tick('Держать копии на GitFlic и на сервере', 'mirror', a.mirror, 'Для чужих программ включайте, только если их лицензия разрешает раздавать копии.'),
     el('div', { className: 'tools' }, el('button', { className: 'main' }, 'Сохранить'), el('button', { type: 'button', onclick: list }, 'Назад'),
@@ -338,7 +338,13 @@ function edit(i, draft) {
     const countries = f('countries').toUpperCase().split(/[\s,;]+/).filter(Boolean)
     if (countries.some(c => !/^[A-Z]{2}$/.test(c))) throw new Error('Страна пишется двумя латинскими буквами: KZ, RU')
     if (on('foreign') && !f('author')) throw new Error('Напишите, кто автор чужой программы')
-    const packages = WINDOWS.flatMap(os => f(os).split('\n').map(s => s.trim()).filter(Boolean).map(file => ({ ...(a.packages || []).find(p => p.os === os && p.file === file), os, file })))
+    const packages = WINDOWS.flatMap(os => f(os).split('\n').map(s => s.trim()).filter(Boolean).map(line => {
+      // «имя/репозиторий/файл»: у больших программ каждая система живёт в своём репозитории.
+      const [, other, file] = line.match(/^([\w.-]+\/[\w.-]+)\/([^/]+)$/) ?? [null, null, line]
+      if (file.includes('/')) throw new Error(`Не понимаю строку «${line}». Нужно имя файла или имя/репозиторий/файл.`)
+      const from = other && other.toLowerCase() !== f('repo').toLowerCase() ? other : undefined
+      return { ...(a.packages || []).find(p => p.os === os && p.file === file && (p.repo && p.repo !== a.repo ? p.repo : undefined) === from), os, file, repo: from }
+    }))
     if (!packages.length) throw new Error('Укажите хотя бы один файл')
     let devices = a.devices
     if (form.elements.tv) {
@@ -378,17 +384,16 @@ const isRepo = s => /^[\w.-]+\/[\w.-]+$/.test(s)
 function add() {
   const form = el('form', { className: 'card' }, el('h2', { style: 'margin-bottom:6px' }, 'Из репозитория GitHub'),
     el('p', {}, 'Для программ, у которых файлы уже лежат в релизах. Новые версии найдутся сами.'),
-    field('Репозиторий', 'repo', '', 'Например WeiterTrade/Aristocrat-NET', { required: true, autocapitalize: 'off', spellcheck: false }),
+    field('Репозиторий', 'repo', '', 'Например WeiterTrade/Aristocrat-NET. Если файлы для разных систем лежат в разных репозиториях, вставьте адрес страницы автора: github.com/Happ-proxy', { required: true, autocapitalize: 'off', spellcheck: false }),
     el('button', {}, 'Найти программу'))
   form.onsubmit = attempt(async () => {
-    const from = form.repo.value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/+$|\.git$/g, '')
+    const from = form.repo.value.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\/(orgs\/)?/i, '').replace(/[?#].*$/, '').replace(/\/(releases|tree|repositories)(\/.*)?$/, '').replace(/\/+$|\.git$/g, '')
+    if (/^[\w.-]+$/.test(from)) return chooseRepos(from)
     if (!isRepo(from)) throw new Error('Репозиторий пишется так: имя/название')
     tell('Смотрю, что есть в репозитории…')
     const [about, releases] = await Promise.all([aboutRepo(from), github(`/${from}/releases?per_page=20`)])
-    const last = releases.find(r => !r.draft && !r.prerelease && r.assets.some(a => KINDS[kind(a.name)]))
-    if (!last) throw new Error('В релизах этого репозитория нет файлов APK, EXE, DEB или RPM')
-    // Вместо номера версии ставим звёздочку, чтобы находились и следующие версии.
-    const masks = [...new Set(last.assets.map(a => a.name).filter(n => KINDS[kind(n)]).map(n => n.replace(/\d+(\.\d+)+/g, '*')))]
+    const masks = filesIn(releases)
+    if (!masks.length) throw new Error('В релизах этого репозитория нет файлов APK, EXE, DEB или RPM')
     const own = from.split('/')[0].toLowerCase() === repo.split('/')[0].toLowerCase()
     edit(-1, { name: about.name, tagline: about.tagline, description: about.text, repo: from, foreign: !own, author: own ? data.apps.find(a => !a.foreign)?.author : from.split('/')[0], mirror: own,
       packages: masks.map(file => ({ os: KINDS[kind(file)], file })) })
@@ -400,6 +405,42 @@ function add() {
       el('button', { className: 'main', onclick: () => upload({}) }, 'Выбрать файл')),
     form, el('div', { className: 'tools' }, el('button', { onclick: list }, 'Назад')))
   scrollTo(0, 0)
+}
+
+/** Файлы последнего обычного релиза. Вместо номера версии звёздочка, чтобы находились и следующие. Пробные сборки не берём. */
+function filesIn(releases) {
+  const last = releases.find(r => !r.draft && !r.prerelease && r.assets.some(a => KINDS[kind(a.name)]))
+  const names = [...new Set((last?.assets ?? []).map(a => a.name).filter(n => KINDS[kind(n)]).map(n => n.replace(/\d+(\.\d+)+/g, '*')))]
+  const steady = names.filter(n => !/(^|[^a-z])(alpha|beta|debug|nightly|unsigned)([^a-z]|$)/i.test(n))
+  return steady.length ? steady : names
+}
+
+/** Страница автора: показывает его репозитории с файлами, отмеченные складываются в одну программу. */
+async function chooseRepos(owner) {
+  tell('Смотрю репозитории автора…')
+  const all = (await github(`//users/${owner}/repos?per_page=100&sort=pushed`).catch(e => { throw e.status === 404 ? new Error('Такого автора на GitHub нет') : e })).filter(r => !r.fork)
+  const found = (await Promise.all(all.slice(0, 40).map(async r => ({ repo: r.full_name, about: r.description, files: filesIn(await github(`/${r.full_name}/releases?per_page=20`).catch(() => [])) })))).filter(r => r.files.length)
+  if (!found.length) throw new Error('У этого автора нет репозиториев с файлами APK, EXE, DEB или RPM')
+  const systems = r => WINDOWS.filter(os => r.files.some(n => KINDS[kind(n)] === os))
+  // Системы не повторяются: похоже на одну программу, разложенную по репозиториям.
+  const one = new Set(found.flatMap(systems)).size === found.flatMap(systems).length
+  const form = el('form', {}, el('h1', {}, owner), el('p', {}, 'Отметьте репозитории одной программы. Её файлы для разных систем соберутся вместе.'),
+    ...found.map(r => tick(r.repo.split('/')[1], r.repo, one, `${systems(r).map(os => TITLES[os]).join(', ')}: ${r.files.join(', ')}`)),
+    el('div', { className: 'tools' }, el('button', { className: 'main' }, 'Дальше'), el('button', { type: 'button', onclick: add }, 'Назад')))
+  form.onsubmit = attempt(async () => {
+    const chosen = found.filter(r => form.elements[r.repo].checked)
+    if (!chosen.length) throw new Error('Отметьте хотя бы один репозиторий')
+    tell('Читаю описание…')
+    const first = chosen[0].repo, abouts = await Promise.all(chosen.map(r => aboutRepo(r.repo))), about = abouts.find(a => a.text) ?? abouts[0]
+    const own = owner.toLowerCase() === repo.split('/')[0].toLowerCase()
+    // Репозитории зовут «happ-android», «happ-desktop»: общее начало и есть название.
+    const names = chosen.map(r => r.repo.split('/')[1]), common = names[0].split(/[-_.]/).filter((w, i) => names.every(n => n.split(/[-_.]/)[i]?.toLowerCase() === w.toLowerCase())).join(' ')
+    const name = chosen.length > 1 && common ? common[0].toUpperCase() + common.slice(1) : about.name
+    edit(-1, { name, tagline: about.tagline, description: about.text, repo: first, foreign: !own, author: own ? data.apps.find(a => !a.foreign)?.author : first.split('/')[0], mirror: own,
+      packages: chosen.flatMap(r => r.files.map(file => ({ os: KINDS[kind(file)], file, ...(r.repo !== first && { repo: r.repo }) }))) })
+    tell('Проверьте и сохраните', 'good')
+  })
+  main.replaceChildren(form); scrollTo(0, 0); tell(`Нашлось репозиториев с файлами: ${found.length}`, 'good')
 }
 
 /** Название и описание из репозитория: первый обычный абзац README, а если его нет, строка описания. */
@@ -668,16 +709,17 @@ const link = (title, url) => el('div', { className: 'link' }, el('div', {}, titl
 
 /** Сам магазин: новая версия и адрес, который не меняется. */
 function storeForm() {
-  const pick = el('input', { type: 'file', accept: '.apk', 'aria-label': 'Файл магазина' }), name = el('b', {}), b = el('button', { className: 'main', disabled: true }, 'Выложить')
+  const pick = el('input', { type: 'file', accept: '.apk,.exe,.deb,.rpm', 'aria-label': 'Файл магазина' }), name = el('b', {}), b = el('button', { className: 'main', disabled: true }, 'Выложить')
   pick.onchange = () => { name.textContent = pick.files[0]?.name ?? ''; b.disabled = !pick.files[0] }
   const form = el('form', { className: 'card', style: 'margin-top:28px' }, el('h2', {}, 'Сам магазин'),
-    el('p', { style: 'margin-top:8px' }, 'Файл Aristocrat Store для телевизоров и телефонов. Он будет открыт для всех. У кого магазин уже стоит, тому он предложит обновиться.'),
-    data.store.app && link('Постоянный адрес', `https://github.com/${repo}/releases/download/store/Aristocrat-Store.apk`),
+    el('p', { style: 'margin-top:8px' }, 'Файл Aristocrat Store: APK для телевизоров и телефонов, EXE для Windows, DEB или RPM для Linux. Он будет открыт для всех. У кого магазин уже стоит, тому он предложит обновиться.'),
+    ...[['apk', 'Телевизор и телефон'], ['exe', 'Windows'], ['deb', 'Linux DEB'], ['rpm', 'Linux RPM']].filter(([k]) => data.store.app?.packages.some(p => p.file.endsWith('.' + k)))
+      .map(([k, title]) => link(`Постоянный адрес: ${title}`, `https://github.com/${repo}/releases/download/store/Aristocrat-Store.${k}`)),
     el('label', { className: 'drop', style: 'margin-top:16px' }, el('span', { className: 'pick' }, data.store.app ? 'Выбрать новую версию' : 'Выбрать файл'), pick, name),
     el('div', { className: 'tools' }, b))
   form.onsubmit = attempt(async () => {
     const f = pick.files[0]
-    if (!/\.apk$/i.test(f.name)) throw new Error('Нужен файл APK')
+    if (!KINDS[kind(f.name)]) throw new Error('Нужен файл APK, EXE, DEB или RPM')
     await send(f, { file: f.name, target: 'store' })
     await load(); settings(); tell('Готово, магазин выложен', 'good')
   })

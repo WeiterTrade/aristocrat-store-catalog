@@ -165,11 +165,12 @@ def save_app(main, meta, found, path, published):
     return app
 
 
-STORE_ID, STORE_FILE = 'io.github.weitertrade.store', 'Aristocrat-Store.apk'
+STORE_ID = 'io.github.weitertrade.store'
 
 
-def publish_fixed(path):
+def publish_fixed(path, kind='apk'):
     """Сам магазин по адресу, который не меняется: …/releases/download/store/Aristocrat-Store.apk. На него ведёт код Downloader."""
+    fixed = f'Aristocrat-Store.{kind}'
     base = f'https://api.github.com/repos/{REPO}/releases'
     try:
         release = github('GET', f'{base}/tags/store')
@@ -182,28 +183,33 @@ def publish_fixed(path):
     for asset in release.get('assets', []):
         if asset['name'] == 'next.apk':
             github('DELETE', f"{base}/assets/{asset['id']}")
-    fresh = github('POST', f"https://uploads.github.com/repos/{REPO}/releases/{release['id']}/assets?name=next.apk", Path(path).read_bytes(), 'application/vnd.android.package-archive')
+    fresh = github('POST', f"https://uploads.github.com/repos/{REPO}/releases/{release['id']}/assets?name=next.apk", Path(path).read_bytes(), 'application/vnd.android.package-archive' if kind == 'apk' else 'application/octet-stream')
     for asset in release.get('assets', []):
-        if asset['name'] == STORE_FILE:
+        if asset['name'] == fixed:
             github('DELETE', f"{base}/assets/{asset['id']}")
-    github('PATCH', f"{base}/assets/{fresh['id']}", {'name': STORE_FILE})
+    github('PATCH', f"{base}/assets/{fresh['id']}", {'name': fixed})
 
 
 def save_store(main, meta, found, path, published):
     """Новая версия самого магазина: постоянный адрес для телевизора и запись, по которой магазин обновляет себя."""
-    if found['id'] != STORE_ID:
+    kind = found['format']
+    if found['id'] != STORE_ID if kind == 'apk' else re.sub(r'[\s_]+', '-', found['name']).lower() != 'aristocrat-store':
         raise Refused(f"Это не магазин, а {found['name'] or meta['file']}. Здесь нужен файл Aristocrat Store.")
     source = json.loads((main / 'apps.json').read_text('utf8'))
     now = json.loads((main / 'catalog.json').read_text('utf8')).get('store', {}).get('app') or {}
-    if any(p.get('code', 0) > found.get('code', 0) for p in now.get('packages', [])):
-        raise Refused(f"Эта версия старше той, что уже выложена: {now['packages'][0]['version']}.")
-    name = f"aristocrat-store_{re.sub(r'[^0-9A-Za-z.]+', '-', found['version'])}_all.apk"
+    number = lambda p: p.get('code', 0) if kind == 'apk' else [int(n) for n in re.findall(r'\d+', p['version'])]
+    newer = next((p for p in now.get('packages', []) if p['format'] == kind and number(p) > number(found)), None)
+    if newer:
+        raise Refused(f"Эта версия старше той, что уже выложена: {newer['version']}.")
+    name = f"aristocrat-store_{re.sub(r'[^0-9A-Za-z.]+', '-', found['version'])}_all.{kind}"
     if name not in published:
         publish(name, f"Aristocrat Store {found['version']}", 'Сам магазин.', path)
-        publish_fixed(path)
+        publish_fixed(path, kind)
         published.append(name)
     app = {'id': 'aristocrat-store', 'name': 'Aristocrat Store', 'author': 'Aristocrat TEAM', 'repo': REPO, 'mirror': True,
-           'packages': [{'os': 'android', 'file': 'aristocrat-store_*_all.apk'}]}
+           # Файлы для других систем остаются.
+           'packages': [*(p for p in (source['store'].get('app') or {}).get('packages', []) if not p['file'].endswith('.' + kind)),
+                        {'os': found['os'], 'file': f'aristocrat-store_*_all.{kind}'}]}
     source['store']['app'] = app
     (main / 'apps.json').write_text(json.dumps(source, ensure_ascii=False, indent=2) + '\n', 'utf8')
     subprocess.run([sys.executable, 'update.py'], cwd=main, check=True)
