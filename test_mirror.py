@@ -108,7 +108,9 @@ class Mirror(unittest.TestCase):
         self.assertEqual(self.run_mirror()['files'], {})
         self.s.closed = False
         good = self.run_mirror()
-        self.assertEqual(self.run_mirror('wrong')['files'], good['files'])  # GitFlic не пустил: прежние адреса остаются
+        bad = self.run_mirror('wrong')
+        self.assertIn('нет такого проекта', bad['problems']['gitflic'][0])
+        self.assertEqual(bad['files'], good['files'])  # GitFlic не пустил: прежние адреса остаются
         (self.dir / 'files.txt').write_text(f"../evil {sha(b'one')} {self.base}/gh/app-1.apk\n0123456789abcdef/x.apk {'0' * 64} {self.base}/gh/app-1.apk\n")
         done = self.sync()
         self.assertEqual(done.returncode, 1); self.assertIn('Странное имя', done.stderr)

@@ -5,7 +5,7 @@ GitFlic: файлы кладём сами, в один релиз проекта
 Сервер: он забирает файлы сам скриптом server/sync.sh по списку files.txt, ключа к нему здесь нет. Мы только проверяем, что файл уже там.
 В mirrors.json попадают лишь копии, которые действительно скачиваются без входа и совпадают с оригиналом.
 """
-import hashlib, json, os, re, subprocess, tempfile, urllib.request
+import hashlib, json, os, re, subprocess, tempfile, urllib.error, urllib.request
 from pathlib import Path
 
 from update import get
@@ -34,8 +34,12 @@ class GitFlic:
     def call(self, method, path='', body=None):
         request = urllib.request.Request(self.base + path, method=method, data=None if body is None else json.dumps(body).encode(),
                                          headers={'Authorization': f'token {self.token}', 'Content-Type': 'application/json', 'User-Agent': 'aristocrat-store'})
-        with urllib.request.urlopen(request, timeout=120) as response:
-            text = response.read()
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                text = response.read()
+        except urllib.error.HTTPError as error:
+            why = {401: 'ключ не подошёл', 403: 'у ключа не хватает прав', 404: 'нет такого проекта или ключ его не видит'}.get(error.code, 'GitFlic ответил ошибкой')
+            raise OSError(f"{why} ({error.code}, {method} {path or '/'}: {error.read()[:200].decode('utf8', 'replace').strip()})") from None
         return json.loads(text) if text.strip() else {}
 
     def release(self):
@@ -122,7 +126,7 @@ def main():
         try:
             if not os.environ.get('GITFLIC_TOKEN'):
                 raise ValueError('нет секрета GITFLIC_TOKEN')
-            places['gitflic'], problems['gitflic'] = to_gitflic(GitFlic(store['gitflic'], os.environ['GITFLIC_TOKEN']), wanted, before)
+            places['gitflic'], problems['gitflic'] = to_gitflic(GitFlic(store['gitflic'], os.environ['GITFLIC_TOKEN'].strip()), wanted, before)
         except Exception as error:
             # GitFlic не ответил: прежние копии, скорее всего, на месте.
             places['gitflic'], problems['gitflic'] = {s: u for s, u in before.items() if s in wanted}, [str(error)]
