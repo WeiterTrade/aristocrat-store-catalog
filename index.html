@@ -253,6 +253,7 @@ function list() {
         a.foreign && el('span', { className: 'mark' }, 'Чужая разработка'),
         a.countries?.length > 0 && el('span', { className: 'mark off' }, a.countries.join(', ')),
         a.adult && el('span', { className: 'mark' }, '18+'),
+        a.soon && el('span', { className: 'mark' }, 'В разработке'),
         a.pinned && el('span', { className: 'mark off' }, 'Без обновлений'),
         a.hidden && el('span', { className: 'mark off' }, 'Скрыта'))),
       el('p', { className: 'where' }, 'Показывается: ', el('b', {}, shownOn(a))),
@@ -319,6 +320,7 @@ function edit(i, draft) {
     !(android && made) && el('p', {}, 'Телевизор или телефон магазин определит сам по файлу программы, через пару минут здесь появятся галочки.'),
     field('Страны', 'countries', (a.countries || []).join(', '), 'Две буквы через запятую, например KZ, RU. Пусто: видна везде.', { autocapitalize: 'characters' }),
     tick('Только для взрослых, 18+', 'adult', a.adult, 'На карточке в магазине появится метка 18+.'),
+    tick('В разработке', 'soon', a.soon, 'В магазине программа видна, но вместо «Установить» написано «В разработке», и скачать её нельзя. У кого она уже стоит, продолжит работать и обновляться.'),
     tick('Скрыть из магазина', 'hidden', a.hidden),
     el('details', { open: fresh }, el('summary', {}, 'Откуда брать файлы'),
     field('Репозиторий GitHub', 'repo', a.repo, 'Например WeiterTrade/Aristocrat-NET. Новые версии из релизов найдутся сами.', { required: true, autocapitalize: 'off', spellcheck: false }),
@@ -358,7 +360,7 @@ function edit(i, draft) {
       a.icon = icon; chosen = null
     }
     const next = { ...a, id, name: f('name'), author: f('author'), tagline: f('tagline'), description: f('description'), icon,
-      foreign: on('foreign') || undefined, adult: on('adult') || undefined, countries: countries.length ? countries : undefined, hidden: on('hidden') || undefined,
+      foreign: on('foreign') || undefined, adult: on('adult') || undefined, soon: on('soon') || undefined, countries: countries.length ? countries : undefined, hidden: on('hidden') || undefined,
       devices, repo: f('repo'), pinned: on('pinned') || undefined, mirror: on('mirror') || undefined, packages }
     await save(d => { fresh ? d.apps.push(next) : d.apps[i] = next }, `${fresh ? 'Новая программа' : 'Правка'}: ${next.name}`)
     list()

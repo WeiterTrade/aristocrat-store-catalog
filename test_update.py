@@ -37,6 +37,8 @@ class Update(unittest.TestCase):
         a = self.build({'mirror': True, 'foreign': True, 'countries': ['KZ']}, r, mirrors={'a' * 64: {'server': 'https://m/f', 'gitflic': 'https://gitflic.ru/f'}})[0]['apps'][0]
         self.assertEqual(a['packages'][0]['urls'][1:], ['https://gitflic.ru/f', 'https://m/f'])
         self.assertTrue(a['foreign'])
+        self.assertNotIn('soon', a)
+        self.assertTrue(self.build({'soon': True}, r)[0]['apps'][0]['soon'])
         self.assertEqual(a['countries'], ['KZ'])
         self.assertEqual(self.build({'hidden': True}, r)[0]['apps'], [])
 

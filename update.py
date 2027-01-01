@@ -170,6 +170,8 @@ def build(source, previous, mirrors=None):
             made['foreign'] = True
         if app.get('adult'):
             made['adult'] = True
+        if app.get('soon'):
+            made['soon'] = True
         if app.get('countries'):
             made['countries'] = app['countries']
         made['packages'] = []
