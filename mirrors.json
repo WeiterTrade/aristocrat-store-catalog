@@ -1,22 +1,35 @@
 {
- "files": {},
- "problems": {
-  "gitflic": [
-   "aristocrat-app-2.0.5.apk: копия есть, но без входа не скачивается (gitflic.ru ответил 403, ddos-guard)",
-   "aristocrat-app-2.0.5.exe: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
-   "aristocrat-app-2.0.5.deb: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
-   "aristocrat-app-2.0.5.rpm: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
-   "AristocratNET-0.11.0.184-android-arm64-v8a.apk: копия есть, но без входа не скачивается (gitflic.ru ответил 403, ddos-guard)",
-   "AristocratNET-0.11.0.184-android-armeabi-v7a.apk: копия есть, но без входа не скачивается (gitflic.ru ответил 403, ddos-guard)",
-   "AristocratNET-Setup-0.11.0.184.exe: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
-   "obhod_0.11.0.184-1_amd64.deb: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
-   "obhod-0.11.0.184-1.x86_64.rpm: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
-   "AristocratTube_arm64.apk: копия есть, но без входа не скачивается (gitflic.ru ответил 403, ddos-guard)",
-   "AristocratTube_armv7.apk: копия есть, но без входа не скачивается (gitflic.ru ответил 403, ddos-guard)",
-   "Hranilishche.apk: копия есть, но без входа не скачивается (gitflic.ru ответил 403, ddos-guard)",
-   "Hranilishche-Setup.exe: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
-   "hranilishche_amd64.deb: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
-   "hranilishche.x86_64.rpm: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)"
-  ]
- }
+ "files": {
+  "6476371728b57f4a6fbadc5e531f7bd97c9b9c06d9c048c6837cbe9f1e960ded": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/a2d1a108-a7c5-4c7c-ab08-7938f06be8aa/download"
+  },
+  "f99c5ba365e97f71393393287e5a4df9dc2fd9478139afa3c79bc4ab0603b146": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/bf198c8e-ce34-483b-ba78-d9d2f15b6d9a/download"
+  },
+  "02b97b42e40265641cf8f8674758d87da27dc3471caca7aabf7e4ea3c4afea4d": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/c1568e46-4625-440f-9945-1472b40a73bd/download"
+  },
+  "5b8fde8a26ce75ff1163233d9aa8bdee0bae9deb289e23e15a99ed493cd1acb7": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/57245b33-3fe9-4499-906d-424c8794ee72/download"
+  },
+  "8c05d3783bf891dc58d4fcfddac3e4ce425db1d808264bcf1319d37fafd17015": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/99e88489-f488-4cb4-bbde-0b10946dfd6f/download"
+  },
+  "4a88e3b4053676a51e3339aeda192ce3b732d11221e6fa0e45db431784449389": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/67620bcd-877e-4610-a119-279317679b94/download"
+  }
+ },
+ "problems": {},
+ "refused": [
+  "2ed8f5884442d75c4abd8d741e214b369c29eba1a5934e56aef608664424178b",
+  "927142f0303c1dc5afa5dd2b27155aa884452863b535f2f035c86d5cc2250aed",
+  "0437d442fb9a5faf72919f3f962baee078324de19dd6402940bd95b038320652",
+  "7ba48e2cbf935fe87a0f24982a96e4dfca9f2d4581624581b2aac937d30d2c6f",
+  "91b9c6a38ba16c782ba4219fcf8e6db3549dd2d9c0d6223f64e832889092ab92",
+  "11c18501034cdead89b6b6fae677572c43c55cc067f488b0efcfad8c9c5db585",
+  "325d05a048902220d88a54c09103b0cb80f8548f4e2fa4cc217f9210295d7449",
+  "11dbbf1038444ab52eb03b629da2313e3fa3858978fa7ecf7af8f835a95729a4",
+  "9e21c47e9b625f6f978805a41adcd308791c587972fee0f040daf1d7fa73be3d"
+ ],
+ "unchecked": {}
 }
