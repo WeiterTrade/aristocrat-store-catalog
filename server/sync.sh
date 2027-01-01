@@ -19,6 +19,7 @@ load "$base/catalog.json" .new/catalog.json
 load "$base/links.json" .new/links.json
 load "$base/server/get.html" .new/get.html
 load "$base/server/tv.html" .new/tv.html
+load "$base/server/manage.html" .new/manage.html
 failed=0
 while read -r path sum urls; do
   [ -n "$path" ] || continue
@@ -40,8 +41,9 @@ done
 chmod 644 .new/*.json .new/*.html
 mv .new/catalog.json catalog.json
 # Страница для общих ссылок с сайта: <папка>/get/?имя
+# Страница загрузки программ, которые лежат только здесь: <папка>/manage/, под паролем (nginx.conf). Сами программы в own, их этот скрипт не трогает.
 # Страница для людей, как поставить магазин: <папка>/tv/
-mkdir -p get tv; mv .new/tv.html tv/index.html; mv .new/links.json get/links.json; mv .new/get.html get/index.html
+mkdir -p get tv manage own; mv .new/manage.html manage/index.html; mv .new/tv.html tv/index.html; mv .new/links.json get/links.json; mv .new/get.html get/index.html
 
 # Прежние версии убираем через три дня после того, как они пропали из списка.
 if [ "$failed" = 0 ]; then

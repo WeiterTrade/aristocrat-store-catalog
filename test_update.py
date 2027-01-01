@@ -69,6 +69,16 @@ class Update(unittest.TestCase):
         again, made = seen(phone, made, devices=['tv'])
         self.assertEqual((again, made['apps'][0]['packages'][0]['version']), ([['tv']], '2.0'))
 
+    def test_launchers(self):
+        def screen(tag, enabled, *kinds):
+            return [f'      E: {tag} (line=1)', f'        A: android:enabled(0x0101000e)=(type 0x12)0x{enabled}', '        E: intent-filter (line=2)'] + [
+                x for k in ('action.MAIN', *kinds) for x in (f'          E: {k.split(".")[0]} (line=3)', f'            A: android:name(0x01010003)="android.intent.{k}" (Raw: "")')]
+        both = screen('activity-alias', 'ffffffff', 'category.LAUNCHER', 'category.LEANBACK_LAUNCHER')
+        self.assertEqual(update.launchers('\n'.join(both)), ['tv', 'phone'])
+        off = screen('activity', '0', 'category.LEANBACK_LAUNCHER') + screen('activity', 'ffffffff', 'category.LAUNCHER')
+        self.assertEqual(update.launchers('\n'.join(off)), ['phone'])
+        self.assertEqual(update.launchers('\n'.join(screen('receiver', 'ffffffff', 'category.LAUNCHER'))), [])
+
     def test_pinned(self):
         first = self.build({'pinned': True}, [release('1.0', '2026-01-01', [('app-1.0.apk', 'a')])])[0]
         self.assertEqual(first['apps'][0]['packages'][0]['version'], '1.0')

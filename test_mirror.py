@@ -75,7 +75,7 @@ class Mirror(unittest.TestCase):
         script.write_text((HERE / 'server/sync.sh').read_text().replace("--proto '=https' ", ''))
         for n in ('files.txt', 'catalog.json', 'links.json'):
             self.s.github[n] = (self.dir / n).read_bytes()
-        self.s.github |= {'server/get.html': b'page', 'server/tv.html': b'tv', 'icons/a.png': b'icon'}
+        self.s.github |= {'server/get.html': b'page', 'server/tv.html': b'tv', 'server/manage.html': b'manage', 'icons/a.png': b'icon'}
         return subprocess.run(['sh', str(script), str(self.s.folder), f'{self.base}/gh'], capture_output=True, text=True)
 
     def branch(self):
@@ -89,7 +89,7 @@ class Mirror(unittest.TestCase):
         done = self.sync(); self.assertEqual((done.returncode, done.stderr), (0, ''))
         www = self.s.folder
         self.assertEqual(sorted(str(p.relative_to(www)) for p in www.rglob('*') if p.is_file()),
-                         sorted([f"{sha(b'one')[:16]}/Moya-1.apk", f"{sha(b'zip')[:16]}/site.zip", 'catalog.json', 'get/index.html', 'get/links.json', 'tv/index.html', 'icons/a.png']))
+                         sorted([f"{sha(b'one')[:16]}/Moya-1.apk", f"{sha(b'zip')[:16]}/site.zip", 'catalog.json', 'get/index.html', 'get/links.json', 'tv/index.html', 'manage/index.html', 'icons/a.png']))
         second = self.run_mirror()
         self.assertEqual(second['problems'], {}); self.assertEqual(self.branch(), ['Moya-1.apk', 'site.zip'])
         self.assertEqual(second['files'][sha(b'one')]['gitflic'], first['files'][sha(b'one')]['gitflic'])

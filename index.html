@@ -252,6 +252,7 @@ function list() {
       el('div', { className: 'row' }, img, el('div', {}, el('h2', {}, a.name), el('small', {}, a.tagline || ''),
         a.foreign && el('span', { className: 'mark' }, 'Чужая разработка'),
         a.countries?.length > 0 && el('span', { className: 'mark off' }, a.countries.join(', ')),
+        a.adult && el('span', { className: 'mark' }, '18+'),
         a.pinned && el('span', { className: 'mark off' }, 'Без обновлений'),
         a.hidden && el('span', { className: 'mark off' }, 'Скрыта'))),
       el('p', { className: 'where' }, 'Показывается: ', el('b', {}, shownOn(a))),
@@ -266,6 +267,7 @@ function list() {
     el('p', {}, 'Первая программа показана в магазине крупно.'),
     copies.problems?.gitflic?.length > 0 && data.store.gitflic && el('div', { className: 'card' }, el('b', { style: 'color:var(--bad)' }, 'GitFlic не принял файлы'), el('small', {}, copies.problems.gitflic[0]), el('small', {}, 'Магазин пока качает их с GitHub.')),
     el('div', { className: 'tools', style: 'margin:0 0 18px' }, el('button', { className: 'main', onclick: add }, 'Добавить программу')),
+    data.store.server && el('p', {}, el('a', { href: `${data.store.server}/manage/` }, 'Программы, которые лежат только на моём сервере')),
     ...cards,
     el('div', { className: 'tools' },
       el('button', { onclick: () => { delete localStorage.token; delete sessionStorage.token; key = ''; start() } }, 'Выйти'))].filter(Boolean))
@@ -316,6 +318,7 @@ function edit(i, draft) {
       el('small', {}, `В файле программы указано: ${words}. Если это не так, поправьте галочки. При обновлении программы они останутся.`)),
     !(android && made) && el('p', {}, 'Телевизор или телефон магазин определит сам по файлу программы, через пару минут здесь появятся галочки.'),
     field('Страны', 'countries', (a.countries || []).join(', '), 'Две буквы через запятую, например KZ, RU. Пусто: видна везде.', { autocapitalize: 'characters' }),
+    tick('Только для взрослых, 18+', 'adult', a.adult, 'На карточке в магазине появится метка 18+.'),
     tick('Скрыть из магазина', 'hidden', a.hidden),
     el('details', { open: fresh }, el('summary', {}, 'Откуда брать файлы'),
     field('Репозиторий GitHub', 'repo', a.repo, 'Например WeiterTrade/Aristocrat-NET. Новые версии из релизов найдутся сами.', { required: true, autocapitalize: 'off', spellcheck: false }),
@@ -355,7 +358,7 @@ function edit(i, draft) {
       a.icon = icon; chosen = null
     }
     const next = { ...a, id, name: f('name'), author: f('author'), tagline: f('tagline'), description: f('description'), icon,
-      foreign: on('foreign') || undefined, countries: countries.length ? countries : undefined, hidden: on('hidden') || undefined,
+      foreign: on('foreign') || undefined, adult: on('adult') || undefined, countries: countries.length ? countries : undefined, hidden: on('hidden') || undefined,
       devices, repo: f('repo'), pinned: on('pinned') || undefined, mirror: on('mirror') || undefined, packages }
     await save(d => { fresh ? d.apps.push(next) : d.apps[i] = next }, `${fresh ? 'Новая программа' : 'Правка'}: ${next.name}`)
     list()

@@ -39,6 +39,28 @@ def aapt():
     return found
 
 
+def launchers(tree):
+    """На каких устройствах у программы есть значок. Смотрим сам манифест: aapt badging не видит значки, объявленные через activity-alias."""
+    found, screen, filters = set(), False, set()
+    for line in [*tree.split('\n'), 'E: end']:
+        tag = re.match(r'\s*E: ([\w-]+)', line)
+        if tag:
+            if tag[1] not in ('action', 'category'):
+                if screen and 'android.intent.action.MAIN' in filters:
+                    found |= {d for d, c in (('tv', 'LEANBACK_LAUNCHER'), ('phone', 'LAUNCHER')) if f'android.intent.category.{c}' in filters}
+                filters = set()
+            if tag[1] in ('activity', 'activity-alias'):
+                screen = True
+            elif tag[1] not in ('intent-filter', 'action', 'category', 'data', 'meta-data'):
+                screen = False
+        elif re.search(r'A: android:enabled\(0x[0-9a-f]+\)=\(type 0x12\)0x0\b', line):
+            screen = False
+        value = re.search(r'A: android:name\(0x[0-9a-f]+\)="(android\.intent\.(?:action|category)\.\w+)"', line)
+        if value:
+            filters.add(value[1])
+    return [d for d in ('tv', 'phone') if d in found]
+
+
 def read_apk(path):
     text = subprocess.run([aapt(), 'dump', 'badging', path], capture_output=True, text=True).stdout
     head = re.search(r"package: name='([^']+)' versionCode='(\d*)' versionName='([^']*)'", text)
@@ -48,7 +70,7 @@ def read_apk(path):
     extra = re.search(r'^alt-native-code: (.*)$', text, re.M)
     abis = sorted(set(re.findall(r"'([^']+)'", ' '.join(m[1] for m in (native, extra) if m))) & ABIS)
     sdk = re.search(r"^(?:sdkVersion|minSdkVersion):'(\d+)'", text, re.M)
-    devices = [kind for kind, line in (('tv', 'leanback-launchable-activity'), ('phone', 'launchable-activity')) if re.search(rf'^{line}', text, re.M)]
+    devices = launchers(subprocess.run([aapt(), 'dump', 'xmltree', path, 'AndroidManifest.xml'], capture_output=True, text=True).stdout)
     if re.search(r"^\s*uses-feature: name='android.software.leanback'", text, re.M):
         devices = ['tv']  # автор прямо написал: только для телевизора
     return {'id': head[1], 'code': int(head[2] or 0), 'version': head[3], 'minSdk': int(sdk[1]) if sdk else 0, 'abis': abis, 'devices': devices}
@@ -146,6 +168,8 @@ def build(source, previous, mirrors=None):
             made['iconSha256'] = hashlib.sha256((HERE / app['icon']).read_bytes()).hexdigest()
         if app.get('foreign'):
             made['foreign'] = True
+        if app.get('adult'):
+            made['adult'] = True
         if app.get('countries'):
             made['countries'] = app['countries']
         made['packages'] = []
@@ -180,6 +204,8 @@ def build(source, previous, mirrors=None):
         'store': {'notice': store.get('notice', ''), 'catalogs': store.get('catalogs', [])},
         'apps': [one(a) for a in source['apps'] if not a.get('hidden')],
     }
+    if store.get('server'):
+        result['store']['server'] = store['server']  # здесь магазин ищет программы, которых нет на GitHub
     if store.get('tvCode'):
         result['store']['tvCode'] = store['tvCode']
     if store.get('app'):
