@@ -36,6 +36,7 @@ small { display: block; color: var(--muted); font-size: 14px; margin-top: 4px }
 .mark.off { border-color: var(--muted); color: var(--muted) }
 .tabs { display: flex; gap: 6px; align-items: center; margin: 0 0 22px; overflow-x: auto }
 .tabs img { flex: none } .tabs button { flex: 1 0 auto; padding: 0 6px; font-size: 15px }
+@media (max-width: 380px) { .tabs img { display: none } }
 .tabs [aria-current] { background: #fff; color: #0b1226 }
 .where { color: var(--muted); font-size: 14px; margin: 10px 0 0 } .where b { font-weight: 600; color: var(--good) } .where .fail { color: var(--bad) }
 .card .tools button { padding: 0 14px; flex: 1 0 auto }
@@ -146,10 +147,13 @@ function places(sums) {
   const line = el('p', { className: 'where' }, 'Лежит: ', el('b', {}, 'GitHub'))
   for (const [name, title] of [['gitflic', 'GitFlic'], ['server', 'сервер']]) {
     if (!data.store[name]) continue
-    const n = sums.filter(s => copies.files[s]?.[name]).length
+    const own = name === 'gitflic' ? sums.filter(s => !copies.refused?.includes(s)) : sums
+    if (!own.length) { line.append(', GitFlic не берёт такие файлы'); continue }
+    const waits = name === 'gitflic' && own.some(s => copies.unchecked?.[s])
+    const n = own.filter(s => copies.files[s]?.[name]).length
     // Сервер забирает файлы сам по расписанию, для него ожидание не ошибка.
     const failed = name === 'gitflic' && copies.problems?.gitflic?.length
-    line.append(', ', n === sums.length ? el('b', {}, title) : failed ? el('span', { className: 'fail' }, `${title}: ${n ? `скопировано ${n} из ${sums.length}` : 'не скопировано'}`) : `${title}: ${n ? `${n} из ${sums.length}` : 'ещё копируется'}`)
+    line.append(', ', n === own.length ? el('b', {}, title) : waits ? `${title}: копия есть, проверяем скачивание` : failed ? el('span', { className: 'fail' }, `${title}: ${n ? `скопировано ${n} из ${own.length}` : 'не скопировано'}`) : `${title}: ${n ? `${n} из ${own.length}` : 'ещё копируется'}`)
   }
   return line
 }

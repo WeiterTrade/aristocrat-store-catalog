@@ -13,7 +13,6 @@ from update import get
 HERE = Path(__file__).resolve().parent
 API = 'https://api.gitflic.ru'
 SITE = 'https://gitflic.ru'
-REGISTRY = 'https://registry.gitflic.ru'
 RELEASE = 'Файлы магазина'
 TAG = 'files'
 SAFE = r'[0-9A-Za-z_.+-]+'
@@ -90,18 +89,13 @@ class GitFlic:
         """Адрес для людей. В ответе API стоит другой, он без ключа не открывается."""
         return f"{SITE}/project/{self.name}/release/{release['id']}/{file['uuid']}/download"
 
-    def package(self, sha, path):
-        """EXE, DEB и RPM в релизы не берут, для них есть хранилище пакетов."""
-        url = f'{REGISTRY}/project/{self.name}/package/-/generic/store/{sha[:16]}/{path.name}'
-        done = subprocess.run(['curl', '-sS', '--fail', '-o', '/dev/null', '-m', '900', '-K', '-', '--upload-file', str(path), url],
-                              input=f'header = "Authorization: token {self.token}"\n', capture_output=True, text=True)
-        if done.returncode:
-            raise OSError(f'хранилище пакетов не приняло файл ({done.stderr.strip()[-60:]})')
-        return url
-
 
 class WrongKind(OSError):
     pass
+
+
+class Guarded(OSError):
+    """Защита GitFlic не пускает серверы GitHub. Откроется ли у людей, отсюда не узнать."""
 
 
 def same_outside(url, sha):
@@ -111,32 +105,36 @@ def same_outside(url, sha):
             return digest_of(response) == sha
     except urllib.error.HTTPError as error:
         # Кто именно отказал: сам GitFlic, его защита от роботов или хранилище, куда он перенаправил.
+        if error.code == 403 and 'ddos-guard' in (error.headers.get('Server') or '').lower():
+            raise Guarded() from None
         where = urllib.parse.urlsplit(error.url or url).hostname
         raise OSError(f"копия есть, но без входа не скачивается ({where} ответил {error.code}, {error.headers.get('Server') or 'без подписи'})") from None
 
 
-def to_gitflic(service, wanted, before):
+def to_gitflic(service, wanted, before, refused, unchecked):
     release = service.release()
     files = {f['hashSha256'].lower(): f for f in release.get('attachmentFiles') or [] if f.get('hashSha256')}
     copies, problems = {}, []
     for sha, (name, url, _) in wanted.items():
         try:
-            link = before.get(sha) if before.get(sha, '').startswith(REGISTRY) else None
-            if not link and sha not in files:
+            if sha in refused:
+                continue
+            if sha not in files:
                 with tempfile.TemporaryDirectory() as folder:
                     path = Path(folder) / name
                     with open(path, 'wb') as out, get(url) as response:
                         if digest_of(response, out) != sha:
                             raise OSError('файл на GitHub не совпал с каталогом')
-                    try:
-                        release = service.upload(release, path)
-                    except WrongKind:
-                        link = service.package(sha, path)
+                    release = service.upload(release, path)
                 files = {f['hashSha256'].lower(): f for f in release.get('attachmentFiles') or [] if f.get('hashSha256')}
-            link = link or service.link(release, files[sha])
+            link = service.link(release, files[sha])
             if before.get(sha) != link and not same_outside(link, sha):
                 raise OSError('копия скачивается с ошибкой')
             copies[sha] = link
+        except WrongKind:
+            refused.append(sha)  # EXE, DEB и RPM в релизы GitFlic не берёт: запоминаем, чтобы не качать их каждый час
+        except Guarded:
+            unchecked[sha] = link
         except Exception as error:
             problems.append(f'{name}: {error}')
     # Старые версии убираем, только когда все новые на месте.
@@ -176,20 +174,21 @@ def main():
     site = read('site.json', {'files': []})['files']
     for f in site:
         wanted[f['sha256']] = (f['file'], f['url'], f['size'])
-    places, problems = {}, {}
+    places, problems, unchecked = {}, {}, {}
+    refused = [s for s in old.get('refused', []) if s in wanted]
     if store.get('gitflic'):
         before = {sha: c['gitflic'] for sha, c in old['files'].items() if c.get('gitflic')}
         try:
             if not os.environ.get('GITFLIC_TOKEN'):
                 raise ValueError('нет секрета GITFLIC_TOKEN')
-            places['gitflic'], problems['gitflic'] = to_gitflic(GitFlic(store['gitflic'], os.environ['GITFLIC_TOKEN'].strip()), wanted, before)
+            places['gitflic'], problems['gitflic'] = to_gitflic(GitFlic(store['gitflic'], os.environ['GITFLIC_TOKEN'].strip()), wanted, before, refused, unchecked)
         except Exception as error:
             # GitFlic не ответил: прежние копии, скорее всего, на месте.
             places['gitflic'], problems['gitflic'] = {s: u for s, u in before.items() if s in wanted}, [str(error)]
     if store.get('server'):
         places['server'], problems['server'] = on_server(store['server'], wanted)
     files = {sha: {k: place[sha] for k, place in places.items() if sha in place} for sha in wanted}
-    result = {'files': {s: c for s, c in files.items() if c}, 'problems': {k: v for k, v in problems.items() if v}}
+    result = {'files': {s: c for s, c in files.items() if c}, 'problems': {k: v for k, v in problems.items() if v}, 'refused': refused, 'unchecked': unchecked}
     for kind, lines in result['problems'].items():
         for line in lines:
             print(f'::warning::{kind}: {line}')

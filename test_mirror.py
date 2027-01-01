@@ -13,6 +13,9 @@ class Places(http.server.BaseHTTPRequestHandler):
     """/gh/… как GitHub, /project/… как GitFlic, /srv/… как папка сервера."""
     def log_message(self, *a): pass
 
+    def version_string(self):
+        return self.server.guard or 'test'
+
     def answer(self, body, code=200):
         body = body if isinstance(body, bytes) else json.dumps(body).encode()
         self.send_response(code); self.send_header('Content-Length', str(len(body))); self.end_headers()
@@ -29,8 +32,6 @@ class Places(http.server.BaseHTTPRequestHandler):
             return self.answer((s.folder / path[5:]).read_bytes())
         if path == '/project/me/files/release' and self.headers['Authorization'] == 'token secret':
             return self.answer({'_embedded': {'releaseTagModelList': [s.release()] if s.made else []}, 'page': {}})
-        if path in s.packages:
-            return self.answer(s.packages[path])
         if path == '/project/me/files/tag':
             return self.answer({'_embedded': {'tagList': [{'name': t} for t in s.tags]}})
         if path == '/project/me/files/branch/default' and not s.empty:
@@ -56,10 +57,6 @@ class Places(http.server.BaseHTTPRequestHandler):
         s.made = True
         self.answer(s.release())
 
-    def do_PUT(self):
-        self.server.packages[self.path] = self.rfile.read(int(self.headers['Content-Length']))
-        self.answer({}, 201)
-
     def do_DELETE(self):
         gone = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
         self.server.files = [f for f in self.server.files if f['uuid'] not in gone]
@@ -71,7 +68,7 @@ class Mirror(unittest.TestCase):
         self.dir = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, self.dir)
         self.s = s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Places)
         self.base = f'http://127.0.0.1:{s.server_port}'
-        s.github, s.files, s.made, s.closed, s.packages, s.tags, s.empty, s.folder = {'app-1.apk': b'one', 'site.zip': b'zip', 'free.apk': b'free'}, [], False, False, {}, [], False, self.dir / 'www'
+        s.github, s.files, s.made, s.closed, s.guard, s.tags, s.empty, s.folder = {'app-1.apk': b'one', 'site.zip': b'zip', 'free.apk': b'free'}, [], False, False, '', [], False, self.dir / 'www'
         s.release = lambda: {'id': 'r1', 'title': mirror.RELEASE, 'attachmentFiles': [{'name': f['name'], 'uuid': f['uuid'], 'link': 'https://api.example/closed', 'hashSha256': sha(f['data'])} for f in s.files]}
         s.folder.mkdir()
         threading.Thread(target=s.serve_forever, daemon=True).start()
@@ -86,7 +83,7 @@ class Mirror(unittest.TestCase):
         (self.dir / 'catalog.json').write_text(json.dumps({'apps': [{'id': 'a', 'icon': 'icons/a.png', 'packages': [package(name, data)]}, {'id': 'b', 'packages': [package('free.apk', b'free')]}]}))
 
     def run_mirror(self, token='secret'):
-        with mock.patch.object(mirror, 'HERE', self.dir), mock.patch.object(mirror, 'API', self.base), mock.patch.object(mirror, 'SITE', self.base), mock.patch.object(mirror, 'REGISTRY', self.base + '/reg'), mock.patch.dict(os.environ, GITFLIC_TOKEN=token), mock.patch('builtins.print'):
+        with mock.patch.object(mirror, 'HERE', self.dir), mock.patch.object(mirror, 'API', self.base), mock.patch.object(mirror, 'SITE', self.base), mock.patch.dict(os.environ, GITFLIC_TOKEN=token), mock.patch('builtins.print'):
             mirror.main()
         return json.loads((self.dir / 'mirrors.json').read_text())
 
@@ -120,12 +117,13 @@ class Mirror(unittest.TestCase):
         os.utime(old, (0, 0)); self.sync(); self.assertFalse(old.exists())
         self.assertEqual((www / sha(b'two!')[:16] / 'app-2.apk').read_bytes(), b'two!')
 
-    def test_exe_goes_to_packages(self):
-        self.s.github['setup.exe'] = b'exe'; self.app('setup.exe')
+    def test_wrong_kind_and_guard(self):
+        self.s.github['setup.exe'] = b'exe'; self.app('setup.exe'); self.s.guard = 'ddos-guard'; self.s.closed = True
         first = self.run_mirror()
-        self.assertEqual(first['files'][sha(b'exe')]['gitflic'], f"{self.base}/reg/project/me/files/package/-/generic/store/{sha(b'exe')[:16]}/setup.exe")
-        self.s.packages = dict.fromkeys(self.s.packages, b'again')  # второй раз не выгружает и не качает
-        self.assertEqual(self.run_mirror()['files'], first['files'])
+        self.assertEqual((first['refused'], list(first['unchecked']), first['files']), ([sha(b'exe')], [sha(b'zip')], {}))
+        self.assertNotIn('gitflic', first['problems'])
+        del self.s.github['setup.exe']  # второй раз не качаем и не выгружаем
+        self.assertNotIn('gitflic', self.run_mirror()['problems'])
 
     def test_bad_days(self):
         self.s.empty = True
