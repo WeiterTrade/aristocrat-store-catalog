@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:48:28Z",
+ "updated": "2027-01-01T08:52:37Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -365,7 +365,7 @@
      "format": "apk",
      "size": 12083500,
      "urls": [
-      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/hdrezka_1.2.0_all-20270101-084806/hdrezka_1.2.0_all.apk"
+      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/hdrezka_1.2.0_all-20270101-085220/hdrezka_1.2.0_all.apk"
      ]
     }
    ]
