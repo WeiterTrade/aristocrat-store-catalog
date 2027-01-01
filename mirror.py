@@ -102,6 +102,7 @@ def same_outside(url, sha):
     """Скачивает файл так же, как магазин: без ключа. Сверяет сумму."""
     try:
         with get(url) as response:
+            print('имя файла:', response.headers.get('Content-Disposition'), response.headers.get('Content-Type'), urllib.parse.urlsplit(response.url)._replace(query='').geturl())
             return digest_of(response) == sha
     except urllib.error.HTTPError as error:
         # Кто именно отказал: сам GitFlic, его защита от роботов или хранилище, куда он перенаправил.
@@ -128,7 +129,7 @@ def to_gitflic(service, wanted, before, refused, unchecked):
                     release = service.upload(release, path)
                 files = {f['hashSha256'].lower(): f for f in release.get('attachmentFiles') or [] if f.get('hashSha256')}
             link = service.link(release, files[sha])
-            if before.get(sha) != link and not same_outside(link, sha):
+            if (before.get(sha) != link or name.startswith('Hranilishche.apk')) and not same_outside(link, sha):
                 raise OSError('копия скачивается с ошибкой')
             copies[sha] = link
         except WrongKind:
