@@ -487,10 +487,15 @@ const sentParts = new Map()
 
 /** Кладёт файл частями во временную ветку. Дальше его забирает intake.py: он выкладывает релиз и удаляет ветку. */
 async function send(file, meta) {
+  const form = [...main.childNodes], wait = await deliver(file, meta)
+  try { await wait() } catch (error) { main.replaceChildren(...form); throw error }
+}
+/** Отправляет файл и возвращает функцию, которая ждёт, пока его примут. */
+async function deliver(file, meta, title = 'Выгружаю файл') {
   // Части небольшие, чтобы на медленной связи терять при обрыве немного. Но не больше 60: GitHub не любит частых запросов.
   const PART = Math.max(2 << 20, Math.ceil(file.size / 60)), bar = el('progress', { max: 1, value: 0, 'aria-label': 'Выгрузка' }), step = el('p', { role: 'status' }, 'Проверяю файл…')
   const form = [...main.childNodes]
-  main.replaceChildren(el('h1', {}, 'Выгружаю файл'), el('section', { className: 'card' }, el('h2', {}, file.name), bar, step, el('small', {}, 'Не закрывайте страницу и не сворачивайте браузер, пока файл выгружается.')))
+  main.replaceChildren(el('h1', {}, title), el('section', { className: 'card' }, el('h2', {}, file.name), bar, step, el('small', {}, 'Не закрывайте страницу и не сворачивайте браузер, пока файл выгружается.')))
   tell('')
   const leave = e => e.preventDefault()
   addEventListener('beforeunload', leave)
@@ -529,18 +534,74 @@ async function send(file, meta) {
     removeEventListener('beforeunload', leave)
     step.textContent = 'Файл на GitHub. Читаю название, версию и иконку, это займёт пару минут…'
     bar.removeAttribute('value')
-    for (let n = 0; n < 120; n++) {
-      await new Promise(r => setTimeout(r, window.POLL ?? 6000))
-      const gone = await github(`git/ref/heads/${branch}`).then(() => false, e => e.status === 404 || (e.status ? Promise.reject(e) : false))
-      if (gone) return
-      const bad = await api(`upload/result.json?ref=${branch}`).catch(() => null)
-      if (bad) { github(`git/refs/heads/${branch}`, { method: 'DELETE' }).catch(() => {}); throw new Error(JSON.parse(toText(bad.content)).error) }
-    }
-    throw new Error('GitHub долго не отвечает. Загляните в список программ позже.')
+    return () => accepted(branch)
   } catch (error) { main.replaceChildren(...form); throw error } finally { removeEventListener('beforeunload', leave); awake?.release().catch(() => {}) }
+}
+async function accepted(branch) {
+  for (let n = 0; n < 120; n++) {
+    await new Promise(r => setTimeout(r, window.POLL ?? 6000))
+    const gone = await github(`git/ref/heads/${branch}`).then(() => false, e => e.status === 404 || (e.status ? Promise.reject(e) : false))
+    if (gone) return
+    const bad = await api(`upload/result.json?ref=${branch}`).catch(() => null)
+    if (bad) { github(`git/refs/heads/${branch}`, { method: 'DELETE' }).catch(() => {}); throw new Error(JSON.parse(toText(bad.content)).error) }
+  }
+  throw new Error('GitHub долго не отвечает. Загляните в список программ позже.')
 }
 
 // ---- Файлы для сайта ----
+/** Для какой системы файл, по его имени. Человек может поправить. */
+function systemOf(file) {
+  const n = file.toLowerCase(), ext = n.match(/\.(tar\.\w+|\w+)$/)?.[1] ?? ''
+  const cpu = /arm64|aarch64|v8a/.test(n) ? 'arm64' : /armv7|v7a|armeabi/.test(n) ? 'armv7' : ''
+  if (ext === 'apk') return ['Android', cpu].filter(Boolean).join(' ')
+  const portable = /portable/.test(n) ? ' Portable' : ''
+  if (/^(exe|msi)$/.test(ext) || /(^|[^a-z])win(dows)?(?![a-z])/.test(n)) return `Windows${/win(dows)?[-_ ]?7/.test(n) ? ' 7' : ''}${portable || (/^(exe|msi)$/.test(ext) ? '' : ` ${ext.toUpperCase()}`)}`
+  if (/^(deb|rpm|appimage)$/.test(ext) || /linux/.test(n)) return `Linux ${ext === 'appimage' ? 'AppImage' : ext.toUpperCase()}${cpu && ` ${cpu}`}`
+  return ext.toUpperCase() || 'Файл'
+}
+/** Программа для сайта: несколько файлов под одной карточкой. group: существующая карточка или ничего. */
+function uploadGroup(group) {
+  const old = site.files.filter(f => f.group === group && group), rows = el('div')
+  let picked = []
+  const show = () => rows.replaceChildren(...picked.map(p => el('div', { className: 'card' }, el('b', { style: 'overflow-wrap:anywhere' }, p.file.name), el('small', {}, megabytes(p.file.size)),
+    el('label', { style: 'margin:12px 0 0' }, 'Для какой системы', el('input', { value: p.label, maxLength: 40, oninput: e => { p.label = e.target.value; p.note.textContent = note(p) } })), p.note = el('small', {}, note(p)),
+    el('div', { className: 'tools' }, el('button', { type: 'button', 'aria-label': `Не выгружать ${p.file.name}`, onclick: () => { picked = picked.filter(x => x !== p); show() } }, 'Не выгружать')))))
+  const note = p => { const now = old.find(f => f.label === p.label.trim()); return now ? `Заменит версию ${now.version || now.file}. Ссылка останется прежней.` : 'Появится новая ссылка.' }
+  const input = el('input', { type: 'file', multiple: true, onchange: () => {
+    for (const file of input.files) if (!picked.some(p => p.file.name === file.name && p.file.size === file.size)) picked.push({ file, label: systemOf(file.name) })
+    input.value = ''; tell(''); show()
+  } })
+  const form = el('form', {}, el('h1', {}, old[0]?.name ?? 'Программа для сайта'),
+    !old.length && field('Название', 'name', '', null, { required: true, maxLength: 60 }),
+    el('label', { className: 'drop' }, el('span', { className: 'pick' }, 'Выбрать файлы'), input, el('small', {}, 'Можно сразу несколько: APK, EXE, DEB, RPM, архивы.')), rows,
+    !old.length && tick('Мне можно раздавать эти файлы', 'rights', false, 'Это моя программа, автор разрешил или это позволяет лицензия.'),
+    el('p', {}, 'Файлы увидят все, у кого есть ссылка. В магазине их не будет.'),
+    el('div', { className: 'tools' }, el('button', { className: 'main' }, 'Выгрузить'), el('button', { type: 'button', onclick: () => { tell(''); siteList() } }, 'Назад')))
+  let name
+  form.onsubmit = attempt(async () => {
+    if (!picked.length) throw new Error('Сначала выберите файлы')
+    const labels = picked.map(p => p.label.trim())
+    if (labels.some(l => !l)) throw new Error('Напишите у каждого файла, для какой он системы')
+    const twice = labels.find((l, i) => labels.indexOf(l) !== i)
+    if (twice) throw new Error(`Два файла с подписью «${twice}». Подпишите их по-разному, например Windows 7 и Windows 10.`)
+    if (picked.some(p => p.file.size > 500 << 20)) throw new Error('Есть файл больше 500 МБ')
+    if (!old.length && !form.elements.rights.checked) throw new Error('Отметьте, что эти файлы можно раздавать')
+    name ??= old[0]?.name ?? form.elements.name.value.trim()
+    group ??= `g${Date.now().toString(36)}`
+    const all = [...picked], waits = [], take = (p, wait) => { wait.catch(() => {}); waits.push([p, wait]) }
+    let trouble
+    for (const [i, p] of all.entries()) {
+      main.replaceChildren(form)
+      try { take(p, (await deliver(p.file, { file: p.file.name, target: 'site', group, label: p.label.trim(), name }, `Файл ${i + 1} из ${all.length}`))()) } catch (e) { trouble = e; break }
+    }
+    const done = await Promise.allSettled(waits.map(w => w[1]))
+    done.forEach((d, i) => { if (d.status === 'fulfilled') picked = picked.filter(p => p !== waits[i][0]); else trouble ??= new Error(`${waits[i][0].file.name}: ${d.reason.message}`) })
+    await load()
+    if (trouble) { main.replaceChildren(form); show(); throw new Error(picked.length < all.length ? `${trouble.message.replace(/\.$/, '')}. Готово ${all.length - picked.length} из ${all.length}, остальные можно выгрузить ещё раз.` : trouble.message) }
+    siteList(); tell(all.length > 1 ? 'Готово, файлы приняты' : 'Готово, файл принят', 'good')
+  })
+  main.replaceChildren(form); scrollTo(0, 0)
+}
 function siteList() {
   const copy = url => attempt(async () => {
     try { await navigator.clipboard.writeText(url) } catch { prompt('Скопируйте ссылку', url); return }
@@ -548,7 +609,26 @@ function siteList() {
   })
   const link = (title, url) => el('div', { className: 'link' }, el('div', {}, title, el('code', {}, url.replace('https://', ''))), el('button', { onclick: copy(url), 'aria-label': `Скопировать: ${title}` }, 'Скопировать'))
   const server = data.store.server?.replace(/\/+$/, '')
+  const direct = f => { const spare = copies.files[f.sha256] ?? {}; return [link('GitHub', f.url), spare.gitflic && link('GitFlic', spare.gitflic), spare.server && link('Сервер', spare.server)].filter(Boolean) }
+  const facts = f => [f.version && `Версия ${f.version}`, megabytes(f.size), f.updated?.split('-').reverse().join('.')].filter(Boolean).join(', ')
+  const erase = async (gone, title) => {
+    await saveSite(s => { s.files = s.files.filter(f => !gone.some(g => g.id === f.id)) }, `Удалено с сайта: ${title}`)
+    siteList()
+    for (const id of gone.flatMap(f => f.releases ?? [])) await github(`releases/${id}`, { method: 'DELETE' }).catch(e => { if (e.status !== 404) throw e })
+  }
+  /** Карточка программы: у каждой системы своя ссылка. */
+  const program = files => el('section', { className: 'card' }, el('h2', {}, files[0].name), places(files.map(f => f.sha256)),
+    ...files.map(f => el('div', { style: 'margin-top:16px' }, server ? link(f.label, `${server}/get/?${f.id}`) : el('b', {}, f.label), el('small', {}, facts(f)),
+      el('details', { style: 'margin:0;padding:0;background:none', open: !server }, el('summary', {}, 'Прямые ссылки'), ...direct(f), el('small', {}, 'Ведут на эту версию. После выгрузки новой их надо заменить.'),
+        files.length > 1 && el('div', { className: 'tools' }, el('button', { className: 'bad', 'aria-label': `Удалить файл: ${f.label}`, onclick: attempt(async () => { if (confirm(`Удалить «${f.name}, ${f.label}»? Эта ссылка на сайте перестанет работать.`)) await erase([f], `${f.name}, ${f.label}`) }) }, 'Удалить этот файл'))))),
+    el('div', { className: 'tools' }, el('button', { onclick: () => { tell(''); uploadGroup(files[0].group) } }, 'Новые файлы'),
+      el('button', { onclick: attempt(async () => {
+        const title = prompt('Название программы', files[0].name)?.trim()
+        if (title) { await saveSite(s => { for (const f of s.files) if (f.group === files[0].group) f.name = title }, `Название программы: ${title}`); siteList() }
+      }) }, 'Переименовать'),
+      el('button', { className: 'bad', onclick: attempt(async () => { if (confirm(`Удалить «${files[0].name}» и все её файлы? Ссылки на сайте перестанут работать.`)) await erase(files, files[0].name) }) }, 'Удалить')))
   const cards = site.files.map((f, i) => {
+    if (f.group) return site.files.findIndex(x => x.group === f.group) === i && program(site.files.filter(x => x.group === f.group))
     const spare = copies.files[f.sha256] ?? {}
     return el('section', { className: 'card' }, el('h2', {}, f.name), el('small', {}, [f.version && `Версия ${f.version}`, megabytes(f.size), f.updated?.split('-').reverse().join('.')].filter(Boolean).join(', ')),
       places([f.sha256]),
@@ -569,9 +649,9 @@ function siteList() {
         }) }, 'Удалить')))
   })
   main.replaceChildren(tabs('site'), el('h1', {}, 'Файлы для сайта'),
-    el('p', {}, server ? 'Этих файлов нет в магазине. Общая ссылка сама выбирает, откуда скачать, и не меняется с новой версией.' : 'Этих файлов нет в магазине. Общая ссылка, которая сама выбирает место, появится, когда в настройках будет адрес папки на сервере.'),
-    el('div', { className: 'tools', style: 'margin:0 0 18px' }, el('button', { className: 'main', onclick: () => upload({ site: true }) }, 'Выгрузить файл')),
-    ...(cards.length ? cards : [el('p', {}, 'Пока ничего не выгружено.')]))
+    el('p', {}, server ? 'Этих файлов нет в магазине. Ссылка сама выбирает, откуда скачать, и не меняется с новой версией. У программы своя ссылка на каждую систему.' : 'Этих файлов нет в магазине. Постоянные ссылки, которые не меняются с новой версией, появятся, когда в настройках будет адрес папки на сервере.'),
+    el('div', { className: 'tools', style: 'margin:0 0 18px' }, el('button', { className: 'main', onclick: () => { tell(''); uploadGroup() } }, 'Добавить программу'), el('button', { onclick: () => upload({ site: true }) }, 'Выгрузить файл')),
+    ...(cards.length ? cards.filter(Boolean) : [el('p', {}, 'Пока ничего не выгружено.')]))
   scrollTo(0, 0)
 }
 

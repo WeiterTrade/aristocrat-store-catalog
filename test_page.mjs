@@ -16,14 +16,18 @@ page.on('dialog', d => d.accept())
 page.on('pageerror', e => errors.push(e.message))
 await page.route('https://store.test/', r => r.fulfill({ contentType: 'text/html', body: readFileSync(new URL('index.html', import.meta.url)) }))
 const blobs = [], sent = [], deleted = []
-let drop = 0, trees, branch, verdict = null
+let drop = 0, trees, verdict = null
+const branches = new Set()
+let refuse = null
 // Вместо Actions: «принимает» выгруженный файл.
 const accept = meta => {
-  branch = null
   if (meta.target === 'site') {
     const s = JSON.parse(files['site.json']), old = s.files.find(f => f.id === meta.site)
     const f = { version: '1.4', file: meta.file, size: meta.size, sha256: meta.sha256, updated: '2027-01-01', url: `https://github.com/me/cat/releases/download/v/${meta.file}`, releases: [7] }
-    old ? Object.assign(old, f, { version: '1.5' }) : s.files.push({ id: 'moy-arhiv', name: meta.name, ...f })
+    const same = meta.group && s.files.find(f => f.group === meta.group && f.label === meta.label)
+    if (same) Object.assign(same, f, { version: '1.5' })
+    else if (meta.group) s.files.push({ id: `${meta.name}-${meta.label}`.toLowerCase().replaceAll(' ', '-'), name: meta.name, group: meta.group, label: meta.label, ...f })
+    else old ? Object.assign(old, f, { version: '1.5' }) : s.files.push({ id: 'moy-arhiv', name: meta.name, ...f })
     files['site.json'] = Buffer.from(JSON.stringify(s))
   } else {
     const d = JSON.parse(files['apps.json'])
@@ -45,16 +49,17 @@ await page.route('https://api.github.com/**', r => {
   if (url.endsWith('/git/commits')) return json(201, { sha: 'c' })
   if (at('/git/commits/')) return json(200, { tree: { sha: 'base' } })
   if (url.endsWith('/git/refs')) {
-    branch = q.postDataJSON().ref.replace('refs/heads/', '')
+    const branch = q.postDataJSON().ref.replace('refs/heads/', '')
+    branches.add(branch)
     const meta = JSON.parse(trees.tree.at(-1).content)
-    sent.push({ meta, data: Buffer.concat(trees.tree.slice(0, -1).map(t => blobs[t.sha.slice(1)])) })
-    if (!verdict) setTimeout(() => accept(meta), 400)
+    sent.push({ meta, branch, data: Buffer.concat(trees.tree.slice(0, -1).map(t => blobs[t.sha.slice(1)])) })
+    if (!verdict && !(refuse && meta.file === refuse)) setTimeout(() => { accept(meta); branches.delete(branch) }, 400)
     return json(201, {})
   }
   if (at('/git/ref/heads/main')) return json(200, { object: { sha: 'h' } })
-  if (at('/git/ref/heads/upload')) return branch ? json(200, {}) : json(404, {})
+  if (at('/git/ref/heads/upload')) return branches.has(url.split('/git/ref/heads/')[1]) ? json(200, {}) : json(404, {})
   if (m === 'DELETE') { deleted.push(url.split('/').slice(2).join('/')); return r.fulfill({ status: 204, headers: cors }) }
-  if (at('upload/result.json')) return verdict ? json(200, { content: b64(JSON.stringify({ error: verdict })) }) : json(404, {})
+  if (at('upload/result.json')) return verdict || (refuse && sent.find(x => x.meta.file === refuse && url.endsWith(x.branch))) ? json(200, { content: b64(JSON.stringify({ error: verdict ?? 'Не вышло' })) }) : json(404, {})
   if (url.startsWith('autor/Radio')) return json(200, url.endsWith('/readme') ? { content: b64('# Radio Box: player\n\n![x](y.png)\n\n- one\n\nСлушает **радио** со всего мира, [сайт](http://x) не нужен.\n') }
     : at('/releases') ? [{ assets: [{ name: 'src.zip' }] }, { assets: ['radio-1.2.3-arm64.apk', 'Radio-Setup.exe', 'radio_1.2.3_amd64.deb'].map(name => ({ name })) }] : { name: 'Radio', description: 'Радио для телевизора' })
   const path = decodeURIComponent(url.split('/contents/')[1])
@@ -156,6 +161,33 @@ await press('Новая версия'); await pick('Moy-Arhiv-2.zip', Buffer.fro
 assert.equal(sent.at(-1).meta.site, 'moy-arhiv'); assert.equal(JSON.parse(files['site.json']).files.length, 1)
 await press('Удалить'); await said('Сохранено'); await page.getByText('Пока ничего').waitFor(); await page.waitForTimeout(100)
 assert.deepEqual(deleted.at(-1), 'releases/7')
+// программа для сайта: файлы для разных систем, у каждой своя ссылка
+const pickAll = list => page.locator('input[type=file]').setInputFiles(list.map(([name, text]) => ({ name, mimeType: 'application/octet-stream', buffer: Buffer.from(text) })))
+const labels = () => page.getByLabel('Для какой системы').evaluateAll(all => all.map(e => e.value))
+await press('Добавить программу'); await fill('Название', 'Моя программа')
+await pickAll([['app-1.4.apk', 'a'], ['App-1.4-win10-11-setup.exe', 'b'], ['App-1.4-win7-setup.exe', 'c'], ['app_1.4_amd64.deb', 'd'], ['app-1.4.x86_64.rpm', 'e']])
+assert.deepEqual(await labels(), ['Android', 'Windows', 'Windows 7', 'Linux DEB', 'Linux RPM'])
+await page.getByLabel('Для какой системы').nth(2).fill('Windows'); await press('Выгрузить'); await said('подписью «Windows»')
+await page.getByLabel('Для какой системы').nth(2).fill('Windows 7'); await press('Выгрузить'); await said('можно раздавать')
+await page.getByLabel('Мне можно раздавать').check(); await quiet(); await shot('16-neskolko')
+const was = sent.length; await press('Выгрузить'); await said('файлы приняты')
+assert.equal(new Set(sent.slice(was).map(x => x.meta.group)).size, 1); assert.equal(sent.length, was + 5)
+await page.getByRole('heading', { name: 'Моя программа' }).waitFor(); await quiet(); await shot('17-programma-dlya-sayta')
+assert.equal(await page.locator('section.card').count(), 1)
+await page.getByRole('button', { name: 'Скопировать: Windows', exact: true }).click(); await said('скопирована')
+assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'https://files.example/store/get/?моя-программа-windows')
+// новая версия одного файла: остальные не тронуты; один из двух не принят, второй раз уходит только он
+const group = () => JSON.parse(files['site.json']).files
+const others = group().filter(f => f.label !== 'Windows')
+await press('Новые файлы'); await pickAll([['App-1.5-setup.exe', 'bb'], ['app-1.5-arm64-v8a.apk', 'aa']])
+await page.getByText('Заменит версию 1.4').waitFor(); await page.getByText('Появится новая ссылка').waitFor()
+refuse = 'app-1.5-arm64-v8a.apk'; await press('Выгрузить'); await said('Готово 1 из 2'); assert.deepEqual(await labels(), ['Android arm64'])
+refuse = null; await press('Выгрузить'); await said('файл принят')
+assert.deepEqual(group().filter(f => !['Windows', 'Android arm64'].includes(f.label)), others)
+assert.deepEqual(group().map(f => [f.label, f.version]).filter(f => f[0] === 'Windows'), [['Windows', '1.5']])
+const card2 = page.locator('section.card'); await card2.getByText('Прямые ссылки').nth(5).click()
+await page.getByRole('button', { name: 'Удалить файл: Android arm64' }).click(); await said('Сохранено'); assert.equal(group().length, 5)
+await page.waitForTimeout(100); await press('Удалить'); await said('Сохранено'); await page.getByText('Пока ничего').waitFor(); assert.equal(group().length, 0); await page.waitForTimeout(150)
 files['mirrors.json'] = Buffer.from(JSON.stringify({ files: {}, problems: { gitflic: ['создание релиза: у ключа не хватает прав'] } }))
 await page.reload(); await page.getByText('GitFlic не принял файлы').waitFor(); assert.equal(await page.getByText('GitFlic: не скопировано').count(), 4); assert.equal(await page.getByText('GitFlic: ещё копируется').count(), 0); await shot('12-oshibka')
 // вручную

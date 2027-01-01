@@ -102,7 +102,21 @@ def publish(name, title, body, path):
 
 
 def site_entry(files, meta, found):
-    """Файл только для сайта. При новой версии запись и её номер остаются, поэтому общая ссылка не меняется."""
+    """Файл только для сайта. При новой версии запись и её номер остаются, поэтому общая ссылка не меняется.
+
+    У программы для нескольких систем записей несколько: group у них общий, label свой (Android, Windows, Linux DEB).
+    """
+    group, label = meta.get('group'), meta.get('label')
+    if group:
+        if not label:
+            raise Refused('Не указано, для какой системы файл.')
+        entry = next((f for f in files if f.get('group') == group and f['label'] == label), None)
+        if not entry:
+            name = next((f['name'] for f in files if f.get('group') == group), None) or meta.get('name') or found['name'] or group
+            entry = {'id': slug(f'{name}-{label}', {f['id'] for f in files}), 'name': name, 'group': group, 'label': label}
+            last = max((i for i, f in enumerate(files) if f.get('group') == group), default=len(files) - 1)
+            files.insert(last + 1, entry)
+        return entry
     entry = next((f for f in files if f['id'] == meta.get('site')), None)
     if meta.get('site') and not entry:
         raise Refused('Этого файла уже нет в списке.')
@@ -183,7 +197,7 @@ def main():
                 # На сайт можно выложить любой файл, даже если паспорт из него не прочитать.
                 if meta.get('target') != 'site':
                     raise Refused(str(error)) if isinstance(error, ValueError) else error
-                found = {'name': '', 'version': ''}
+                found = {'name': '', 'version': next(iter(re.findall(r'\d+(?:\.\d+)+', meta['file'])), '')}
             save(meta, found, file.name)
     except Exception as error:
         text = str(error) if isinstance(error, Refused) else 'Не получилось обработать файл. Подробности в разделе Actions на GitHub.'

@@ -78,6 +78,14 @@ class Intake(unittest.TestCase):
         two = self.upload({'version': '2.0'}, b'new-version', target='site', site='moya-programma')
         self.assertEqual([(f['id'], f['version'], f['size'], f['releases']) for f in two], [('moya-programma', '2.0', 11, [7, 7])])
 
+    def test_site_program_for_many_systems(self):
+        up = lambda label, version='1.0', file='p.apk': self.upload({'version': version}, target='site', file=file, group='g1', label=label, name='Моя программа')
+        up('Android'); self.upload({}, target='site', file='x.zip', name='Другое'); two = up('Windows', file='p.exe')
+        self.assertEqual([(f['id'], f.get('label')) for f in two], [('moya-programma-android', 'Android'), ('moya-programma-windows', 'Windows'), ('drugoe', None)])
+        new = up('Android', '2.0')
+        self.assertEqual([(f['id'], f['version']) for f in new], [('moya-programma-android', '2.0'), ('moya-programma-windows', '1.0'), ('drugoe', '1.0')])
+        self.assertEqual(new[1:], two[1:])
+
     def test_main_changed_meanwhile(self):
         other = self.dir / 'other'
         def race():
