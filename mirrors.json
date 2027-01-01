@@ -2,7 +2,21 @@
  "files": {},
  "problems": {
   "gitflic": [
-   "создание релиза: нет такого проекта или ключ его не видит"
+   "aristocrat-app-2.0.5.apk: HTTP Error 403: ",
+   "aristocrat-app-2.0.5.exe: файл не принят ({\"type\":\"org.springframework.web.HttpMediaTypeNotSupportedException.type\",\"title\":\"org.springframework.web.HttpMediaTypeNotSupportedException.title\",\"status\":415,\"detail\":\"Файл: aristocrat-app-2.0.5.e)",
+   "aristocrat-app-2.0.5.deb: файл не принят ({\"type\":\"org.springframework.web.HttpMediaTypeNotSupportedException.type\",\"title\":\"org.springframework.web.HttpMediaTypeNotSupportedException.title\",\"status\":415,\"detail\":\"Файл: aristocrat-app-2.0.5.d)",
+   "aristocrat-app-2.0.5.rpm: файл не принят ({\"type\":\"org.springframework.web.HttpMediaTypeNotSupportedException.type\",\"title\":\"org.springframework.web.HttpMediaTypeNotSupportedException.title\",\"status\":415,\"detail\":\"Файл: aristocrat-app-2.0.5.r)",
+   "AristocratNET-0.11.0.184-android-arm64-v8a.apk: HTTP Error 403: ",
+   "AristocratNET-0.11.0.184-android-armeabi-v7a.apk: HTTP Error 403: ",
+   "AristocratNET-Setup-0.11.0.184.exe: файл не принят ({\"type\":\"org.springframework.web.HttpMediaTypeNotSupportedException.type\",\"title\":\"org.springframework.web.HttpMediaTypeNotSupportedException.title\",\"status\":415,\"detail\":\"Файл: AristocratNET-Setup-0.)",
+   "obhod_0.11.0.184-1_amd64.deb: файл не принят ({\"type\":\"org.springframework.web.HttpMediaTypeNotSupportedException.type\",\"title\":\"org.springframework.web.HttpMediaTypeNotSupportedException.title\",\"status\":415,\"detail\":\"Файл: obhod_0.11.0.184-1_amd)",
+   "obhod-0.11.0.184-1.x86_64.rpm: файл не принят ({\"type\":\"org.springframework.web.HttpMediaTypeNotSupportedException.type\",\"title\":\"org.springframework.web.HttpMediaTypeNotSupportedException.title\",\"status\":415,\"detail\":\"Файл: obhod-0.11.0.184-1.x86)",
+   "AristocratTube_arm64.apk: HTTP Error 403: ",
+   "AristocratTube_armv7.apk: HTTP Error 403: ",
+   "Hranilishche.apk: HTTP Error 403: ",
+   "Hranilishche-Setup.exe: файл не принят ({\"type\":\"org.springframework.web.HttpMediaTypeNotSupportedException.type\",\"title\":\"org.springframework.web.HttpMediaTypeNotSupportedException.title\",\"status\":415,\"detail\":\"Файл: Hranilishche-Setup.exe)",
+   "hranilishche_amd64.deb: файл не принят ({\"type\":\"org.springframework.web.HttpMediaTypeNotSupportedException.type\",\"title\":\"org.springframework.web.HttpMediaTypeNotSupportedException.title\",\"status\":415,\"detail\":\"Файл: hranilishche_amd64.deb)",
+   "hranilishche.x86_64.rpm: файл не принят ({\"type\":\"org.springframework.web.HttpMediaTypeNotSupportedException.type\",\"title\":\"org.springframework.web.HttpMediaTypeNotSupportedException.title\",\"status\":415,\"detail\":\"Файл: hranilishche.x86_64.rp)"
   ]
  }
 }
