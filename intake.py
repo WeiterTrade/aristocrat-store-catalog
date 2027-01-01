@@ -5,7 +5,7 @@
 Здесь части собираются, проверяются, из файла читаются название, версия и иконка, сам файл уходит в релиз,
 программа попадает в apps.json (а файл для сайта в site.json), ветка удаляется. Если что-то не так, в ветке остаётся upload/result.json с причиной.
 """
-import hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.request
+import hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -165,17 +165,63 @@ def save_app(main, meta, found, path, published):
     return app
 
 
+STORE_ID, STORE_FILE = 'io.github.weitertrade.store', 'Aristocrat-Store.apk'
+
+
+def publish_fixed(path):
+    """Сам магазин по адресу, который не меняется: …/releases/download/store/Aristocrat-Store.apk. На него ведёт код Downloader."""
+    base = f'https://api.github.com/repos/{REPO}/releases'
+    try:
+        release = github('GET', f'{base}/tags/store')
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+        release = github('POST', base, {'tag_name': 'store', 'name': 'Aristocrat Store: последняя версия', 'target_commitish': 'main', 'make_latest': 'false',
+                                        'body': 'Адрес файла не меняется, по нему магазин ставят на телевизор.'})
+    # Новый файл сначала ложится рядом: пока он идёт, прежний ещё скачивается.
+    for asset in release.get('assets', []):
+        if asset['name'] == 'next.apk':
+            github('DELETE', f"{base}/assets/{asset['id']}")
+    fresh = github('POST', f"https://uploads.github.com/repos/{REPO}/releases/{release['id']}/assets?name=next.apk", Path(path).read_bytes(), 'application/vnd.android.package-archive')
+    for asset in release.get('assets', []):
+        if asset['name'] == STORE_FILE:
+            github('DELETE', f"{base}/assets/{asset['id']}")
+    github('PATCH', f"{base}/assets/{fresh['id']}", {'name': STORE_FILE})
+
+
+def save_store(main, meta, found, path, published):
+    """Новая версия самого магазина: постоянный адрес для телевизора и запись, по которой магазин обновляет себя."""
+    if found['id'] != STORE_ID:
+        raise Refused(f"Это не магазин, а {found['name'] or meta['file']}. Здесь нужен файл Aristocrat Store.")
+    source = json.loads((main / 'apps.json').read_text('utf8'))
+    now = json.loads((main / 'catalog.json').read_text('utf8')).get('store', {}).get('app') or {}
+    if any(p.get('code', 0) > found.get('code', 0) for p in now.get('packages', [])):
+        raise Refused(f"Эта версия старше той, что уже выложена: {now['packages'][0]['version']}.")
+    name = f"aristocrat-store_{re.sub(r'[^0-9A-Za-z.]+', '-', found['version'])}_all.apk"
+    if name not in published:
+        publish(name, f"Aristocrat Store {found['version']}", 'Сам магазин.', path)
+        publish_fixed(path)
+        published.append(name)
+    app = {'id': 'aristocrat-store', 'name': 'Aristocrat Store', 'author': 'Aristocrat TEAM', 'repo': REPO, 'mirror': True,
+           'packages': [{'os': 'android', 'file': 'aristocrat-store_*_all.apk'}]}
+    source['store']['app'] = app
+    (main / 'apps.json').write_text(json.dumps(source, ensure_ascii=False, indent=2) + '\n', 'utf8')
+    subprocess.run([sys.executable, 'update.py'], cwd=main, check=True)
+    return app
+
+
 def save(meta, found, path):
     """Правит main. Если его тем временем изменили, берёт свежий и повторяет."""
     published, for_site = [], meta.get('target') == 'site'
+    put = {'site': save_site, 'store': save_store}.get(meta.get('target'), save_app)
     with tempfile.TemporaryDirectory() as folder:
         main = Path(folder) / 'main'
         git('fetch', '-q', '--depth=1', 'origin', 'main')
         git('worktree', 'add', '-q', '--detach', str(main), 'FETCH_HEAD')
         for attempt in range(6):
-            made = save_site(main, meta, found, path, published) if for_site else save_app(main, meta, found, path, published)
+            made = put(main, meta, found, path, published)
             git('add', '-A', cwd=main)
-            git('commit', '-qm', f"Выгружен файл{' для сайта' * for_site}: {made['name']} {found['version']}", cwd=main)
+            git('commit', '--allow-empty', '-qm', f"Выгружен файл{' для сайта' * for_site}: {made['name']} {found['version']}", cwd=main)
             try:
                 git('push', '-q', 'origin', 'HEAD:main', cwd=main)
                 return made

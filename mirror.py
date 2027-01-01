@@ -337,7 +337,9 @@ def main():
     source, catalog, old = read('apps.json', {}), read('catalog.json', {}), read('mirrors.json', {'files': {}, 'problems': {}})
     allowed = {a['id'] for a in source['apps'] if a.get('mirror')}
     store, wanted, foreign = source['store'], {}, set()
-    for app in catalog.get('apps', []):
+    if (store.get('app') or {}).get('mirror'):
+        allowed.add(store['app']['id'])
+    for app in [*catalog.get('apps', []), *filter(None, [catalog.get('store', {}).get('app')])]:
         for p in app['packages'] if app['id'] in allowed else []:
             wanted[p['sha256']] = (nice_name(app, p), p['urls'][0], p['size'])
             if app.get('foreign'):

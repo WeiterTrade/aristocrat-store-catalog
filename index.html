@@ -603,11 +603,6 @@ function uploadGroup(group) {
   main.replaceChildren(form); scrollTo(0, 0)
 }
 function siteList() {
-  const copy = url => attempt(async () => {
-    try { await navigator.clipboard.writeText(url) } catch { prompt('Скопируйте ссылку', url); return }
-    tell('Ссылка скопирована', 'good')
-  })
-  const link = (title, url) => el('div', { className: 'link' }, el('div', {}, title, el('code', {}, url.replace('https://', ''))), el('button', { onclick: copy(url), 'aria-label': `Скопировать: ${title}` }, 'Скопировать'))
   const server = data.store.server?.replace(/\/+$/, '') || new URL('.', location.href).href.slice(0, -1) // без сервера страница ссылок живёт рядом с панелью
   const direct = f => { const spare = copies.files[f.sha256] ?? {}; return [link('GitHub', f.url), spare.gitflic && link('GitFlic', spare.gitflic), spare.server && link('Сервер', spare.server)].filter(Boolean) }
   const facts = f => [f.version && `Версия ${f.version}`, megabytes(f.size), f.updated?.split('-').reverse().join('.')].filter(Boolean).join(', ')
@@ -662,6 +657,31 @@ function uniqueId(name) {
   return id
 }
 
+/** Ссылка с кнопкой «Скопировать». */
+const copy = url => attempt(async () => {
+  try { await navigator.clipboard.writeText(url) } catch { prompt('Скопируйте ссылку', url); return }
+  tell('Ссылка скопирована', 'good')
+})
+const link = (title, url) => el('div', { className: 'link' }, el('div', {}, title, el('code', {}, url.replace('https://', ''))), el('button', { type: 'button', onclick: copy(url), 'aria-label': `Скопировать: ${title}` }, 'Скопировать'))
+
+/** Сам магазин: новая версия и адрес, который не меняется. */
+function storeForm() {
+  const pick = el('input', { type: 'file', accept: '.apk', 'aria-label': 'Файл магазина' }), name = el('b', {}), b = el('button', { className: 'main', disabled: true }, 'Выложить')
+  pick.onchange = () => { name.textContent = pick.files[0]?.name ?? ''; b.disabled = !pick.files[0] }
+  const form = el('form', { className: 'card', style: 'margin-top:28px' }, el('h2', {}, 'Сам магазин'),
+    el('p', { style: 'margin-top:8px' }, 'Файл Aristocrat Store для телевизоров и телефонов. Он будет открыт для всех. У кого магазин уже стоит, тому он предложит обновиться.'),
+    data.store.app && link('Постоянный адрес', `https://github.com/${repo}/releases/download/store/Aristocrat-Store.apk`),
+    el('label', { className: 'drop', style: 'margin-top:16px' }, el('span', { className: 'pick' }, data.store.app ? 'Выбрать новую версию' : 'Выбрать файл'), pick, name),
+    el('div', { className: 'tools' }, b))
+  form.onsubmit = attempt(async () => {
+    const f = pick.files[0]
+    if (!/\.apk$/i.test(f.name)) throw new Error('Нужен файл APK')
+    await send(f, { file: f.name, target: 'store' })
+    await load(); settings(); tell('Готово, магазин выложен', 'good')
+  })
+  return form
+}
+
 function settings() {
   const s = data.store
   const form = el('form', {},
@@ -688,7 +708,7 @@ function settings() {
     await save(d => Object.assign(d.store, { tvCode: form.tvCode.value.trim() || undefined, notice: form.notice.value.trim(), catalogs: lines('catalogs'), gitflic: lines('gitflic')[0] ?? '', gitflicLimit: limit === 4 ? undefined : limit, server: (lines('server')[0] ?? '').replace(/\/+$/, '') }), 'Настройки магазина')
     list()
   })
-  main.replaceChildren(form, passwordForm()); scrollTo(0, 0)
+  main.replaceChildren(form, storeForm(), passwordForm()); scrollTo(0, 0)
 }
 
 async function start() {

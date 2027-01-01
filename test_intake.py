@@ -49,9 +49,31 @@ class Intake(unittest.TestCase):
             return 'tag', 7
         with mock.patch.object(intake, 'HERE', self.work), mock.patch.object(passport, 'read', lambda p, n: whole), mock.patch.object(intake, 'publish', publish):
             intake.main()
-        return json.loads(sh('git', 'show', 'main:site.json', cwd=self.origin))['files'] if meta.get('target') else json.loads(sh('git', 'show', 'main:apps.json', cwd=self.origin))['apps']
+        return json.loads(sh('git', 'show', 'main:site.json', cwd=self.origin))['files'] if meta.get('target') == 'site' else json.loads(sh('git', 'show', 'main:apps.json', cwd=self.origin))['apps']
 
     race = None
+
+    def test_store_itself(self):
+        calls, have = [], {'id': 1, 'assets': []}
+        def github(method, url, body=None, kind=''):
+            calls.append((method, url.split('/releases')[1]))
+            if method == 'GET' and not have['assets']:
+                raise intake.urllib.error.HTTPError(url, 404, '', {}, None)
+            if 'uploads.' in url:
+                have['assets'].append({'id': 50 + len(calls), 'name': 'next.apk'}); return have['assets'][-1]
+            if method == 'PATCH':
+                have['assets'][-1]['name'] = body['name']
+            return json.loads(json.dumps(have))
+        with mock.patch.object(intake, 'github', github):
+            self.upload({'id': intake.STORE_ID, 'code': 3, 'version': '0.1.3'}, target='store')
+            self.assertEqual([c[0] for c in calls], ['GET', 'POST', 'POST', 'PATCH'])
+            calls.clear(); self.upload({'id': intake.STORE_ID, 'code': 4, 'version': '0.1.4'}, target='store')
+            self.assertEqual([c[0] for c in calls], ['GET', 'POST', 'DELETE', 'PATCH'])  # прежний стёрт, только когда новый уже на месте
+        source = json.loads(sh('git', 'show', 'main:apps.json', cwd=self.origin))
+        self.assertEqual((source['apps'], source['store']['app']['packages']), ([], [{'os': 'android', 'file': 'aristocrat-store_*_all.apk'}]))
+        with mock.patch.object(intake, 'github', github), self.assertRaises(intake.Refused):
+            self.upload({'code': 9}, target='store')  # чужой файл
+        self.assertEqual(sorted(p.name for p in self.releases.iterdir()), ['aristocrat-store_0.1.3_all.apk', 'aristocrat-store_0.1.4_all.apk'])
 
     def branches(self):
         return sh('git', 'branch', '--format=%(refname:short)', cwd=self.origin).split()
