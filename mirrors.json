@@ -2,21 +2,21 @@
  "files": {},
  "problems": {
   "gitflic": [
-   "aristocrat-app-2.0.5.apk: копия есть, но без входа не скачивается (api.gitflic.ru ответил 403, ddos-guard)",
-   "aristocrat-app-2.0.5.exe: GitFlic не принимает файлы такого вида",
-   "aristocrat-app-2.0.5.deb: GitFlic не принимает файлы такого вида",
-   "aristocrat-app-2.0.5.rpm: GitFlic не принимает файлы такого вида",
-   "AristocratNET-0.11.0.184-android-arm64-v8a.apk: копия есть, но без входа не скачивается (api.gitflic.ru ответил 403, ddos-guard)",
-   "AristocratNET-0.11.0.184-android-armeabi-v7a.apk: копия есть, но без входа не скачивается (api.gitflic.ru ответил 403, ddos-guard)",
-   "AristocratNET-Setup-0.11.0.184.exe: GitFlic не принимает файлы такого вида",
-   "obhod_0.11.0.184-1_amd64.deb: GitFlic не принимает файлы такого вида",
-   "obhod-0.11.0.184-1.x86_64.rpm: GitFlic не принимает файлы такого вида",
-   "AristocratTube_arm64.apk: копия есть, но без входа не скачивается (api.gitflic.ru ответил 403, ddos-guard)",
-   "AristocratTube_armv7.apk: копия есть, но без входа не скачивается (api.gitflic.ru ответил 403, ddos-guard)",
-   "Hranilishche.apk: копия есть, но без входа не скачивается (api.gitflic.ru ответил 403, ddos-guard)",
-   "Hranilishche-Setup.exe: GitFlic не принимает файлы такого вида",
-   "hranilishche_amd64.deb: GitFlic не принимает файлы такого вида",
-   "hranilishche.x86_64.rpm: GitFlic не принимает файлы такого вида"
+   "aristocrat-app-2.0.5.apk: копия есть, но без входа не скачивается (gitflic.ru ответил 403, ddos-guard)",
+   "aristocrat-app-2.0.5.exe: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
+   "aristocrat-app-2.0.5.deb: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
+   "aristocrat-app-2.0.5.rpm: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
+   "AristocratNET-0.11.0.184-android-arm64-v8a.apk: копия есть, но без входа не скачивается (gitflic.ru ответил 403, ddos-guard)",
+   "AristocratNET-0.11.0.184-android-armeabi-v7a.apk: копия есть, но без входа не скачивается (gitflic.ru ответил 403, ddos-guard)",
+   "AristocratNET-Setup-0.11.0.184.exe: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
+   "obhod_0.11.0.184-1_amd64.deb: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
+   "obhod-0.11.0.184-1.x86_64.rpm: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
+   "AristocratTube_arm64.apk: копия есть, но без входа не скачивается (gitflic.ru ответил 403, ddos-guard)",
+   "AristocratTube_armv7.apk: копия есть, но без входа не скачивается (gitflic.ru ответил 403, ddos-guard)",
+   "Hranilishche.apk: копия есть, но без входа не скачивается (gitflic.ru ответил 403, ddos-guard)",
+   "Hranilishche-Setup.exe: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
+   "hranilishche_amd64.deb: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)",
+   "hranilishche.x86_64.rpm: хранилище пакетов не приняло файл (curl: (22) The requested URL returned error: 401)"
   ]
  }
 }
