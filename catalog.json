@@ -1,12 +1,45 @@
 {
- "updated": "2027-01-01T16:43:18Z",
+ "updated": "2027-01-01T17:10:40Z",
  "format": 1,
  "store": {
   "notice": "",
   "catalogs": [
    "https://raw.githubusercontent.com/WeiterTrade/aristocrat-store-catalog/main/catalog.json"
   ],
-  "server": "https://185.73.126.250:8100/store"
+  "server": "https://185.73.126.250:8100/store",
+  "app": {
+   "id": "aristocrat-store",
+   "name": "Aristocrat Store",
+   "author": "Aristocrat TEAM",
+   "packages": [
+    {
+     "version": "0.1.3",
+     "sha256": "349aca4f34b7e06e5eb33577e2e4b31b8d741fe3a23d2cfa844d418b28def498",
+     "id": "io.github.weitertrade.store",
+     "code": 103,
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+     ],
+     "devices": [
+      "tv",
+      "phone"
+     ],
+     "os": "android",
+     "from": "aristocrat-store_*_all.apk",
+     "format": "apk",
+     "size": 28084537,
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.3_all-20270101-171018/aristocrat-store_0.1.3_all.apk"
+     ],
+     "madeFor": [
+      "tv",
+      "phone"
+     ]
+    }
+   ]
+  }
  },
  "apps": [
   {

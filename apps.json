@@ -5,7 +5,20 @@
       "https://raw.githubusercontent.com/WeiterTrade/aristocrat-store-catalog/main/catalog.json"
     ],
     "gitflic": "aristocrat-inc/store-files",
-    "server": "https://185.73.126.250:8100/store"
+    "server": "https://185.73.126.250:8100/store",
+    "app": {
+      "id": "aristocrat-store",
+      "name": "Aristocrat Store",
+      "author": "Aristocrat TEAM",
+      "repo": "WeiterTrade/aristocrat-store-catalog",
+      "mirror": true,
+      "packages": [
+        {
+          "os": "android",
+          "file": "aristocrat-store_*_all.apk"
+        }
+      ]
+    }
   },
   "apps": [
     {
