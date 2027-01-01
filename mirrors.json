@@ -80,15 +80,22 @@
   "d37d5f4b5206d2fcdaa4bdb23f2d59099407259267c743c0b6a93c87b9a70b4b": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-x86_64.deb&commit=bcd32263159de1f32162eb1db08508900123e4e9"
   },
+  "15cce1d070c79c68a683e9138c7381e92cdd9153216eb1a955df39b7a02e579a": {
+   "server": "https://185.73.126.250:8100/store/15cce1d070c79c68/Happ-4.8.17-x86_64.rpm"
+  },
   "3676727501a03e541a541959d65c9de25ec0c47c3163454b34da0adea082fca4": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.8.apk&commit=b4aa4170c89ee26ab996604e254f2c0f517c0bd9"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.8.apk&commit=b4aa4170c89ee26ab996604e254f2c0f517c0bd9",
+   "server": "https://185.73.126.250:8100/store/3676727501a03e54/Aristocrat-Store-0.1.8.apk"
   }
  },
  "problems": {
   "gitflic": [
    "Happ-4.8.17-x86_64.exe: больше 100 МБ, GitFlic такие не принимает",
    "Happ-4.8.17-arm64.rpm: больше 100 МБ, GitFlic такие не принимает",
-   "Happ-4.8.17-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает"
+   "Happ-4.8.17-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает",
+   "Videokonverter-0.1.0.exe: больше 100 МБ, GitFlic такие не принимает",
+   "Videokonverter-0.1.0-x86_64.deb: больше 100 МБ, GitFlic такие не принимает",
+   "Videokonverter-0.1.0-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает"
   ],
   "server": [
    "Happ-4.13.0.apk: сервер его ещё не забрал",
@@ -97,8 +104,9 @@
    "Happ-4.8.17-arm64.deb: сервер его ещё не забрал",
    "Happ-4.8.17-arm64.rpm: сервер его ещё не забрал",
    "Happ-4.8.17-x86_64.deb: сервер его ещё не забрал",
-   "Happ-4.8.17-x86_64.rpm: сервер его ещё не забрал",
-   "Aristocrat-Store-0.1.8.apk: сервер его ещё не забрал"
+   "Videokonverter-0.1.0.exe: сервер его ещё не забрал",
+   "Videokonverter-0.1.0-x86_64.deb: сервер его ещё не забрал",
+   "Videokonverter-0.1.0-x86_64.rpm: сервер его ещё не забрал"
   ]
  },
  "unchecked": {},

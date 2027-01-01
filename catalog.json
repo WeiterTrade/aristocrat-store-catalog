@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:15:30Z",
+ "updated": "2027-01-01T19:44:29Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -37,7 +37,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.8_all-20270101-191334/aristocrat-store_0.1.8_all.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.8.apk&commit=b4aa4170c89ee26ab996604e254f2c0f517c0bd9"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.8.apk&commit=b4aa4170c89ee26ab996604e254f2c0f517c0bd9",
+      "https://185.73.126.250:8100/store/3676727501a03e54/Aristocrat-Store-0.1.8.apk"
      ]
     }
    ]
@@ -603,7 +604,60 @@
       "x86_64"
      ],
      "urls": [
-      "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.linux.x64.rpm"
+      "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.linux.x64.rpm",
+      "https://185.73.126.250:8100/store/15cce1d070c79c68/Happ-4.8.17-x86_64.rpm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "video-converter",
+   "name": "Видеоконвертер",
+   "author": "Aristocrat TEAM",
+   "tagline": "Конвертация и восстановление видео",
+   "description": "Переводит видео и аудио в любые форматы, обрезает, добавляет субтитры и водяной знак. Восстанавливает старые записи с кассет и DVD и увеличивает их до 1080p и 4K.",
+   "icon": "icons/video-converter.png",
+   "iconSha256": "0c46f4371bf8aa06a2ac9f437626d1f6dd3b8b36b9a8a66e32aae3798420e176",
+   "packages": [
+    {
+     "version": "0.1.0",
+     "sha256": "29867306a4523b10d7ec6858ecf1cf959476fe3105ae1e27df7f5518a97a7a1c",
+     "os": "windows",
+     "from": "AristocratVideoConverter-Setup-*.exe",
+     "format": "exe",
+     "size": 270853923,
+     "urls": [
+      "https://github.com/WeiterTrade/Aristocrat-/releases/download/v0.1.0/AristocratVideoConverter-Setup-0.1.0.exe"
+     ]
+    },
+    {
+     "version": "0.1.0",
+     "sha256": "2711ccc64ede5144c001b87fe747e26afc04402f0578fe39d9a7522fa294808e",
+     "id": "aristocrat-video-converter",
+     "os": "linux",
+     "from": "aristocrat-video-converter_*_amd64.deb",
+     "format": "deb",
+     "size": 396385232,
+     "abis": [
+      "x86_64"
+     ],
+     "urls": [
+      "https://github.com/WeiterTrade/Aristocrat-/releases/download/v0.1.0/aristocrat-video-converter_0.1.0_amd64.deb"
+     ]
+    },
+    {
+     "version": "0.1.0",
+     "sha256": "e6e855c315a9ee136e2ae2837fdf35dba2c1ee57fe95705d120c2f5bb0f96812",
+     "id": "aristocrat-video-converter",
+     "os": "linux",
+     "from": "aristocrat-video-converter-*.x86_64.rpm",
+     "format": "rpm",
+     "size": 396545493,
+     "abis": [
+      "x86_64"
+     ],
+     "urls": [
+      "https://github.com/WeiterTrade/Aristocrat-/releases/download/v0.1.0/aristocrat-video-converter-0.1.0.x86_64.rpm"
      ]
     }
    ]
