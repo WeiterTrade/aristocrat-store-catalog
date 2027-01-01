@@ -120,7 +120,8 @@
           "os": "android",
           "file": "AristocratTube_armv7.apk"
         }
-      ]
+      ],
+      "soon": true
     },
     {
       "id": "hranilishche",
