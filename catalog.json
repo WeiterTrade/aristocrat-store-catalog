@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:37:27Z",
+ "updated": "2027-01-01T08:39:14Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -37,7 +37,8 @@
      "size": 39816321,
      "from": "aristocrat-app-*.apk",
      "urls": [
-      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/app-2.0.5/aristocrat-app-2.0.5.apk"
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/app-2.0.5/aristocrat-app-2.0.5.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.apk&commit=033cc02c2eeba5594a9a4d7a397decc56ec61451"
      ]
     },
     {
@@ -48,7 +49,8 @@
      "size": 18519296,
      "from": "aristocrat-app-*.exe",
      "urls": [
-      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.exe"
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.exe",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.exe&commit=b5aef72a5d87b60e6525abe49346aba03eabe487"
      ]
     },
     {
@@ -59,7 +61,8 @@
      "size": 9163624,
      "from": "aristocrat-app-*.deb",
      "urls": [
-      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.deb"
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.deb",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.deb&commit=ed6f3b2edb424f3d6c0905ad54da93a338eb49c7"
      ]
     },
     {
@@ -70,7 +73,8 @@
      "size": 9080969,
      "from": "aristocrat-app-*.rpm",
      "urls": [
-      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.rpm"
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.rpm",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.rpm&commit=c9d04865335687b49c1460f89c3d1f9352a2a241"
      ]
     }
    ]
@@ -102,7 +106,8 @@
      "size": 21532208,
      "from": "*-android-arm64-v8a.apk",
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-arm64-v8a.apk"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-arm64-v8a.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-arm64-v8a.apk&commit=088612b76341716a29d2027d63147eaa4d39b388"
      ]
     },
     {
@@ -123,7 +128,8 @@
      "size": 21394664,
      "from": "*-android-armeabi-v7a.apk",
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-armeabi-v7a.apk"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-armeabi-v7a.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-armeabi-v7a.apk&commit=37af855cffbeba2b9b71f4e8161a7dde5aa39de8"
      ]
     },
     {
@@ -134,7 +140,8 @@
      "size": 30405219,
      "from": "AristocratNET-Setup-*.exe",
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-Setup-0.11.0.184.exe"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-Setup-0.11.0.184.exe",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.exe&commit=953f2ee6f92ddbf6c8c023ca9e40f6ae1c4837e8"
      ]
     },
     {
@@ -145,7 +152,8 @@
      "size": 36176900,
      "from": "obhod_*_amd64.deb",
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/obhod_0.11.0.184-1_amd64.deb"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/obhod_0.11.0.184-1_amd64.deb",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.deb&commit=98f689d23256f8e3602aa5e8dcbe7e7933db2701"
      ]
     },
     {
@@ -156,7 +164,8 @@
      "size": 37331812,
      "from": "obhod-*.x86_64.rpm",
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/obhod-0.11.0.184-1.x86_64.rpm"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/obhod-0.11.0.184-1.x86_64.rpm",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1"
      ]
     }
    ]
@@ -226,7 +235,8 @@
      "size": 34034746,
      "from": "AristocratTube_arm64.apk",
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_arm64.apk"
+      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_arm64.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-32.86-arm64-v8a.apk&commit=6cc51b9ef07ba5b9c854fbf18ac4cc6f6aabf944"
      ]
     },
     {
@@ -247,7 +257,8 @@
      "size": 31654859,
      "from": "AristocratTube_armv7.apk",
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_armv7.apk"
+      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/build-1/AristocratTube_armv7.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-32.86-armeabi-v7a.apk&commit=c8f7abd8a522623b1a6f871e75bc29f04f1a3dd6"
      ]
     }
    ]
@@ -280,7 +291,8 @@
      "size": 37878316,
      "from": "Hranilishche.apk",
      "urls": [
-      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/Hranilishche.apk"
+      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/Hranilishche.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.apk&commit=7d694205719947af2d18833f52e66bed6d2ce8f1"
      ]
     },
     {
@@ -291,7 +303,8 @@
      "size": 31389318,
      "from": "Hranilishche-Setup.exe",
      "urls": [
-      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/Hranilishche-Setup.exe"
+      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/Hranilishche-Setup.exe",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.exe&commit=197f26a27079a8b547b21b6909eede29730b8c1b"
      ]
     },
     {
@@ -302,7 +315,8 @@
      "size": 14224430,
      "from": "hranilishche_amd64.deb",
      "urls": [
-      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/hranilishche_amd64.deb"
+      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/hranilishche_amd64.deb",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.deb&commit=bac730aa56408f1329438f966fbae7001a702162"
      ]
     },
     {
@@ -313,7 +327,8 @@
      "size": 16993158,
      "from": "hranilishche.x86_64.rpm",
      "urls": [
-      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/hranilishche.x86_64.rpm"
+      "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/hranilishche.x86_64.rpm",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.rpm&commit=06fefc564e77025a36c14d14bb024aa465d5a9d7"
      ]
     }
    ]
