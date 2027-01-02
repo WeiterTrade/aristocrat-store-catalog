@@ -226,6 +226,13 @@ const made = apps().at(-1)
 assert.deepEqual({ ...made, icon: undefined }, { id: 'primer', name: 'Пример программы', author: 'Другой автор', tagline: 'Программа другого автора', description: '', icon: undefined, foreign: true, play: true, soon: true, countries: ['KZ', 'RU'], repo: 'autor/Primer', pinned: true, packages: [{ os: 'android', file: 'primer-*.apk' }] })
 assert.ok(files[made.icon].equals(readFileSync(new URL('icons/net.png', import.meta.url))))
 await page.waitForTimeout(300); await page.evaluate(() => { document.getElementById('say').hidden = true }); await shot('4-spisok-posle')
+// прямая ссылка на APK с сайта автора
+await press('Добавить программу'); await page.getByLabel('Ссылка на APK').fill('https://play.google.com/store/apps/details?id=a.b'); await press('Дальше'); await said('Google Play не отдаёт')
+await quiet(); await shot('6c-ssylka'); await page.getByLabel('Ссылка на APK').fill('https://radio.example.org/get/apk'); await press('Дальше'); await said('название и автора')
+await fill('Название', 'Радио'); await fill('Автор', 'Радио'); await page.getByLabel('Из Google Play').check(); await press('Сохранить'); await said('Сохранено')
+assert.deepEqual(JSON.parse(JSON.stringify({ ...apps().at(-1), icon: undefined })), { id: 'example', name: 'Радио', author: 'Радио', tagline: '', description: '', foreign: true, play: true, packages: [{ os: 'android', file: 'https://radio.example.org/get/apk' }] })
+await open('Радио'); await fill('Коротко', 'Играет'); await press('Сохранить'); await said('Сохранено'); assert.equal(apps().at(-1).packages[0].file, 'https://radio.example.org/get/apk')
+await open('Радио'); await press('Убрать'); await said('Сохранено')
 // правка не теряет остального, чужая правка не затирается
 const before = apps()[1]
 await page.getByRole('button', { name: 'Изменить' }).nth(1).click(); await fill('Описание', 'Новое описание')

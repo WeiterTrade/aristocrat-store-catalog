@@ -22,6 +22,37 @@ class Update(unittest.TestCase):
         with mock.patch.object(update, 'get', api), mock.patch.object(update, 'describe', describe):
             return update.build(source, previous or {}, mirrors)
 
+    def test_link(self):
+        link = 'https://site.org/get/apk'
+        app = {'id': 'a', 'name': 'A', 'packages': [{'os': 'android', 'file': link}]}
+        state = {'final': 'https://cdn.site.org/app-1.apk', 'ETag': 'one', 'id': 'org.site', 'cert': 'c1', 'type': 'application/vnd.android.package-archive', 'downloads': 0}
+        def get(url, api=False):
+            if state.get('down'):
+                raise OSError('сайт не отвечает')
+            answer = mock.MagicMock(); answer.__enter__.return_value = answer
+            answer.geturl.return_value = state['final']
+            answer.headers = {'ETag': state['ETag'], 'Content-Length': '5', 'Content-Type': state['type']}
+            return answer
+        def describe(asset):
+            state['downloads'] += 1
+            return {'sha256': state['ETag'], 'id': state['id'], 'version': state['ETag'], 'cert': state['cert'], 'size': 5}
+        def run(previous, **more):
+            state.update(more)
+            with mock.patch.object(update, 'get', get), mock.patch.object(update, 'describe', describe):
+                return update.build({'store': {}, 'apps': [app]}, previous)
+        one, problems = run({})
+        p = one['apps'][0]['packages'][0]
+        self.assertEqual((p['version'], p['urls'], p['format'], problems), ('one', ['https://cdn.site.org/app-1.apk', link], 'apk', []))
+        same, _ = run(one)
+        self.assertEqual((same, state['downloads']), (one, 1), 'файл тот же: второй раз не качаем')
+        two, _ = run(one, ETag='two', final='https://cdn.site.org/tmp?sign=1')
+        self.assertEqual((two['apps'][0]['packages'][0]['version'], two['apps'][0]['packages'][0]['urls']), ('two', [link]), 'временный адрес не берём')
+        for change in ({'cert': 'c2'}, {'cert': 'c1', 'id': 'evil'}, {'id': 'org.site', 'type': 'text/html'}, {'down': True}):
+            kept, problems = run(two, ETag='three', **change)
+            self.assertEqual((kept, len(problems)), (two, 1), change)
+        app['pinned'] = True
+        self.assertEqual(run(two, down=False, type='', ETag='four')[0], two, 'обновления выключены')
+
     def test_newest_release_with_file(self):
         result, problems = self.build({}, [
             release('3.0', '2026-03-03', [('app-3.0.apk', 'c')], prerelease=True),

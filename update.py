@@ -14,6 +14,11 @@ HERE = Path(__file__).resolve().parent
 ABIS = {'arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64'}
 
 
+def is_link(want):
+    """Вместо имени файла из релиза может стоять прямая ссылка на APK с сайта автора."""
+    return want['file'].startswith('https://')
+
+
 def get(url, api=False):
     headers = {'User-Agent': 'aristocrat-store'}
     if api:
@@ -85,16 +90,54 @@ def describe(asset):
                 digest.update(block)
                 out.write(block)
         out.flush()
-        if out.tell() != asset['size']:
+        if asset['size'] and out.tell() != asset['size']:
             raise ValueError('файл скачался не полностью')
         found = digest.hexdigest()
         if (asset.get('digest') or f'sha256:{found}') != f'sha256:{found}':
             raise ValueError('контрольная сумма не сошлась')
         kind = asset['name'].lower().rsplit('.', 1)[-1]
         if kind == 'apk':
-            return {'sha256': found, **read_apk(out.name)}
+            return {'sha256': found, **read_apk(out.name), **({'size': out.tell(), 'cert': certificate(out.name)} if asset.get('link') else {})}
         # По имени пакета магазин на Linux узнаёт, стоит ли программа.
         return {'sha256': found, **({'id': linux_name(out.name, kind)} if kind in ('deb', 'rpm') else {})}
+
+
+def certificate(path):
+    """Чем подписан APK. Нужен файлам с чужих сайтов: подмену видно по другой подписи."""
+    tool = shutil.which('apksigner') or next(iter(sorted(glob(os.environ.get('ANDROID_HOME', '/none') + '/build-tools/*/apksigner'), reverse=True)), None)
+    if not tool:
+        raise ValueError('нет программы apksigner из Android SDK')
+    text = subprocess.run([tool, 'verify', '--print-certs', path], capture_output=True, text=True).stdout
+    found = re.search(r'certificate SHA-256 digest: ([0-9a-f]{64})', text)
+    if not found:
+        raise ValueError('у файла нет верной подписи')
+    return found[1]
+
+
+def linked(app, want, old, mirrors):
+    """Файл по прямой ссылке. Качаем заново, только когда сайт говорит, что файл другой."""
+    link = want['file']
+    with get(link) as response:
+        final, head = response.geturl(), response.headers
+        if 'html' in (head.get('Content-Type') or ''):
+            raise ValueError(f'по ссылке открывается страница, а не файл: {link}')
+        size = int(head.get('Content-Length') or 0)
+    if not final.startswith('https://'):
+        raise ValueError(f'ссылка ведёт на незащищённый адрес: {link}')
+    # Адрес с «?» бывает временным, такой в каталог не годится.
+    final = final if '?' not in final else link
+    changed = head.get('ETag') or head.get('Last-Modified')
+    stamp = ' '.join(filter(None, [final, changed, str(size)]))
+    if old and changed and old.get('stamp') == stamp:
+        made = {k: v for k, v in old.items() if k != 'urls'}
+    else:
+        made = describe({'name': 'file.apk', 'browser_download_url': link, 'size': size, 'link': True})
+        for key, what in (('id', 'другая программа'), ('cert', 'другая подпись')):
+            if old and old.get(key) and old[key] != made[key]:
+                raise ValueError(f'по ссылке теперь {what}, оставлена прежняя версия: {link}')
+        made['stamp'] = stamp
+    made = {**made, 'os': 'android', 'from': link, 'format': 'apk'}
+    return {**made, 'urls': [*dict.fromkeys([final, link]), *spare(app, made['sha256'], mirrors)]}
 
 
 def linux_name(path, kind):
@@ -200,22 +243,32 @@ def build(source, previous, mirrors=None):
         if app.get('pinned'):
             # Обновления выключены: что уже найдено, то и остаётся. Ищем только файлы, которых ещё не было.
             for p in before.get(app['id'], {}).get('packages', []):
-                if any(w['os'] == p['os'] and w['file'] == p.get('from') and f"/{w.get('repo') or app['repo']}/".lower() in p['urls'][0].lower() for w in wants):
+                if any(w['os'] == p['os'] and w['file'] == p.get('from') and (is_link(w) or f"/{w.get('repo') or app['repo']}/".lower() in p['urls'][0].lower()) for w in wants):
                     url = p['urls'][0]
-                    made['packages'].append({**p, 'urls': [url, *spare(app, p['sha256'], mirrors)]})
+                    made['packages'].append({**p, 'urls': [*dict.fromkeys([url, *([p['from']] if p['from'].startswith('https://') else [])]), *spare(app, p['sha256'], mirrors)]})
             found = {(p['os'], p['from']) for p in made['packages']}
             wants = [w for w in wants if (w['os'], w['file']) not in found]
             if not wants:
                 return made
         try:
             # У отдельного файла может быть свой репозиторий: например, его выгрузили через страницу управления.
-            releases = {w.get('repo') or app['repo']: releases_of(w.get('repo') or app['repo']) for w in wants}
+            releases = {w.get('repo') or app['repo']: releases_of(w.get('repo') or app['repo']) for w in wants if not is_link(w)}
         except Exception as error:
             # GitHub не ответил: оставляем то, что было, чтобы программа не пропала из магазина.
             problems.append(f"{app['name']}: {error}")
             made['packages'] = before.get(app['id'], {}).get('packages', [])
             return made
         for want in wants:
+            if is_link(want):
+                old = next((p for p in before.get(app['id'], {}).get('packages', []) if p.get('from') == want['file']), None)
+                try:
+                    made['packages'].append(linked(app, want, old, mirrors))
+                except Exception as error:
+                    # Чужой сайт может не отвечать. Известная версия остаётся.
+                    problems.append(f"{app['name']}: {error}")
+                    if old:
+                        made['packages'].append(old)
+                continue
             try:
                 made['packages'].append(package(app, want, releases[want.get('repo') or app['repo']], known, mirrors))
             except Exception as error:

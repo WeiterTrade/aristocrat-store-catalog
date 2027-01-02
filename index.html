@@ -324,8 +324,8 @@ function edit(i, draft) {
     tick('В разработке', 'soon', a.soon, 'В магазине программа видна, но вместо «Установить» написано «В разработке», и скачать её нельзя. У кого она уже стоит, продолжит работать и обновляться.'),
     tick('Скрыть из магазина', 'hidden', a.hidden),
     el('details', { open: fresh }, el('summary', {}, 'Откуда брать файлы'),
-    field('Репозиторий GitHub', 'repo', a.repo, 'Например WeiterTrade/Aristocrat-NET. Новые версии из релизов найдутся сами.', { required: true, autocapitalize: 'off', spellcheck: false }),
-    ...WINDOWS.map(os => field(`Файлы для ${TITLES[os]}`, os, masks(os), os === 'android' ? 'Имя файла из релиза, вместо номера версии звёздочка: app-*.apk. Каждый файл с новой строки. Если файл в другом репозитории, напишите его перед именем: имя/репозиторий/файл.' : null, { long: true, style: 'min-height:76px', autocapitalize: 'off', spellcheck: false })),
+    field('Репозиторий GitHub', 'repo', a.repo, 'Например WeiterTrade/Aristocrat-NET. Новые версии из релизов найдутся сами. Для программы по прямой ссылке оставьте пустым.', { autocapitalize: 'off', spellcheck: false }),
+    ...WINDOWS.map(os => field(`Файлы для ${TITLES[os]}`, os, masks(os), os === 'android' ? 'Имя файла из релиза, вместо номера версии звёздочка: app-*.apk. Каждый файл с новой строки. Если файл в другом репозитории, напишите его перед именем: имя/репозиторий/файл. Ещё можно вставить прямую ссылку https:// на APK с сайта автора.' : null, { long: true, style: 'min-height:76px', autocapitalize: 'off', spellcheck: false })),
     tick('Не проверять обновления', 'pinned', a.pinned, 'Останется версия, которая найдётся сейчас. Новые версии автора в магазин не попадут.')),
     tick('Держать копии на GitFlic и на сервере', 'mirror', a.mirror, 'Для чужих программ включайте, только если их лицензия разрешает раздавать копии.'),
     el('div', { className: 'tools' }, el('button', { className: 'main' }, 'Сохранить'), el('button', { type: 'button', onclick: list }, 'Назад'),
@@ -336,11 +336,16 @@ function edit(i, draft) {
   together(form)
   form.onsubmit = attempt(async () => {
     const f = n => form.elements[n].value.trim(), on = n => form.elements[n].checked
-    if (!/^[\w.-]+\/[\w.-]+$/.test(f('repo'))) throw new Error('Репозиторий пишется так: имя/название')
+    const site = WINDOWS.flatMap(os => f(os).split('\n').map(s => s.trim()).filter(Boolean)).every(isLink)
+    if (!(site && !f('repo')) && !isRepo(f('repo'))) throw new Error('Репозиторий пишется так: имя/название')
     const countries = f('countries').toUpperCase().split(/[\s,;]+/).filter(Boolean)
     if (countries.some(c => !/^[A-Z]{2}$/.test(c))) throw new Error('Страна пишется двумя латинскими буквами: KZ, RU')
     if (on('foreign') && !f('author')) throw new Error('Напишите, кто автор чужой программы')
     const packages = WINDOWS.flatMap(os => f(os).split('\n').map(s => s.trim()).filter(Boolean).map(line => {
+      if (isLink(line)) {
+        if (os !== 'android') throw new Error('По прямой ссылке магазин умеет брать только APK для Android')
+        return { ...(a.packages || []).find(p => p.file === line), os, file: line }
+      }
       // «имя/репозиторий/файл»: у больших программ каждая система живёт в своём репозитории.
       const [, other, file] = line.match(/^([\w.-]+\/[\w.-]+)\/([^/]+)$/) ?? [null, null, line]
       if (file.includes('/')) throw new Error(`Не понимаю строку «${line}». Нужно имя файла или имя/репозиторий/файл.`)
@@ -355,7 +360,7 @@ function edit(i, draft) {
       // Совпало с файлом: храним не решение человека, а «как в файле».
       if (devices.join() === made.join()) devices = undefined
     }
-    const id = a.id || uniqueId(f('repo').split('/')[1])
+    const id = a.id || uniqueId(f('repo').split('/')[1] ?? new URL(packages[0].file).hostname.split('.').at(-2))
     let icon = a.icon
     if (chosen) {
       if (chosen.size > 1 << 20) throw new Error('Иконка больше 1 МБ, выберите поменьше')
@@ -369,7 +374,7 @@ function edit(i, draft) {
     }
     const next = { ...a, id, name: f('name'), author: f('author'), tagline: f('tagline'), description: f('description'), icon,
       foreign: on('foreign') || undefined, play: on('play') || undefined, adult: on('adult') || undefined, soon: on('soon') || undefined, countries: countries.length ? countries : undefined, hidden: on('hidden') || undefined,
-      devices, repo: f('repo'), pinned: on('pinned') || undefined, mirror: on('mirror') || undefined, packages }
+      devices, repo: f('repo') || undefined, pinned: on('pinned') || undefined, mirror: on('mirror') || undefined, packages }
     await save(d => { fresh ? d.apps.push(next) : d.apps[i] = next }, `${fresh ? 'Новая программа' : 'Правка'}: ${next.name}`)
     list()
   })
@@ -381,6 +386,7 @@ const KINDS = { apk: 'android', exe: 'windows', deb: 'linux', rpm: 'linux' }
 const kind = name => name.split('.').pop().toLowerCase()
 const megabytes = n => `${(n / 1048576).toFixed(1).replace('.', ',')} МБ`
 const gigabytes = n => `${(n / 1073741824).toFixed(1).replace('.', ',')} ГБ`
+const isLink = s => /^https:\/\/[^\s/]+\/\S*$/.test(s)
 const isRepo = s => /^[\w.-]+\/[\w.-]+$/.test(s)
 
 function add() {
@@ -401,11 +407,22 @@ function add() {
       packages: masks.map(file => ({ os: KINDS[kind(file)], file })) })
     tell('Проверьте и сохраните', 'good')
   })
+  const site = el('form', { className: 'card' }, el('h2', { style: 'margin-bottom:6px' }, 'По ссылке на APK'),
+    el('p', {}, 'Для программ с официальным APK на сайте автора. Каждый час проверим, не появилась ли там новая версия. Люди качают прямо с сайта автора.'),
+    field('Ссылка на APK', 'link', '', 'Ссылка, по которой сразу скачивается файл. Она должна оставаться той же для новых версий.', { required: true, type: 'url', autocapitalize: 'off', spellcheck: false }),
+    el('button', {}, 'Дальше'))
+  site.onsubmit = attempt(async () => {
+    const url = site.elements.link.value.trim()
+    if (!isLink(url)) throw new Error('Ссылка должна начинаться с https://')
+    if (/^https:\/\/play\.google\.com\//i.test(url)) throw new Error('Google Play не отдаёт файлы по ссылке. Найдите APK на сайте автора программы.')
+    edit(-1, { name: '', foreign: true, packages: [{ os: 'android', file: url }] })
+    tell('Напишите название и автора, потом сохраните')
+  })
   main.replaceChildren(el('h1', {}, 'Добавить программу'),
     el('section', { className: 'card' }, el('h2', { style: 'margin-bottom:6px' }, 'Файл с этого устройства'),
       el('p', {}, 'APK, EXE, DEB или RPM. Название, версия и иконка возьмутся из самого файла.'),
       el('button', { className: 'main', onclick: () => upload({}) }, 'Выбрать файл')),
-    form, el('div', { className: 'tools' }, el('button', { onclick: list }, 'Назад')))
+    form, site, el('div', { className: 'tools' }, el('button', { onclick: list }, 'Назад')))
   scrollTo(0, 0)
 }
 

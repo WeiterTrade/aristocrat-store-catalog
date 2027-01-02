@@ -27,7 +27,7 @@ def main():
                         while block := response.read(1 << 20):
                             out.write(block)
                     out.flush()
-                    icon = passport.read(out.name, p['urls'][0].rsplit('/', 1)[-1])['icon']
+                    icon = passport.read(out.name, f"{app['id']}.{p['format']}")['icon']
             except Exception as error:
                 print(f"::warning::{app['name']}: {error}")
                 continue
