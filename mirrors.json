@@ -33,7 +33,8 @@
    "server": "https://185.73.126.250:8100/store/91b9c6a38ba16c78/Aristocrat-NET-0.11.0.184-x86_64.deb"
   },
   "11c18501034cdead89b6b6fae677572c43c55cc067f488b0efcfad8c9c5db585": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1",
+   "server": "https://185.73.126.250:8100/store/11c18501034cdead/Aristocrat-NET-0.11.0.184-x86_64.rpm"
   },
   "f58f88b80f853569e474c943320aafdd5ed251d4c0f58c3afab670c397d29c9f": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/71aa12b2-cfd5-4870-9714-e59fc745b0b3/download",
@@ -48,7 +49,8 @@
    "server": "https://185.73.126.250:8100/store/8c05d3783bf891dc/Aristocrat-Tube-32.86-armeabi-v7a.apk"
   },
   "4a88e3b4053676a51e3339aeda192ce3b732d11221e6fa0e45db431784449389": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.apk&commit=7d694205719947af2d18833f52e66bed6d2ce8f1"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.apk&commit=7d694205719947af2d18833f52e66bed6d2ce8f1",
+   "server": "https://185.73.126.250:8100/store/4a88e3b4053676a5/Hranilische-2.9.73.apk"
   },
   "325d05a048902220d88a54c09103b0cb80f8548f4e2fa4cc217f9210295d7449": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.exe&commit=197f26a27079a8b547b21b6909eede29730b8c1b",
@@ -74,6 +76,9 @@
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-arm64.exe&commit=9579b377cbcd5f1b549f4102af8e266cb21e2521",
    "server": "https://185.73.126.250:8100/store/5d749f3b502b439e/Happ-4.8.17-arm64.exe"
   },
+  "60d8a3139d58231d4450156df4b4fc8f89dc218da0befefab55fac62ffa7ec8d": {
+   "server": "https://185.73.126.250:8100/store/60d8a3139d58231d/Happ-4.8.17-x86_64.exe"
+  },
   "f46e3d4dcd631eed674c79308b0f3de0c688bf6f51ebb5c2ac8ee4927af89484": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-arm64.deb&commit=6724a88ff66a0b39635288be5c93e2cf1b459fcf",
    "server": "https://185.73.126.250:8100/store/f46e3d4dcd631eed/Happ-4.8.17-arm64.deb"
@@ -82,7 +87,8 @@
    "server": "https://185.73.126.250:8100/store/9987c5b59d3fb19e/Happ-4.8.17-arm64.rpm"
   },
   "d37d5f4b5206d2fcdaa4bdb23f2d59099407259267c743c0b6a93c87b9a70b4b": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-x86_64.deb&commit=bcd32263159de1f32162eb1db08508900123e4e9"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-x86_64.deb&commit=bcd32263159de1f32162eb1db08508900123e4e9",
+   "server": "https://185.73.126.250:8100/store/d37d5f4b5206d2fc/Happ-4.8.17-x86_64.deb"
   },
   "15cce1d070c79c68a683e9138c7381e92cdd9153216eb1a955df39b7a02e579a": {
    "server": "https://185.73.126.250:8100/store/15cce1d070c79c68/Happ-4.8.17-x86_64.rpm"
@@ -109,12 +115,6 @@
    "Aristocrat-Videokonverter-0.1.0.exe: больше 100 МБ, GitFlic такие не принимает",
    "Aristocrat-Videokonverter-0.1.0-x86_64.deb: больше 100 МБ, GitFlic такие не принимает",
    "Aristocrat-Videokonverter-0.1.0-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает"
-  ],
-  "server": [
-   "Aristocrat-NET-0.11.0.184-x86_64.rpm: сервер его ещё не забрал",
-   "Hranilische-2.9.73.apk: сервер его ещё не забрал",
-   "Happ-4.8.17-x86_64.exe: сервер его ещё не забрал",
-   "Happ-4.8.17-x86_64.deb: сервер его ещё не забрал"
   ]
  },
  "unchecked": {},

@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T08:24:36Z",
+ "updated": "2027-01-02T08:25:09Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -232,7 +232,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/obhod-0.11.0.184-1.x86_64.rpm",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1",
+      "https://185.73.126.250:8100/store/11c18501034cdead/Aristocrat-NET-0.11.0.184-x86_64.rpm"
      ]
     }
    ]
@@ -380,7 +381,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Hranilishche/releases/download/v2.9.73/Hranilishche.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.apk&commit=7d694205719947af2d18833f52e66bed6d2ce8f1"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Hranilische-2.9.73.apk&commit=7d694205719947af2d18833f52e66bed6d2ce8f1",
+      "https://185.73.126.250:8100/store/4a88e3b4053676a5/Hranilische-2.9.73.apk"
      ]
     },
     {
@@ -542,7 +544,8 @@
       "x86_64"
      ],
      "urls": [
-      "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/setup-Happ.x64.exe"
+      "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/setup-Happ.x64.exe",
+      "https://185.73.126.250:8100/store/60d8a3139d58231d/Happ-4.8.17-x86_64.exe"
      ]
     },
     {
@@ -591,7 +594,8 @@
      ],
      "urls": [
       "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.linux.x64.deb",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-x86_64.deb&commit=bcd32263159de1f32162eb1db08508900123e4e9"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Happ-4.8.17-x86_64.deb&commit=bcd32263159de1f32162eb1db08508900123e4e9",
+      "https://185.73.126.250:8100/store/d37d5f4b5206d2fc/Happ-4.8.17-x86_64.deb"
      ]
     },
     {
@@ -691,12 +695,12 @@
      "from": "cx-provodnik_*_all.apk",
      "format": "apk",
      "size": 19118144,
-     "urls": [
-      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/cx-provodnik_2.8.1_all-20270102-082428/cx-provodnik_2.8.1_all.apk"
-     ],
      "madeFor": [
       "tv",
       "phone"
+     ],
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/cx-provodnik_2.8.1_all-20270102-082428/cx-provodnik_2.8.1_all.apk"
      ]
     }
    ]
