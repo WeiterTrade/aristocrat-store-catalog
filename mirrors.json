@@ -85,6 +85,18 @@
   "15cce1d070c79c68a683e9138c7381e92cdd9153216eb1a955df39b7a02e579a": {
    "server": "https://185.73.126.250:8100/store/15cce1d070c79c68/Happ-4.8.17-x86_64.rpm"
   },
+  "d568255d67b454b66ea5e00ec7da12077a16062eaf1a64f2537bfd4131417416": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-arm64-v8a.apk&commit=831445eb71e806fcb3bfbee440d3f256e2cfe265"
+  },
+  "b4b2c9c96206f5cbf3b267f4aa2439c134d79eb59c28e37b219e3ec360dec7a4": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-armeabi-v7a.apk&commit=eea13600c740236220e428c83290a8180e9b741d"
+  },
+  "e7eee50cc10c006a2c31115a0194ffc3a2751fe7a613cea931818ed8dfc92daa": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6.apk&commit=a8a69ac9b45a0e4ace719f7ef9f1ee17abd8c425"
+  },
+  "53e1bcbd1ec5da6b6b936bf94dfa95d504ca489fb1e4118cd0e366971e57263e": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-x86_64.apk&commit=6c3d6b9fe7268c59590218c27c243d2263e26571"
+  },
   "29867306a4523b10d7ec6858ecf1cf959476fe3105ae1e27df7f5518a97a7a1c": {
    "server": "https://185.73.126.250:8100/store/29867306a4523b10/Aristocrat-Videokonverter-0.1.0.exe"
   },
@@ -111,12 +123,18 @@
    "Aristocrat-Videokonverter-0.1.0.exe: больше 100 МБ, GitFlic такие не принимает",
    "Aristocrat-Videokonverter-0.1.0-x86_64.deb: больше 100 МБ, GitFlic такие не принимает",
    "Aristocrat-Videokonverter-0.1.0-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает"
+  ],
+  "server": [
+   "Aristocrat-Tube-1.0.6-arm64-v8a.apk: сервер его ещё не забрал",
+   "Aristocrat-Tube-1.0.6-armeabi-v7a.apk: сервер его ещё не забрал",
+   "Aristocrat-Tube-1.0.6.apk: сервер его ещё не забрал",
+   "Aristocrat-Tube-1.0.6-x86_64.apk: сервер его ещё не забрал"
   ]
  },
  "unchecked": {},
  "gitflic": {
   "project": "aristocrat-inc/store-files",
-  "used": 1010966182,
+  "used": 1150744876,
   "limit": 4294967296
  },
  "stored": {
@@ -268,6 +286,30 @@
    "name": "CX-Provodnik-2.8.1.apk",
    "url": "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/cx-provodnik_2.8.1_all-20270102-082428/cx-provodnik_2.8.1_all.apk",
    "size": 19118144,
+   "project": "aristocrat-inc/store-files"
+  },
+  "d568255d67b454b66ea5e00ec7da12077a16062eaf1a64f2537bfd4131417416": {
+   "name": "Aristocrat-Tube-1.0.6-arm64-v8a.apk",
+   "url": "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-arm64-v8a.apk",
+   "size": 13113742,
+   "project": "aristocrat-inc/store-files"
+  },
+  "b4b2c9c96206f5cbf3b267f4aa2439c134d79eb59c28e37b219e3ec360dec7a4": {
+   "name": "Aristocrat-Tube-1.0.6-armeabi-v7a.apk",
+   "url": "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-armeabi-v7a.apk",
+   "size": 13512010,
+   "project": "aristocrat-inc/store-files"
+  },
+  "e7eee50cc10c006a2c31115a0194ffc3a2751fe7a613cea931818ed8dfc92daa": {
+   "name": "Aristocrat-Tube-1.0.6.apk",
+   "url": "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-universal.apk",
+   "size": 36391280,
+   "project": "aristocrat-inc/store-files"
+  },
+  "53e1bcbd1ec5da6b6b936bf94dfa95d504ca489fb1e4118cd0e366971e57263e": {
+   "name": "Aristocrat-Tube-1.0.6-x86_64.apk",
+   "url": "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-x86_64.apk",
+   "size": 13986020,
    "project": "aristocrat-inc/store-files"
   }
  }
