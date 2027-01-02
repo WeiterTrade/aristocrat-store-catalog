@@ -250,7 +250,8 @@
           "os": "android",
           "file": "https://aimp.ru/?do=download.file&id=13"
         }
-      ]
+      ],
+      "noIcon": true
     }
   ]
 }

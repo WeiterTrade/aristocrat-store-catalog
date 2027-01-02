@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T22:18:08Z",
+ "updated": "2027-01-02T07:46:39Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -667,6 +667,45 @@
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-/releases/download/v0.1.0/aristocrat-video-converter-0.1.0.x86_64.rpm",
       "https://185.73.126.250:8100/store/e6e855c315a9ee13/Aristocrat-Videokonverter-0.1.0-x86_64.rpm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aimp",
+   "name": "AIMP",
+   "author": "Артём Измайлов",
+   "tagline": "Музыкальный плеер без рекламы",
+   "description": "Играет музыку с телефона, понимает почти все форматы. Эквалайзер, плейлисты, папки, интернет-радио и таймер сна. Бесплатный, файл берётся с официального сайта aimp.ru.",
+   "foreign": true,
+   "packages": [
+    {
+     "sha256": "af0c01a62e17b4d4d50e26f96ca149458c46b71d9c1f3a92c513413b01eac916",
+     "id": "com.aimp.player",
+     "code": 1752,
+     "version": "v4.31.1752 (23.12.2026)",
+     "minSdk": 23,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+     ],
+     "devices": [
+      "phone"
+     ],
+     "size": 22312632,
+     "cert": "b05cf2cf7252241b39f7ec1fc42b6ce0eaf9f7715c0b0144a7f836a3725e2a4d",
+     "stamp": "https://aimp.ru/files/android/builds/aimp_4.31.1752.apk \"6b2b57ee-15476b8\" 22312632",
+     "os": "android",
+     "from": "https://aimp.ru/?do=download.file&id=13",
+     "format": "apk",
+     "madeFor": [
+      "phone"
+     ],
+     "urls": [
+      "https://aimp.ru/files/android/builds/aimp_4.31.1752.apk",
+      "https://aimp.ru/?do=download.file&id=13",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=AIMP-v4.31.1752-23.12.2026.apk&commit=0cb6ac92aa7b00645d70b9dcd8282a72e798e215"
      ]
     }
    ]
