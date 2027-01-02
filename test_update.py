@@ -53,6 +53,16 @@ class Update(unittest.TestCase):
         app['pinned'] = True
         self.assertEqual(run(two, down=False, type='', ETag='four')[0], two, 'обновления выключены')
 
+    def test_outside(self):
+        shop = {'os': 'android', 'id': 'com.cx', 'url': 'https://www.rustore.ru/catalog/app/com.cx'}
+        site = {'os': 'windows', 'url': 'https://site.org/'}
+        app = {'id': 'a', 'name': 'A', 'packages': [], 'outside': [shop, site]}
+        with mock.patch.object(update, 'get', side_effect=AssertionError):
+            one, problems = update.build({'store': {}, 'apps': [app]}, {})
+            tv, _ = update.build({'store': {}, 'apps': [{**app, 'devices': ['tv']}]}, one)
+        self.assertEqual((one['apps'][0]['outside'], one['apps'][0]['packages'], problems), ([shop, site], [], []))
+        self.assertEqual(tv['apps'][0]['outside'], [{**shop, 'devices': ['tv']}, site])
+
     def test_newest_release_with_file(self):
         result, problems = self.build({}, [
             release('3.0', '2026-03-03', [('app-3.0.apk', 'c')], prerelease=True),
