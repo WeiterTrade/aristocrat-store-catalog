@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T10:47:28Z",
+ "updated": "2027-01-02T10:52:06Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -253,7 +253,8 @@
       "x86_64"
      ],
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/obhod_0.11.0.191-1_amd64.deb"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/obhod_0.11.0.191-1_amd64.deb",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191-x86_64.deb&commit=7970ab07af2a85d7e3d1421bbd7cc0910b93d24a"
      ]
     },
     {

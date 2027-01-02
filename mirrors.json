@@ -25,6 +25,9 @@
   "0c4ac150ec3de5df6a3b74cb5715825f23ff22a7c7acdbf1c435d4efc1fae088": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191.exe&commit=3bd5406a22fb3cc6b0131dc73d1d8135d38c7e5c"
   },
+  "3449de23604dde19c05de59683627278fc66b65a9ad0ed8f84acf9bf6f541612": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191-x86_64.deb&commit=7970ab07af2a85d7e3d1421bbd7cc0910b93d24a"
+  },
   "a580b57bb1f9df6716064b9ef0a4293a0bd56f52555103507490de9690c3bed3": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191-x86_64.rpm&commit=c43902aeb0f664575a30549aa3b26716386cd3b6"
   },
@@ -113,7 +116,6 @@
  },
  "problems": {
   "gitflic": [
-   "Aristocrat-NET-0.11.0.191-x86_64.deb: отправка: ошибка git 1",
    "Happ-4.8.17-x86_64.exe: больше 100 МБ, GitFlic такие не принимает",
    "Happ-4.8.17-arm64.rpm: больше 100 МБ, GitFlic такие не принимает",
    "Happ-4.8.17-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает",
@@ -129,10 +131,12 @@
    "Aristocrat-NET-0.11.0.191-x86_64.rpm: сервер его ещё не забрал"
   ]
  },
- "unchecked": {},
+ "unchecked": {
+  "3449de23604dde19c05de59683627278fc66b65a9ad0ed8f84acf9bf6f541612": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191-x86_64.deb&commit=7970ab07af2a85d7e3d1421bbd7cc0910b93d24a"
+ },
  "gitflic": {
   "project": "aristocrat-inc/store-files",
-  "used": 1184462206,
+  "used": 1217297474,
   "limit": 4294967296
  },
  "stored": {
@@ -338,6 +342,12 @@
    "name": "Aristocrat-NET-0.11.0.191-x86_64.rpm",
    "url": "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/obhod-0.11.0.191-1.x86_64.rpm",
    "size": 37344965,
+   "project": "aristocrat-inc/store-files"
+  },
+  "3449de23604dde19c05de59683627278fc66b65a9ad0ed8f84acf9bf6f541612": {
+   "name": "Aristocrat-NET-0.11.0.191-x86_64.deb",
+   "url": "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/obhod_0.11.0.191-1_amd64.deb",
+   "size": 36181468,
    "project": "aristocrat-inc/store-files"
   }
  }
