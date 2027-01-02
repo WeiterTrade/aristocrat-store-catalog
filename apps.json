@@ -236,6 +236,21 @@
           "file": "aristocrat-video-converter-*.x86_64.rpm"
         }
       ]
+    },
+    {
+      "id": "aimp",
+      "name": "AIMP",
+      "author": "Артём Измайлов",
+      "tagline": "Музыкальный плеер без рекламы",
+      "description": "Играет музыку с телефона, понимает почти все форматы. Эквалайзер, плейлисты, папки, интернет-радио и таймер сна. Бесплатный, файл берётся с официального сайта aimp.ru.",
+      "foreign": true,
+      "mirror": true,
+      "packages": [
+        {
+          "os": "android",
+          "file": "https://aimp.ru/?do=download.file&id=13"
+        }
+      ]
     }
   ]
 }

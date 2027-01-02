@@ -128,7 +128,8 @@ def linked(app, want, old, mirrors):
     final = final if '?' not in final else link
     changed = head.get('ETag') or head.get('Last-Modified')
     stamp = ' '.join(filter(None, [final, changed, str(size)]))
-    if old and changed and old.get('stamp') == stamp:
+    # Не все сайты называют дату файла. Тогда судим по размеру: у новой версии он другой.
+    if old and (changed or size) and old.get('stamp') == stamp:
         made = {k: v for k, v in old.items() if k != 'urls'}
     else:
         made = describe({'name': 'file.apk', 'browser_download_url': link, 'size': size, 'link': True})
