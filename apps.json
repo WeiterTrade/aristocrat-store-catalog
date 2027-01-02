@@ -218,24 +218,6 @@
       ]
     },
     {
-      "id": "cx-provodnik",
-      "name": "CX Проводник",
-      "author": "Cx File Explorer",
-      "tagline": "Файлы, флешки, сетевые папки и облака на телефоне и телевизоре",
-      "description": "Удобный проводник без рекламы для телефона и телевизора, полностью управляется пультом. Открывает память устройства, домашнюю сеть и облака.\n\nФайлы и папки: просмотр, копирование, перемещение, переименование, удаление, создание, упаковка и распаковка архивов.\n\nСеть: компьютеры и хранилища дома, подключение по SMB, FTP, FTPS, SFTP и WebDAV.\n\nОблака: Google Диск, Dropbox, OneDrive и Box.\n\nПамять: наглядно показывает, что занимает место, и помогает его освободить.\n\nЕщё умеет работать с музыкой (MP3, OGG, FLAC) и удалять ненужные программы.",
-      "repo": "WeiterTrade/aristocrat-store-catalog",
-      "mirror": true,
-      "packages": [
-        {
-          "os": "android",
-          "file": "cx-provodnik_*_all.apk"
-        }
-      ],
-      "foreign": true,
-      "play": true,
-      "icon": "icons/cx-provodnik-6b38b43c.png"
-    },
-    {
       "packages": [
         {
           "os": "android",
@@ -263,6 +245,24 @@
       "id": "aristocrat-tube",
       "icon": "icons/aristocrat-tube-mye74214.png",
       "only": true
+    },
+    {
+      "id": "cx-provodnik",
+      "name": "CX Проводник",
+      "author": "Cx File Explorer",
+      "tagline": "Файлы, флешки, сетевые папки и облака на телефоне и телевизоре",
+      "description": "Удобный проводник без рекламы для телефона и телевизора, полностью управляется пультом. Открывает память устройства, домашнюю сеть и облака.\n\nФайлы и папки: просмотр, копирование, перемещение, переименование, удаление, создание, упаковка и распаковка архивов.\n\nСеть: компьютеры и хранилища дома, подключение по SMB, FTP, FTPS, SFTP и WebDAV.\n\nОблака: Google Диск, Dropbox, OneDrive и Box.\n\nПамять: наглядно показывает, что занимает место, и помогает его освободить.\n\nЕщё умеет работать с музыкой (MP3, OGG, FLAC) и удалять ненужные программы.",
+      "repo": "WeiterTrade/aristocrat-store-catalog",
+      "mirror": true,
+      "packages": [
+        {
+          "os": "android",
+          "file": "cx-provodnik_*_all.apk"
+        }
+      ],
+      "foreign": true,
+      "play": true,
+      "icon": "icons/cx-provodnik-6b38b43c.png"
     }
   ]
 }
