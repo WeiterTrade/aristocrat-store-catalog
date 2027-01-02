@@ -104,34 +104,6 @@
       "icon": "icons/lift-team-6b375fd0.png"
     },
     {
-      "id": "hranilishche",
-      "name": "Хранилище",
-      "author": "Aristocrat TEAM",
-      "tagline": "Личное облако в вашем Telegram",
-      "description": "Облако в вашем Telegram: файлы под рукой на телефоне и компьютере.",
-      "icon": "icons/hran.png",
-      "repo": "WeiterTrade/Hranilishche",
-      "mirror": true,
-      "packages": [
-        {
-          "os": "android",
-          "file": "Hranilishche.apk"
-        },
-        {
-          "os": "windows",
-          "file": "Hranilishche-Setup.exe"
-        },
-        {
-          "os": "linux",
-          "file": "hranilishche_amd64.deb"
-        },
-        {
-          "os": "linux",
-          "file": "hranilishche.x86_64.rpm"
-        }
-      ]
-    },
-    {
       "packages": [
         {
           "os": "android",
@@ -159,6 +131,34 @@
       "id": "aristocrat-tube",
       "icon": "icons/aristocrat-tube-mye74214.png",
       "only": true
+    },
+    {
+      "id": "hranilishche",
+      "name": "Хранилище",
+      "author": "Aristocrat TEAM",
+      "tagline": "Личное облако в вашем Telegram",
+      "description": "Облако в вашем Telegram: файлы под рукой на телефоне и компьютере.",
+      "icon": "icons/hran.png",
+      "repo": "WeiterTrade/Hranilishche",
+      "mirror": true,
+      "packages": [
+        {
+          "os": "android",
+          "file": "Hranilishche.apk"
+        },
+        {
+          "os": "windows",
+          "file": "Hranilishche-Setup.exe"
+        },
+        {
+          "os": "linux",
+          "file": "hranilishche_amd64.deb"
+        },
+        {
+          "os": "linux",
+          "file": "hranilishche.x86_64.rpm"
+        }
+      ]
     },
     {
       "id": "hdrezka",
