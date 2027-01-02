@@ -234,6 +234,34 @@
       "foreign": true,
       "play": true,
       "icon": "icons/cx-provodnik-6b38b43c.png"
+    },
+    {
+      "packages": [
+        {
+          "os": "android",
+          "file": "AristocratTube-arm64-v8a.apk"
+        },
+        {
+          "os": "android",
+          "file": "AristocratTube-armeabi-v7a.apk"
+        },
+        {
+          "os": "android",
+          "file": "AristocratTube-universal.apk"
+        },
+        {
+          "os": "android",
+          "file": "AristocratTube-x86_64.apk"
+        }
+      ],
+      "name": "Aristocrat Tube",
+      "tagline": "YouTube без рекламы и без VPN на телефоне, планшете и телевизоре",
+      "description": "Aristocrat Tube показывает YouTube без рекламы на телефоне, планшете, телевизоре и приставке. Обход блокировок уже внутри: поставил, открыл, смотришь. VPN не нужен.",
+      "repo": "WeiterTrade/Aristocrat-Tube",
+      "author": "Aristocrat TEAM",
+      "mirror": true,
+      "id": "aristocrat-tube",
+      "only": true
     }
   ]
 }
