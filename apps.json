@@ -194,30 +194,6 @@
       "id": "happ-desktop"
     },
     {
-      "id": "video-converter",
-      "name": "Aristocrat Видеоконвертер",
-      "author": "Aristocrat TEAM",
-      "tagline": "Конвертация и восстановление видео",
-      "description": "Переводит видео и аудио в любые форматы, обрезает, добавляет субтитры и водяной знак. Восстанавливает старые записи с кассет и DVD и увеличивает их до 1080p и 4K.",
-      "icon": "icons/video-converter.png",
-      "repo": "WeiterTrade/Aristocrat-",
-      "mirror": true,
-      "packages": [
-        {
-          "os": "windows",
-          "file": "AristocratVideoConverter-Setup-*.exe"
-        },
-        {
-          "os": "linux",
-          "file": "aristocrat-video-converter_*_amd64.deb"
-        },
-        {
-          "os": "linux",
-          "file": "aristocrat-video-converter-*.x86_64.rpm"
-        }
-      ]
-    },
-    {
       "packages": [
         {
           "os": "android",
@@ -245,6 +221,30 @@
       "id": "aristocrat-tube",
       "icon": "icons/aristocrat-tube-mye74214.png",
       "only": true
+    },
+    {
+      "id": "video-converter",
+      "name": "Aristocrat Видеоконвертер",
+      "author": "Aristocrat TEAM",
+      "tagline": "Конвертация и восстановление видео",
+      "description": "Переводит видео и аудио в любые форматы, обрезает, добавляет субтитры и водяной знак. Восстанавливает старые записи с кассет и DVD и увеличивает их до 1080p и 4K.",
+      "icon": "icons/video-converter.png",
+      "repo": "WeiterTrade/Aristocrat-",
+      "mirror": true,
+      "packages": [
+        {
+          "os": "windows",
+          "file": "AristocratVideoConverter-Setup-*.exe"
+        },
+        {
+          "os": "linux",
+          "file": "aristocrat-video-converter_*_amd64.deb"
+        },
+        {
+          "os": "linux",
+          "file": "aristocrat-video-converter-*.x86_64.rpm"
+        }
+      ]
     },
     {
       "id": "cx-provodnik",
