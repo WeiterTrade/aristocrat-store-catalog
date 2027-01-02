@@ -58,8 +58,14 @@ def apk_icon(path, files):
         for part in ('background', 'foreground'):
             ref = re.search(rf'E: {part}\b.*\n\s*A: android:drawable\([^)]*\)=@(0x[0-9a-f]+)', tree)
             layers[part] = layer(table, ref[1], picture) if ref else None
-    if layers['foreground'] is None or isinstance(layers['foreground'], tuple):
-        return None  # рисунок задан линиями, его выбирают вручную
+        if layers['foreground'] is None or isinstance(layers['foreground'], tuple):
+            # Рисунок задан линиями. Для старых Android рядом с ним часто лежат готовые картинки той же иконки.
+            for entry in re.split(r'\n(?= +resource 0x)', table):
+                if f'"{adaptive}"' in entry:
+                    same = layer(table, re.search(r'resource (0x[0-9a-f]+)', entry)[1], picture)
+                    if isinstance(same, Image.Image):
+                        return same
+            return None  # такую иконку выбирают вручную
     size = 648
     back = layers['background']
     image = Image.new('RGBA', (size, size), back if isinstance(back, tuple) else (255, 255, 255, 255))
