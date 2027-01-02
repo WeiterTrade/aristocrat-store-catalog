@@ -236,6 +236,24 @@
           "file": "aristocrat-video-converter-*.x86_64.rpm"
         }
       ]
+    },
+    {
+      "id": "cx-provodnik",
+      "name": "CX Проводник",
+      "author": "Cx File Explorer",
+      "tagline": "",
+      "description": "",
+      "repo": "WeiterTrade/aristocrat-store-catalog",
+      "mirror": false,
+      "packages": [
+        {
+          "os": "android",
+          "file": "cx-provodnik_*_all.apk"
+        }
+      ],
+      "foreign": true,
+      "play": true,
+      "icon": "icons/cx-provodnik-6b38b43c.png"
     }
   ]
 }

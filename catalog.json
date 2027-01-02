@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T08:01:20Z",
+ "updated": "2027-01-02T08:24:36Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -663,6 +663,40 @@
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-/releases/download/v0.1.0/aristocrat-video-converter-0.1.0.x86_64.rpm",
       "https://185.73.126.250:8100/store/e6e855c315a9ee13/Aristocrat-Videokonverter-0.1.0-x86_64.rpm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cx-provodnik",
+   "name": "CX Проводник",
+   "author": "Cx File Explorer",
+   "icon": "icons/cx-provodnik-6b38b43c.png",
+   "iconSha256": "3a4c4a9e57ef8ea0cd66dd36c9a631b69160b6884f5f68649308e7ffe1c6a0ed",
+   "foreign": true,
+   "play": true,
+   "packages": [
+    {
+     "version": "2.8.1",
+     "sha256": "f8a59fc0f08576f44dc60be3255a3acaf11dd50c20c0c5f35c54eb3853bc293b",
+     "id": "com.cxinventor.file.explorer",
+     "code": 281,
+     "minSdk": 29,
+     "abis": [],
+     "devices": [
+      "tv",
+      "phone"
+     ],
+     "os": "android",
+     "from": "cx-provodnik_*_all.apk",
+     "format": "apk",
+     "size": 19118144,
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/cx-provodnik_2.8.1_all-20270102-082428/cx-provodnik_2.8.1_all.apk"
+     ],
+     "madeFor": [
+      "tv",
+      "phone"
      ]
     }
    ]
