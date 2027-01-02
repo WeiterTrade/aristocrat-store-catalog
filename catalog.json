@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T09:06:00Z",
+ "updated": "2027-01-02T09:19:34Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -14,10 +14,10 @@
    "author": "Aristocrat TEAM",
    "packages": [
     {
-     "version": "0.1.8",
-     "sha256": "3676727501a03e541a541959d65c9de25ec0c47c3163454b34da0adea082fca4",
+     "version": "0.1.13",
+     "sha256": "c07be9ef3d4f6dbd42a355f793891032e5603318aa20b42c8e13b04b2058b83f",
      "id": "io.github.weitertrade.store",
-     "code": 108,
+     "code": 113,
      "minSdk": 24,
      "abis": [
       "arm64-v8a",
@@ -30,15 +30,13 @@
      "os": "android",
      "from": "aristocrat-store_*_all.apk",
      "format": "apk",
-     "size": 29002165,
+     "size": 29018553,
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.13_all-20270102-091920/aristocrat-store_0.1.13_all.apk"
+     ],
      "madeFor": [
       "tv",
       "phone"
-     ],
-     "urls": [
-      "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.8_all-20270101-191334/aristocrat-store_0.1.8_all.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.8.apk&commit=b4aa4170c89ee26ab996604e254f2c0f517c0bd9",
-      "https://185.73.126.250:8100/store/3676727501a03e54/Aristocrat-Store-0.1.8.apk"
      ]
     }
    ]
@@ -46,19 +44,72 @@
  },
  "apps": [
   {
-   "id": "library",
-   "name": "Библиотека",
+   "id": "aristocrat-tube",
+   "name": "Aristocrat Tube",
    "author": "Aristocrat TEAM",
-   "tagline": "Книги и аудиокниги, можно без интернета",
-   "description": "Книги и аудиокниги на большом экране. Можно сохранить и слушать без интернета. Место в книге общее с сайтом и телефоном.",
-   "icon": "icons/library.webp",
-   "iconSha256": "4653608f297819b9b493d81b8adf993a33f65553142f40c8bf02ff414cf825bc",
+   "tagline": "YouTube без рекламы и без VPN на телефоне, планшете и телевизоре",
+   "description": "Aristocrat Tube показывает YouTube без рекламы на телефоне, планшете, телевизоре и приставке. Обход блокировок уже внутри: поставил, открыл, смотришь. VPN не нужен.",
+   "icon": "icons/aristocrat-tube-mye74214.png",
+   "iconSha256": "98f7677b6f457649d1366dc39a370e59221c627597b5c1c1df6999830512d33c",
+   "only": true,
    "packages": [
     {
-     "version": "2.0.5",
-     "sha256": "6476371728b57f4a6fbadc5e531f7bd97c9b9c06d9c048c6837cbe9f1e960ded",
-     "id": "io.github.weitertrade.biblioteka",
-     "code": 20005,
+     "version": "1.0.6",
+     "sha256": "d568255d67b454b66ea5e00ec7da12077a16062eaf1a64f2537bfd4131417416",
+     "id": "ru.aristocrat.tube",
+     "code": 6,
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a"
+     ],
+     "devices": [
+      "tv",
+      "phone"
+     ],
+     "os": "android",
+     "from": "AristocratTube-arm64-v8a.apk",
+     "format": "apk",
+     "size": 13113742,
+     "madeFor": [
+      "tv",
+      "phone"
+     ],
+     "urls": [
+      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-arm64-v8a.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-arm64-v8a.apk&commit=831445eb71e806fcb3bfbee440d3f256e2cfe265"
+     ]
+    },
+    {
+     "version": "1.0.6",
+     "sha256": "b4b2c9c96206f5cbf3b267f4aa2439c134d79eb59c28e37b219e3ec360dec7a4",
+     "id": "ru.aristocrat.tube",
+     "code": 6,
+     "minSdk": 24,
+     "abis": [
+      "armeabi-v7a"
+     ],
+     "devices": [
+      "tv",
+      "phone"
+     ],
+     "os": "android",
+     "from": "AristocratTube-armeabi-v7a.apk",
+     "format": "apk",
+     "size": 13512010,
+     "madeFor": [
+      "tv",
+      "phone"
+     ],
+     "urls": [
+      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-armeabi-v7a.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-armeabi-v7a.apk&commit=eea13600c740236220e428c83290a8180e9b741d"
+     ]
+    },
+    {
+     "version": "1.0.6",
+     "sha256": "e7eee50cc10c006a2c31115a0194ffc3a2751fe7a613cea931818ed8dfc92daa",
+     "id": "ru.aristocrat.tube",
+     "code": 6,
      "minSdk": 24,
      "abis": [
       "arm64-v8a",
@@ -70,58 +121,42 @@
       "phone"
      ],
      "os": "android",
+     "from": "AristocratTube-universal.apk",
      "format": "apk",
-     "size": 39816321,
-     "from": "aristocrat-app-*.apk",
+     "size": 36391280,
      "madeFor": [
       "tv",
       "phone"
      ],
      "urls": [
-      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/app-2.0.5/aristocrat-app-2.0.5.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.apk&commit=033cc02c2eeba5594a9a4d7a397decc56ec61451",
-      "https://185.73.126.250:8100/store/6476371728b57f4a/Biblioteka-2.0.5.apk"
+      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-universal.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6.apk&commit=a8a69ac9b45a0e4ace719f7ef9f1ee17abd8c425"
      ]
     },
     {
-     "version": "2.0.5",
-     "sha256": "2ed8f5884442d75c4abd8d741e214b369c29eba1a5934e56aef608664424178b",
-     "os": "windows",
-     "format": "exe",
-     "size": 18519296,
-     "from": "aristocrat-app-*.exe",
+     "version": "1.0.6",
+     "sha256": "53e1bcbd1ec5da6b6b936bf94dfa95d504ca489fb1e4118cd0e366971e57263e",
+     "id": "ru.aristocrat.tube",
+     "code": 6,
+     "minSdk": 24,
+     "abis": [
+      "x86_64"
+     ],
+     "devices": [
+      "tv",
+      "phone"
+     ],
+     "os": "android",
+     "from": "AristocratTube-x86_64.apk",
+     "format": "apk",
+     "size": 13986020,
+     "madeFor": [
+      "tv",
+      "phone"
+     ],
      "urls": [
-      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.exe",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.exe&commit=b5aef72a5d87b60e6525abe49346aba03eabe487",
-      "https://185.73.126.250:8100/store/2ed8f5884442d75c/Biblioteka-2.0.5.exe"
-     ]
-    },
-    {
-     "version": "2.0.5",
-     "sha256": "927142f0303c1dc5afa5dd2b27155aa884452863b535f2f035c86d5cc2250aed",
-     "id": "aristocrat-app",
-     "os": "linux",
-     "from": "aristocrat-app-*.deb",
-     "format": "deb",
-     "size": 9163624,
-     "urls": [
-      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.deb",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.deb&commit=ed6f3b2edb424f3d6c0905ad54da93a338eb49c7",
-      "https://185.73.126.250:8100/store/927142f0303c1dc5/Biblioteka-2.0.5.deb"
-     ]
-    },
-    {
-     "version": "2.0.5",
-     "sha256": "0437d442fb9a5faf72919f3f962baee078324de19dd6402940bd95b038320652",
-     "id": "aristocrat-app",
-     "os": "linux",
-     "from": "aristocrat-app-*.rpm",
-     "format": "rpm",
-     "size": 9080969,
-     "urls": [
-      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.rpm",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.rpm&commit=c9d04865335687b49c1460f89c3d1f9352a2a241",
-      "https://185.73.126.250:8100/store/0437d442fb9a5faf/Biblioteka-2.0.5.rpm"
+      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-x86_64.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-x86_64.apk&commit=6c3d6b9fe7268c59590218c27c243d2263e26571"
      ]
     }
    ]
@@ -235,6 +270,87 @@
       "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/obhod-0.11.0.184-1.x86_64.rpm",
       "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1",
       "https://185.73.126.250:8100/store/11c18501034cdead/Aristocrat-NET-0.11.0.184-x86_64.rpm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "library",
+   "name": "Библиотека",
+   "author": "Aristocrat TEAM",
+   "tagline": "Книги и аудиокниги, можно без интернета",
+   "description": "Книги и аудиокниги на большом экране. Можно сохранить и слушать без интернета. Место в книге общее с сайтом и телефоном.",
+   "icon": "icons/library.webp",
+   "iconSha256": "4653608f297819b9b493d81b8adf993a33f65553142f40c8bf02ff414cf825bc",
+   "packages": [
+    {
+     "version": "2.0.5",
+     "sha256": "6476371728b57f4a6fbadc5e531f7bd97c9b9c06d9c048c6837cbe9f1e960ded",
+     "id": "io.github.weitertrade.biblioteka",
+     "code": 20005,
+     "minSdk": 24,
+     "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+     ],
+     "devices": [
+      "tv",
+      "phone"
+     ],
+     "os": "android",
+     "format": "apk",
+     "size": 39816321,
+     "from": "aristocrat-app-*.apk",
+     "madeFor": [
+      "tv",
+      "phone"
+     ],
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/app-2.0.5/aristocrat-app-2.0.5.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.apk&commit=033cc02c2eeba5594a9a4d7a397decc56ec61451",
+      "https://185.73.126.250:8100/store/6476371728b57f4a/Biblioteka-2.0.5.apk"
+     ]
+    },
+    {
+     "version": "2.0.5",
+     "sha256": "2ed8f5884442d75c4abd8d741e214b369c29eba1a5934e56aef608664424178b",
+     "os": "windows",
+     "format": "exe",
+     "size": 18519296,
+     "from": "aristocrat-app-*.exe",
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.exe",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.exe&commit=b5aef72a5d87b60e6525abe49346aba03eabe487",
+      "https://185.73.126.250:8100/store/2ed8f5884442d75c/Biblioteka-2.0.5.exe"
+     ]
+    },
+    {
+     "version": "2.0.5",
+     "sha256": "927142f0303c1dc5afa5dd2b27155aa884452863b535f2f035c86d5cc2250aed",
+     "id": "aristocrat-app",
+     "os": "linux",
+     "from": "aristocrat-app-*.deb",
+     "format": "deb",
+     "size": 9163624,
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.deb",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.deb&commit=ed6f3b2edb424f3d6c0905ad54da93a338eb49c7",
+      "https://185.73.126.250:8100/store/927142f0303c1dc5/Biblioteka-2.0.5.deb"
+     ]
+    },
+    {
+     "version": "2.0.5",
+     "sha256": "0437d442fb9a5faf72919f3f962baee078324de19dd6402940bd95b038320652",
+     "id": "aristocrat-app",
+     "os": "linux",
+     "from": "aristocrat-app-*.rpm",
+     "format": "rpm",
+     "size": 9080969,
+     "urls": [
+      "https://github.com/WeiterTrade/aristocrat-library-site/releases/download/desktop-2.0.5/aristocrat-app-2.0.5.rpm",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.rpm&commit=c9d04865335687b49c1460f89c3d1f9352a2a241",
+      "https://185.73.126.250:8100/store/0437d442fb9a5faf/Biblioteka-2.0.5.rpm"
      ]
     }
    ]
@@ -547,124 +663,6 @@
      "urls": [
       "https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.linux.x64.rpm",
       "https://185.73.126.250:8100/store/15cce1d070c79c68/Happ-4.8.17-x86_64.rpm"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "aristocrat-tube",
-   "name": "Aristocrat Tube",
-   "author": "Aristocrat TEAM",
-   "tagline": "YouTube без рекламы и без VPN на телефоне, планшете и телевизоре",
-   "description": "Aristocrat Tube показывает YouTube без рекламы на телефоне, планшете, телевизоре и приставке. Обход блокировок уже внутри: поставил, открыл, смотришь. VPN не нужен.",
-   "icon": "icons/aristocrat-tube-mye74214.png",
-   "iconSha256": "98f7677b6f457649d1366dc39a370e59221c627597b5c1c1df6999830512d33c",
-   "only": true,
-   "packages": [
-    {
-     "version": "1.0.6",
-     "sha256": "d568255d67b454b66ea5e00ec7da12077a16062eaf1a64f2537bfd4131417416",
-     "id": "ru.aristocrat.tube",
-     "code": 6,
-     "minSdk": 24,
-     "abis": [
-      "arm64-v8a"
-     ],
-     "devices": [
-      "tv",
-      "phone"
-     ],
-     "os": "android",
-     "from": "AristocratTube-arm64-v8a.apk",
-     "format": "apk",
-     "size": 13113742,
-     "madeFor": [
-      "tv",
-      "phone"
-     ],
-     "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-arm64-v8a.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-arm64-v8a.apk&commit=831445eb71e806fcb3bfbee440d3f256e2cfe265"
-     ]
-    },
-    {
-     "version": "1.0.6",
-     "sha256": "b4b2c9c96206f5cbf3b267f4aa2439c134d79eb59c28e37b219e3ec360dec7a4",
-     "id": "ru.aristocrat.tube",
-     "code": 6,
-     "minSdk": 24,
-     "abis": [
-      "armeabi-v7a"
-     ],
-     "devices": [
-      "tv",
-      "phone"
-     ],
-     "os": "android",
-     "from": "AristocratTube-armeabi-v7a.apk",
-     "format": "apk",
-     "size": 13512010,
-     "madeFor": [
-      "tv",
-      "phone"
-     ],
-     "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-armeabi-v7a.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-armeabi-v7a.apk&commit=eea13600c740236220e428c83290a8180e9b741d"
-     ]
-    },
-    {
-     "version": "1.0.6",
-     "sha256": "e7eee50cc10c006a2c31115a0194ffc3a2751fe7a613cea931818ed8dfc92daa",
-     "id": "ru.aristocrat.tube",
-     "code": 6,
-     "minSdk": 24,
-     "abis": [
-      "arm64-v8a",
-      "armeabi-v7a",
-      "x86_64"
-     ],
-     "devices": [
-      "tv",
-      "phone"
-     ],
-     "os": "android",
-     "from": "AristocratTube-universal.apk",
-     "format": "apk",
-     "size": 36391280,
-     "madeFor": [
-      "tv",
-      "phone"
-     ],
-     "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-universal.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6.apk&commit=a8a69ac9b45a0e4ace719f7ef9f1ee17abd8c425"
-     ]
-    },
-    {
-     "version": "1.0.6",
-     "sha256": "53e1bcbd1ec5da6b6b936bf94dfa95d504ca489fb1e4118cd0e366971e57263e",
-     "id": "ru.aristocrat.tube",
-     "code": 6,
-     "minSdk": 24,
-     "abis": [
-      "x86_64"
-     ],
-     "devices": [
-      "tv",
-      "phone"
-     ],
-     "os": "android",
-     "from": "AristocratTube-x86_64.apk",
-     "format": "apk",
-     "size": 13986020,
-     "madeFor": [
-      "tv",
-      "phone"
-     ],
-     "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-x86_64.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-x86_64.apk&commit=6c3d6b9fe7268c59590218c27c243d2263e26571"
      ]
     }
    ]
