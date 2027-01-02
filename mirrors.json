@@ -102,9 +102,6 @@
   "e6e855c315a9ee136e2ae2837fdf35dba2c1ee57fe95705d120c2f5bb0f96812": {
    "server": "https://185.73.126.250:8100/store/e6e855c315a9ee13/Aristocrat-Videokonverter-0.1.0-x86_64.rpm"
   },
-  "af0c01a62e17b4d4d50e26f96ca149458c46b71d9c1f3a92c513413b01eac916": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=AIMP-v4.31.1752-23.12.2026.apk&commit=0cb6ac92aa7b00645d70b9dcd8282a72e798e215"
-  },
   "3676727501a03e541a541959d65c9de25ec0c47c3163454b34da0adea082fca4": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.8.apk&commit=b4aa4170c89ee26ab996604e254f2c0f517c0bd9",
    "server": "https://185.73.126.250:8100/store/3676727501a03e54/Aristocrat-Store-0.1.8.apk"
@@ -118,9 +115,6 @@
    "Aristocrat-Videokonverter-0.1.0.exe: больше 100 МБ, GitFlic такие не принимает",
    "Aristocrat-Videokonverter-0.1.0-x86_64.deb: больше 100 МБ, GitFlic такие не принимает",
    "Aristocrat-Videokonverter-0.1.0-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает"
-  ],
-  "server": [
-   "AIMP-v4.31.1752-23.12.2026.apk: сервер его ещё не забрал"
   ]
  },
  "unchecked": {},
