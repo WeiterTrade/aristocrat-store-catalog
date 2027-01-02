@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 const shots = process.argv[2], real = JSON.parse(readFileSync(new URL('apps.json', import.meta.url)))
 // Настоящий каталог меняется, поэтому для проверки берём из него четыре постоянные программы.
-const files = { 'apps.json': Buffer.from(JSON.stringify({ store: { ...real.store, gitflic: '', server: '' }, apps: ['library', 'net', 'tube', 'hranilishche'].map(id => real.apps.find(a => a.id === id)) })),
+const files = { 'apps.json': Buffer.from(JSON.stringify({ store: { ...real.store, gitflic: '', server: '' }, apps: ['library', 'net', 'tube', 'hranilishche'].map(id => (real.apps.find(a => a.id === id) ?? real.apps.find(a => a.id === `aristocrat-${id}`))) })),
   'site.json': Buffer.from('{"files":[]}'), 'mirrors.json': Buffer.from('{"files":{},"problems":{},"gitflic":{"project":"me/files-2","used":1610612736,"limit":4294967296,"cleaned":"2027-01-05"}}') }
 const puts = []
 let conflict = false
@@ -226,6 +226,7 @@ const made = apps().at(-1)
 assert.deepEqual({ ...made, icon: undefined }, { id: 'primer', name: 'Пример программы', author: 'Другой автор', tagline: 'Программа другого автора', description: '', icon: undefined, foreign: true, play: true, soon: true, countries: ['KZ', 'RU'], repo: 'autor/Primer', pinned: true, packages: [{ os: 'android', file: 'primer-*.apk' }] })
 assert.ok(files[made.icon].equals(readFileSync(new URL('icons/net.png', import.meta.url))))
 await page.waitForTimeout(300); await page.evaluate(() => { document.getElementById('say').hidden = true }); await shot('4-spisok-posle')
+await press('Проверить обновления'); await said('Ищу новые версии'); assert.ok(JSON.parse(files['apps.json']).checked)
 // прямая ссылка на APK с сайта автора
 await press('Добавить программу'); await page.getByLabel('Ссылка на APK').fill('https://play.google.com/store/apps/details?id=a.b'); await press('Дальше'); await said('Google Play не отдаёт')
 await quiet(); await shot('6c-ssylka'); await page.getByLabel('Ссылка на APK').fill('https://radio.example.org/get/apk'); await press('Дальше'); await said('название и автора')

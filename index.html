@@ -268,7 +268,9 @@ function list() {
     tabs('apps'), el('h1', {}, 'Программы'),
     el('p', {}, 'Первая программа показана в магазине крупно.'),
     copies.problems?.gitflic?.length > 0 && data.store.gitflic && el('div', { className: 'card' }, el('b', { style: 'color:var(--bad)' }, 'GitFlic не принял файлы'), el('small', {}, copies.problems.gitflic[0]), el('small', {}, 'Магазин пока качает их с GitHub.')),
-    el('div', { className: 'tools', style: 'margin:0 0 18px' }, el('button', { className: 'main', onclick: add }, 'Добавить программу')),
+    el('div', { className: 'tools', style: 'margin:0 0 18px' }, el('button', { className: 'main', onclick: add }, 'Добавить программу'),
+      // Сохранение списка запускает проверку на GitHub, отдельных прав ключу для этого не нужно.
+      el('button', { onclick: attempt(async () => { await save(d => { d.checked = new Date().toISOString() }, 'Проверка обновлений'); tell('Ищу новые версии. Через 3-5 минут они появятся в магазине.', 'good') }) }, 'Проверить обновления')),
     data.store.server && el('p', {}, el('a', { href: `${data.store.server}/manage/` }, 'Программы, которые лежат только на моём сервере')),
     ...cards,
     el('div', { className: 'tools' },

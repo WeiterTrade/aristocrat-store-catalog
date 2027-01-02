@@ -5,7 +5,8 @@ on:
     branches: [main]
     paths: [apps.json, site.json, '*.py', 'icons/**']
   schedule:
-    - cron: '17 * * * *'
+    # GitHub пропускает большую часть запусков по расписанию, поэтому просим чаще, чем нужно.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
