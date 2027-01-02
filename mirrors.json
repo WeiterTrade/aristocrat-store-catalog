@@ -1,20 +1,16 @@
 {
  "files": {
-  "6476371728b57f4a6fbadc5e531f7bd97c9b9c06d9c048c6837cbe9f1e960ded": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.apk&commit=033cc02c2eeba5594a9a4d7a397decc56ec61451",
-   "server": "https://185.73.126.250:8100/store/6476371728b57f4a/Biblioteka-2.0.5.apk"
+  "d568255d67b454b66ea5e00ec7da12077a16062eaf1a64f2537bfd4131417416": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-arm64-v8a.apk&commit=831445eb71e806fcb3bfbee440d3f256e2cfe265"
   },
-  "2ed8f5884442d75c4abd8d741e214b369c29eba1a5934e56aef608664424178b": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.exe&commit=b5aef72a5d87b60e6525abe49346aba03eabe487",
-   "server": "https://185.73.126.250:8100/store/2ed8f5884442d75c/Biblioteka-2.0.5.exe"
+  "b4b2c9c96206f5cbf3b267f4aa2439c134d79eb59c28e37b219e3ec360dec7a4": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-armeabi-v7a.apk&commit=eea13600c740236220e428c83290a8180e9b741d"
   },
-  "927142f0303c1dc5afa5dd2b27155aa884452863b535f2f035c86d5cc2250aed": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.deb&commit=ed6f3b2edb424f3d6c0905ad54da93a338eb49c7",
-   "server": "https://185.73.126.250:8100/store/927142f0303c1dc5/Biblioteka-2.0.5.deb"
+  "e7eee50cc10c006a2c31115a0194ffc3a2751fe7a613cea931818ed8dfc92daa": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6.apk&commit=a8a69ac9b45a0e4ace719f7ef9f1ee17abd8c425"
   },
-  "0437d442fb9a5faf72919f3f962baee078324de19dd6402940bd95b038320652": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.rpm&commit=c9d04865335687b49c1460f89c3d1f9352a2a241",
-   "server": "https://185.73.126.250:8100/store/0437d442fb9a5faf/Biblioteka-2.0.5.rpm"
+  "53e1bcbd1ec5da6b6b936bf94dfa95d504ca489fb1e4118cd0e366971e57263e": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-x86_64.apk&commit=6c3d6b9fe7268c59590218c27c243d2263e26571"
   },
   "f99c5ba365e97f71393393287e5a4df9dc2fd9478139afa3c79bc4ab0603b146": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-arm64-v8a.apk&commit=088612b76341716a29d2027d63147eaa4d39b388",
@@ -35,6 +31,22 @@
   "11c18501034cdead89b6b6fae677572c43c55cc067f488b0efcfad8c9c5db585": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1",
    "server": "https://185.73.126.250:8100/store/11c18501034cdead/Aristocrat-NET-0.11.0.184-x86_64.rpm"
+  },
+  "6476371728b57f4a6fbadc5e531f7bd97c9b9c06d9c048c6837cbe9f1e960ded": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.apk&commit=033cc02c2eeba5594a9a4d7a397decc56ec61451",
+   "server": "https://185.73.126.250:8100/store/6476371728b57f4a/Biblioteka-2.0.5.apk"
+  },
+  "2ed8f5884442d75c4abd8d741e214b369c29eba1a5934e56aef608664424178b": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.exe&commit=b5aef72a5d87b60e6525abe49346aba03eabe487",
+   "server": "https://185.73.126.250:8100/store/2ed8f5884442d75c/Biblioteka-2.0.5.exe"
+  },
+  "927142f0303c1dc5afa5dd2b27155aa884452863b535f2f035c86d5cc2250aed": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.deb&commit=ed6f3b2edb424f3d6c0905ad54da93a338eb49c7",
+   "server": "https://185.73.126.250:8100/store/927142f0303c1dc5/Biblioteka-2.0.5.deb"
+  },
+  "0437d442fb9a5faf72919f3f962baee078324de19dd6402940bd95b038320652": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.rpm&commit=c9d04865335687b49c1460f89c3d1f9352a2a241",
+   "server": "https://185.73.126.250:8100/store/0437d442fb9a5faf/Biblioteka-2.0.5.rpm"
   },
   "f58f88b80f853569e474c943320aafdd5ed251d4c0f58c3afab670c397d29c9f": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/release/62e123c5-f772-467b-ae33-8a40b2aa64c8/71aa12b2-cfd5-4870-9714-e59fc745b0b3/download",
@@ -85,18 +97,6 @@
   "15cce1d070c79c68a683e9138c7381e92cdd9153216eb1a955df39b7a02e579a": {
    "server": "https://185.73.126.250:8100/store/15cce1d070c79c68/Happ-4.8.17-x86_64.rpm"
   },
-  "d568255d67b454b66ea5e00ec7da12077a16062eaf1a64f2537bfd4131417416": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-arm64-v8a.apk&commit=831445eb71e806fcb3bfbee440d3f256e2cfe265"
-  },
-  "b4b2c9c96206f5cbf3b267f4aa2439c134d79eb59c28e37b219e3ec360dec7a4": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-armeabi-v7a.apk&commit=eea13600c740236220e428c83290a8180e9b741d"
-  },
-  "e7eee50cc10c006a2c31115a0194ffc3a2751fe7a613cea931818ed8dfc92daa": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6.apk&commit=a8a69ac9b45a0e4ace719f7ef9f1ee17abd8c425"
-  },
-  "53e1bcbd1ec5da6b6b936bf94dfa95d504ca489fb1e4118cd0e366971e57263e": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-x86_64.apk&commit=6c3d6b9fe7268c59590218c27c243d2263e26571"
-  },
   "29867306a4523b10d7ec6858ecf1cf959476fe3105ae1e27df7f5518a97a7a1c": {
    "server": "https://185.73.126.250:8100/store/29867306a4523b10/Aristocrat-Videokonverter-0.1.0.exe"
   },
@@ -110,9 +110,8 @@
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=CX-Provodnik-2.8.1.apk&commit=4aec5cf98be1bea8ed90f6224e3b64a31e9f4335",
    "server": "https://185.73.126.250:8100/store/f8a59fc0f08576f4/CX-Provodnik-2.8.1.apk"
   },
-  "3676727501a03e541a541959d65c9de25ec0c47c3163454b34da0adea082fca4": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.8.apk&commit=b4aa4170c89ee26ab996604e254f2c0f517c0bd9",
-   "server": "https://185.73.126.250:8100/store/3676727501a03e54/Aristocrat-Store-0.1.8.apk"
+  "c07be9ef3d4f6dbd42a355f793891032e5603318aa20b42c8e13b04b2058b83f": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.13.apk&commit=889bd86fffefd09979ea895cc458f2c2d266b030"
   }
  },
  "problems": {
@@ -128,13 +127,14 @@
    "Aristocrat-Tube-1.0.6-arm64-v8a.apk: сервер его ещё не забрал",
    "Aristocrat-Tube-1.0.6-armeabi-v7a.apk: сервер его ещё не забрал",
    "Aristocrat-Tube-1.0.6.apk: сервер его ещё не забрал",
-   "Aristocrat-Tube-1.0.6-x86_64.apk: сервер его ещё не забрал"
+   "Aristocrat-Tube-1.0.6-x86_64.apk: сервер его ещё не забрал",
+   "Aristocrat-Store-0.1.13.apk: сервер его ещё не забрал"
   ]
  },
  "unchecked": {},
  "gitflic": {
   "project": "aristocrat-inc/store-files",
-  "used": 1150744876,
+  "used": 1102760377,
   "limit": 4294967296
  },
  "stored": {
@@ -310,6 +310,12 @@
    "name": "Aristocrat-Tube-1.0.6-x86_64.apk",
    "url": "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-x86_64.apk",
    "size": 13986020,
+   "project": "aristocrat-inc/store-files"
+  },
+  "c07be9ef3d4f6dbd42a355f793891032e5603318aa20b42c8e13b04b2058b83f": {
+   "name": "Aristocrat-Store-0.1.13.apk",
+   "url": "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.13_all-20270102-091920/aristocrat-store_0.1.13_all.apk",
+   "size": 29018553,
    "project": "aristocrat-inc/store-files"
   }
  }
