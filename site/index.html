@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aristocrat Store</title><meta name="description" content="Магазин программ для телевизора на Android. Ставится за пару минут, даже если телефон у вас от Apple."><meta property="og:type" content="website"><meta property="og:title" content="Aristocrat Store"><meta property="og:description" content="Магазин программ для телевизора на Android. Ставится за пару минут, даже если телефон у вас от Apple."><meta property="og:url" content="https://weitertrade.github.io/aristocrat-store-catalog/site/"><meta property="og:image" content="https://weitertrade.github.io/aristocrat-store-catalog/site/img/preview.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png"><meta name="theme-color" content="#4a0915"><style>
+@font-face{font-family:Forum;src:url(img/forum.woff);font-display:swap}
+@font-face{font-family:Golos;src:url(img/golos4.woff);font-weight:400;font-display:swap}
+@font-face{font-family:Golos;src:url(img/golos6.woff);font-weight:600;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Golos,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,76px)}h2{font-size:clamp(34px,4.2vw,54px)}h3{font-size:21px;line-height:1.25;margin:0}
+p{margin:0;max-width:62ch;text-wrap:pretty}img{display:block;max-width:100%;height:auto}a{color:inherit}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+header{display:flex;align-items:center;gap:12px;padding:16px max(5vw,18px)}
+header b{font:400 28px/1 Forum,serif;white-space:nowrap}header img{width:44px}nav{margin-left:auto;display:flex;gap:26px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.go{display:inline-block;padding:15px 30px;border-radius:30px;background:var(--btn);color:var(--onbtn);font-weight:600;text-decoration:none}
+.go+.go{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.lead{font-size:clamp(18px,1.6vw,21px);margin-top:18px}.sub{margin-top:14px;color:var(--soft)}
+.tag{display:inline-block;padding:3px 12px;border-radius:20px;font-size:14px;font-weight:600;background:var(--tag);color:var(--ontag)}
+.code{font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.06em;white-space:nowrap}
+ol,ul{list-style:none;margin:0;padding:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px;counter-reset:n}
+.steps li{counter-increment:n}.steps p{margin-top:8px;color:var(--soft)}
+.steps li::before{content:counter(n);font:400 54px/1 Forum,serif;color:var(--mark);display:block;margin-bottom:12px}
+.big{display:block;margin-top:12px;font-size:32px;line-height:1.2;color:var(--mark)}
+.only{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin-top:40px}
+.only article{display:flex;flex-direction:column;gap:22px;align-items:flex-start;padding:clamp(22px,3vw,38px);border-radius:28px;background:var(--card)}
+.only img{width:clamp(96px,11vw,148px);flex:none}.only h3{font:400 32px/1.1 Forum,serif;margin-bottom:8px}.only .tag{margin:14px 6px 0 0}
+.more{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:40px}.more li{display:flex;gap:16px;align-items:center}.more img{width:76px;flex:none}.more p{color:var(--soft);font-size:16px}
+.where{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}.where li{padding-top:16px;border-top:2px solid var(--line)}.where span{color:var(--soft)}.where .yes{border-color:var(--mark)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{padding:18px 0;font-weight:600;cursor:pointer}details p{padding-bottom:20px;color:var(--soft)}.faq{margin-top:30px}
+footer{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;padding:30px max(5vw,18px) calc(30px + env(safe-area-inset-bottom));color:var(--soft)}footer img{width:40px}
+.tv{position:relative;background:#05070c;padding:1.1%;border-radius:10px;box-shadow:0 0 0 1px #3a3f4c}.tv img{width:100%;border-radius:4px}
+@media(max-width:1000px){.steps,.where{grid-template-columns:1fr 1fr}.only{grid-template-columns:1fr}.only article{flex-direction:row;align-items:center}}
+@media(max-width:620px){nav{display:none}.steps,.only,.more,.where{grid-template-columns:1fr}.acts .go{flex:1 1 100%;text-align:center}.steps li{display:grid;grid-template-columns:48px 1fr;column-gap:12px}.steps li::before{grid-row:1/4;font-size:46px;margin:0}.steps li>*{grid-column:2}.only article{flex-direction:row;align-items:flex-start;gap:18px}.only img{width:84px}.where{gap:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body{color-scheme:dark;--bg:#2a0710;--ink:#fff3e0;--soft:#e8c5bd;--btn:#f0cf85;--onbtn:#2a0710;--mark:#f0cf85;--tag:#f0cf85;--ontag:#2a0710;--card:#5a1220;--line:#7d2b38}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 34%,#a32b3c,#5a1220 60%,#2a0710)}
+.hero header{position:relative;z-index:3}
+.cur{position:absolute;top:0;bottom:0;width:clamp(54px,17vw,300px);z-index:1;background:repeating-linear-gradient(90deg,#5f0d1b 0,#a81f33 2.2%,#c9354a 5%,#8d1729 9%,#4a0915 12.5%);background-size:100% 100%;filter:drop-shadow(0 0 24px #000a)}
+.cur.l{left:0;border-radius:0 0 100% 0/0 0 62% 0;}.cur.r{right:0;transform:scaleX(-1);border-radius:0 0 100% 0/0 0 62% 0}
+.val{position:absolute;top:0;left:0;right:0;height:78px;z-index:2;background:linear-gradient(#4a0915,#8d1729)}.val::after{content:"";position:absolute;left:0;right:0;top:100%;height:30px;background:radial-gradient(circle at 50% 0,#8d1729 62%,#f0cf85 64%,#f0cf85 70%,transparent 72%) 0 0/70px 42px repeat-x}
+.stage{position:relative;z-index:2;text-align:center;padding:clamp(64px,7vw,100px) max(14vw,20px) 0;max-width:1500px;margin:auto}.stage p{margin-inline:auto}.stage .acts{justify-content:center}
+.stage .tv{max-width:760px;margin:clamp(34px,4vw,56px) auto 0;z-index:1;box-shadow:0 0 0 1px #6b4a2a,0 0 90px #ffcf7a55}
+.leg{width:30%;height:26px;margin:0 auto;background:linear-gradient(#12090a,#3b2422);clip-path:polygon(38% 0,62% 0,66% 70%,100% 70%,100% 100%,0 100%,0 70%,34% 70%)}
+.floor{position:relative;z-index:0;height:clamp(90px,11vw,150px);margin-top:-46px;background:repeating-linear-gradient(90deg,#0000 0 118px,#4a230f 118px 120px),linear-gradient(#b5713a,#6b3817);border-top:4px solid #f0cf85}
+.how{background:#2a0710}.excl{background:#a32b3c;--soft:#ffe1d6;--card:#7a1b2b}.also{background:#3a0b16}.dev{background:#2a0710}.ask{background:#3a0b16}
+.how h2,.how .sub,.excl h2,.excl .sub,.also h2,.dev h2{text-align:center;margin-inline:auto}
+.only article{flex-direction:column;text-align:center;align-items:center}.only article p{margin-inline:auto}
+@media(min-width:1001px){.stage h1{font-size:clamp(40px,4.9vw,72px)}}@media(max-width:1000px){.cur{width:11vw}}@media(max-width:1000px){.only article{flex-direction:row;text-align:left}}@media(max-width:620px){.val{height:70px}.stage{padding:72px 26px 0}.cur{width:20px;bottom:0}.stage .tv{margin-inline:-12px}.only article{flex-direction:row;text-align:left;align-items:flex-start}.floor{margin-top:-38px}}</style></head><body><div class="hero"><div class="cur l"></div><div class="cur r"></div><div class="val"></div><header><img src="img/logo.webp" alt="" width="44" height="44"><b>Aristocrat Store</b><nav><a href="#kak">Как установить</a><a href="#tolko">Только у нас</a><a href="#voprosy">Вопросы</a></nav></header><div class="stage"><h1>Сегодня на вашем телевизоре</h1><p class="lead">Aristocrat Store: магазин наших программ для Android TV. Ставится на телевизор за пару минут, даже если телефон у вас от Apple.</p><div class="acts"><a class="go" href="#kak">Установить на телевизор</a><a class="go" href="#tolko">Что внутри</a></div><div class="tv"><img src="img/screen.webp" width="1280" height="720" alt="Aristocrat Store на экране телевизора: Библиотека, кнопки «Установить» и «Подробнее»"></div><div class="leg"></div></div><div class="floor"></div></div><main><section class="band excl" id="tolko"><div class="in"><h2>Есть только в Aristocrat Store</h2><p class="sub">Эти программы мы делаем сами и больше нигде не выкладываем.</p><div class="only">
+<article><img src="img/tube.webp" alt="" width="148" height="148"><div><h3>Aristocrat Tube</h3><p>YouTube без рекламы на телевизоре, приставке, телефоне и планшете.</p><span class="tag">Только здесь</span></div></article>
+<article><img src="img/adult.webp" alt="" width="148" height="148"><div><h3>Adult Aristocrat</h3><p>Приложение для взрослых. Вход по личному аккаунту, внутри свой PIN-код.</p><span class="tag">Только здесь</span><span class="tag">18+</span></div></article>
+<article><img src="img/net.webp" alt="" width="148" height="148"><div><h3>Aristocrat NET</h3><p>Защищает DNS-запросы шифрованием и убирает рекламу. Управляется пультом.</p><span class="tag">Только здесь</span></div></article></div></div></section><section class="band how" id="kak"><div class="in"><h2>Четыре шага с пультом в руках</h2><p class="sub">iPhone для этого не нужен: всё делается на самом телевизоре, один раз.</p><ol class="steps">
+<li><h3>Найдите Downloader</h3><p>Откройте на телевизоре Google Play и установите бесплатную программу Downloader by AFTVnews.</p></li>
+<li><h3>Введите код</h3><p>Запустите Downloader, наберите цифры и нажмите Go.<span class="code big">3356965</span></p></li>
+<li><h3>Разрешите установку</h3><p>Телевизор спросит один раз. Откройте настройки из этого окна и включите Downloader.</p></li>
+<li><h3>Нажмите «Установить»</h3><p>Готово. Дальше программы ставятся и обновляются из самого магазина.</p></li></ol></div></section><section class="band also"><div class="in"><h2>И другие наши программы</h2><ul class="more">
+<li><img src="img/library.webp" alt="" width="76" height="76"><div><h3>Библиотека</h3><p>Книги и аудиокниги, можно без интернета</p></div></li>
+<li><img src="img/hran.webp" alt="" width="76" height="76"><div><h3>Хранилище</h3><p>Личное облако в вашем Telegram, для телефона</p></div></li></ul></div></section><section class="band dev"><div class="in"><h2>Где работает магазин</h2><ul class="where">
+<li class="yes"><h3>Телевизор и приставка</h3><span>Android TV и Google TV</span></li><li class="yes"><h3>Телефон и планшет</h3><span>Android</span></li>
+<li><h3>Windows</h3><span>В разработке</span></li><li><h3>Linux</h3><span>В разработке</span></li></ul></div></section><section class="band ask" id="voprosy"><div class="in"><h2>Частые вопросы</h2><div class="faq">
+<details open><summary>У меня iPhone. Магазин мне подойдёт?</summary><p>На сам iPhone или iPad он не ставится. Зато поставить его можно на телевизор или приставку с Android, даже если вся остальная техника у вас от Apple.</p></details>
+<details><summary>Как понять, что телевизор подходит?</summary><p>Если на нём есть Google Play, подходит. Телевизоры Samsung и LG работают на своих системах, и приставка Apple TV тоже: там магазин не встанет. Выручит любая приставка с Android TV.</p></details>
+<details><summary>Окно установки не появилось</summary><p>Откройте в Downloader раздел Files, выберите скачанный файл и нажмите Install.</p></details>
+<details><summary>Нужно ли потом обновлять вручную?</summary><p>Нет. Магазин сам находит новые версии программ и свои собственные, остаётся нажать «Обновить».</p></details></div></div></section></main><footer><img src="img/logo.webp" alt="" width="40" height="40"><span>Aristocrat TEAM</span><span>Код для телевизора: <span class="code">3356965</span></span></footer></body></html>
