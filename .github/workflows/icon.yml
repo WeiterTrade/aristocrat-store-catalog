@@ -1,0 +1,13 @@
+name: icon
+on: {push: {branches: [claude/icon]}}
+permissions: {contents: read}
+jobs:
+  a:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q aapt >/dev/null
+          curl -fsSL 'https://aimp.ru/?do=download.file&id=13' -o a.apk; ls -la a.apk
+          aapt dump badging a.apk | grep -i "icon\|label" | head -12
+          unzip -l a.apk | grep -iE "launcher|icon|mipmap|logo" | head -40
+          A=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1); $A dump resources a.apk | grep -iE "mipmap/|launcher|ic_icon" -A8 | head -60
