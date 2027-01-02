@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T08:29:15Z",
+ "updated": "2027-01-02T08:50:41Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -134,6 +134,7 @@
    "description": "Защищает DNS-запросы шифрованием и убирает рекламу во всех приложениях. Управляется пультом.",
    "icon": "icons/net.png",
    "iconSha256": "f53499a886ae795dbf42a8b581e45817758560dd9346451c6313874c1561df95",
+   "only": true,
    "packages": [
     {
      "version": "0.11.0.184",
@@ -291,6 +292,7 @@
    "description": "Видео с управлением от пульта. Сделано для телевизоров и приставок.",
    "icon": "icons/tube.png",
    "iconSha256": "6f31c66c712a4a4171b9127d77e09283af5cd16af1e28a4de391eb8d5b98f419",
+   "only": true,
    "soon": true,
    "packages": [
     {
