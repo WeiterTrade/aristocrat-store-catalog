@@ -252,6 +252,7 @@ function list() {
       el('div', { className: 'row' }, img, el('div', {}, el('h2', {}, a.name), el('small', {}, a.tagline || ''),
         a.play ? el('span', { className: 'mark' }, '▶ Из Google Play') : a.foreign && el('span', { className: 'mark' }, 'Чужая разработка'),
         a.countries?.length > 0 && el('span', { className: 'mark off' }, a.countries.join(', ')),
+        a.only && el('span', { className: 'mark' }, 'Только здесь'),
         a.adult && el('span', { className: 'mark' }, '18+'),
         a.soon && el('span', { className: 'mark' }, 'В разработке'),
         a.pinned && el('span', { className: 'mark off' }, 'Без обновлений'),
@@ -320,6 +321,7 @@ function edit(i, draft) {
       el('small', {}, `В файле программы указано: ${words}. Если это не так, поправьте галочки. При обновлении программы они останутся.`)),
     !(android && made) && el('p', {}, 'Телевизор или телефон магазин определит сам по файлу программы, через пару минут здесь появятся галочки.'),
     field('Страны', 'countries', (a.countries || []).join(', '), 'Две буквы через запятую, например KZ, RU. Пусто: видна везде.', { autocapitalize: 'characters' }),
+    tick('Только у нас', 'only', a.only, 'В магазине появится пометка «Только здесь»: больше эту программу нигде не взять.'),
     tick('Только для взрослых, 18+', 'adult', a.adult, 'На карточке в магазине появится метка 18+.'),
     tick('В разработке', 'soon', a.soon, 'В магазине программа видна, но вместо «Установить» написано «В разработке», и скачать её нельзя. У кого она уже стоит, продолжит работать и обновляться.'),
     tick('Скрыть из магазина', 'hidden', a.hidden),
@@ -373,7 +375,7 @@ function edit(i, draft) {
       a.icon = icon; chosen = null
     }
     const next = { ...a, id, name: f('name'), author: f('author'), tagline: f('tagline'), description: f('description'), icon,
-      foreign: on('foreign') || undefined, play: on('play') || undefined, adult: on('adult') || undefined, soon: on('soon') || undefined, countries: countries.length ? countries : undefined, hidden: on('hidden') || undefined,
+      foreign: on('foreign') || undefined, play: on('play') || undefined, only: on('only') || undefined, adult: on('adult') || undefined, soon: on('soon') || undefined, countries: countries.length ? countries : undefined, hidden: on('hidden') || undefined,
       devices, repo: f('repo') || undefined, pinned: on('pinned') || undefined, mirror: on('mirror') || undefined, packages }
     await save(d => { fresh ? d.apps.push(next) : d.apps[i] = next }, `${fresh ? 'Новая программа' : 'Правка'}: ${next.name}`)
     list()

@@ -80,7 +80,8 @@
           "os": "linux",
           "file": "obhod-*.x86_64.rpm"
         }
-      ]
+      ],
+      "only": true
     },
     {
       "id": "lift-team",
@@ -121,7 +122,8 @@
           "file": "AristocratTube_armv7.apk"
         }
       ],
-      "soon": true
+      "soon": true,
+      "only": true
     },
     {
       "id": "hranilishche",

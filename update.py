@@ -233,6 +233,8 @@ def build(source, previous, mirrors=None):
             made['foreign'] = True
         if app.get('play'):
             made['play'] = True
+        if app.get('only'):
+            made['only'] = True
         if app.get('adult'):
             made['adult'] = True
         if app.get('soon'):
