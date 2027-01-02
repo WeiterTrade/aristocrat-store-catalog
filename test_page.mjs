@@ -227,12 +227,20 @@ assert.deepEqual({ ...made, icon: undefined }, { id: 'primer', name: 'Приме
 assert.ok(files[made.icon].equals(readFileSync(new URL('icons/net.png', import.meta.url))))
 await page.waitForTimeout(300); await page.evaluate(() => { document.getElementById('say').hidden = true }); await shot('4-spisok-posle')
 // прямая ссылка на APK с сайта автора
-await press('Добавить программу'); await page.getByLabel('Ссылка на APK').fill('https://play.google.com/store/apps/details?id=a.b'); await press('Дальше'); await said('Google Play не отдаёт')
-await quiet(); await shot('6c-ssylka'); await page.getByLabel('Ссылка на APK').fill('https://radio.example.org/get/apk'); await press('Дальше'); await said('название и автора')
+await press('Добавить программу'); await page.getByLabel('Ссылка', { exact: false }).last().fill('https://play.google.com/store/apps/details?id=a.b'); await press('Дальше'); await said('Google Play не отдаёт')
+await quiet(); await shot('6c-ssylka'); await page.getByLabel('Ссылка', { exact: false }).last().fill('https://radio.example.org/get/apk'); await press('Дальше'); await said('название и автора')
 await fill('Название', 'Радио'); await fill('Автор', 'Радио'); await page.getByLabel('Из Google Play').check(); await press('Сохранить'); await said('Сохранено')
 assert.deepEqual(JSON.parse(JSON.stringify({ ...apps().at(-1), icon: undefined })), { id: 'example', name: 'Радио', author: 'Радио', tagline: '', description: '', foreign: true, play: true, packages: [{ os: 'android', file: 'https://radio.example.org/get/apk' }] })
 await open('Радио'); await fill('Коротко', 'Играет'); await press('Сохранить'); await said('Сохранено'); assert.equal(apps().at(-1).packages[0].file, 'https://radio.example.org/get/apk')
 await open('Радио'); await press('Убрать'); await said('Сохранено')
+// программа из RuStore, на компьютере сайт
+await press('Добавить программу'); await page.getByLabel('Ссылка').last().fill('https://www.rustore.ru/catalog/app/com.cx.files?utm=1'); await press('Дальше'); await said('название и автора')
+await fill('Название', 'Проводник'); await fill('Автор', 'CX'); await page.getByLabel('Телевизор', { exact: true }).uncheck(); await fill('Файлы для Windows', 'https://cx.example.org/')
+await quiet(); await shot('6d-rustore'); await press('Сохранить'); await said('Сохранено')
+const cx = JSON.parse(JSON.stringify(apps().at(-1)))
+assert.deepEqual([cx.id, cx.packages, cx.devices, cx.outside], ['cx-files', [], ['phone'], [{ os: 'android', id: 'com.cx.files', url: 'https://www.rustore.ru/catalog/app/com.cx.files' }, { os: 'windows', id: '', url: 'https://cx.example.org/' }]])
+await open('Проводник'); await fill('Коротко', 'Файлы'); await press('Сохранить'); await said('Сохранено'); assert.deepEqual(apps().at(-1).outside, cx.outside)
+await open('Проводник'); await press('Убрать'); await said('Сохранено')
 // правка не теряет остального, чужая правка не затирается
 const before = apps()[1]
 await page.getByRole('button', { name: 'Изменить' }).nth(1).click(); await fill('Описание', 'Новое описание')

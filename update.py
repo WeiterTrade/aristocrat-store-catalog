@@ -239,6 +239,9 @@ def build(source, previous, mirrors=None):
             made['soon'] = True
         if app.get('countries'):
             made['countries'] = app['countries']
+        if app.get('outside'):
+            # Ставит другой магазин или сайт автора. Файлов нет, поэтому и проверять нечего.
+            made['outside'] = [{**o, 'devices': app['devices']} if o['os'] == 'android' and 'devices' in app else o for o in app['outside']]
         made['packages'] = []
         wants = app.get('packages', [])
         if app.get('pinned'):
