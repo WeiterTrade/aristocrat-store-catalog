@@ -52,34 +52,6 @@
       "only": true
     },
     {
-      "id": "library",
-      "name": "Библиотека",
-      "author": "Aristocrat TEAM",
-      "tagline": "Книги и аудиокниги, можно без интернета",
-      "description": "Книги и аудиокниги на большом экране. Можно сохранить и слушать без интернета. Место в книге общее с сайтом и телефоном.",
-      "icon": "icons/library.webp",
-      "repo": "WeiterTrade/aristocrat-library-site",
-      "mirror": true,
-      "packages": [
-        {
-          "os": "android",
-          "file": "aristocrat-app-*.apk"
-        },
-        {
-          "os": "windows",
-          "file": "aristocrat-app-*.exe"
-        },
-        {
-          "os": "linux",
-          "file": "aristocrat-app-*.deb"
-        },
-        {
-          "os": "linux",
-          "file": "aristocrat-app-*.rpm"
-        }
-      ]
-    },
-    {
       "id": "net",
       "name": "Aristocrat NET",
       "author": "Aristocrat TEAM",
@@ -111,6 +83,34 @@
         }
       ],
       "only": true
+    },
+    {
+      "id": "library",
+      "name": "Библиотека",
+      "author": "Aristocrat TEAM",
+      "tagline": "Книги и аудиокниги, можно без интернета",
+      "description": "Книги и аудиокниги на большом экране. Можно сохранить и слушать без интернета. Место в книге общее с сайтом и телефоном.",
+      "icon": "icons/library.webp",
+      "repo": "WeiterTrade/aristocrat-library-site",
+      "mirror": true,
+      "packages": [
+        {
+          "os": "android",
+          "file": "aristocrat-app-*.apk"
+        },
+        {
+          "os": "windows",
+          "file": "aristocrat-app-*.exe"
+        },
+        {
+          "os": "linux",
+          "file": "aristocrat-app-*.deb"
+        },
+        {
+          "os": "linux",
+          "file": "aristocrat-app-*.rpm"
+        }
+      ]
     },
     {
       "id": "lift-team",
