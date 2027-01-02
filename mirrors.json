@@ -1,36 +1,32 @@
 {
  "files": {
   "d568255d67b454b66ea5e00ec7da12077a16062eaf1a64f2537bfd4131417416": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-arm64-v8a.apk&commit=831445eb71e806fcb3bfbee440d3f256e2cfe265"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-arm64-v8a.apk&commit=831445eb71e806fcb3bfbee440d3f256e2cfe265",
+   "server": "https://185.73.126.250:8100/store/d568255d67b454b6/Aristocrat-Tube-1.0.6-arm64-v8a.apk"
   },
   "b4b2c9c96206f5cbf3b267f4aa2439c134d79eb59c28e37b219e3ec360dec7a4": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-armeabi-v7a.apk&commit=eea13600c740236220e428c83290a8180e9b741d"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-armeabi-v7a.apk&commit=eea13600c740236220e428c83290a8180e9b741d",
+   "server": "https://185.73.126.250:8100/store/b4b2c9c96206f5cb/Aristocrat-Tube-1.0.6-armeabi-v7a.apk"
   },
   "e7eee50cc10c006a2c31115a0194ffc3a2751fe7a613cea931818ed8dfc92daa": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6.apk&commit=a8a69ac9b45a0e4ace719f7ef9f1ee17abd8c425"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6.apk&commit=a8a69ac9b45a0e4ace719f7ef9f1ee17abd8c425",
+   "server": "https://185.73.126.250:8100/store/e7eee50cc10c006a/Aristocrat-Tube-1.0.6.apk"
   },
   "53e1bcbd1ec5da6b6b936bf94dfa95d504ca489fb1e4118cd0e366971e57263e": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-x86_64.apk&commit=6c3d6b9fe7268c59590218c27c243d2263e26571"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-x86_64.apk&commit=6c3d6b9fe7268c59590218c27c243d2263e26571",
+   "server": "https://185.73.126.250:8100/store/53e1bcbd1ec5da6b/Aristocrat-Tube-1.0.6-x86_64.apk"
   },
-  "f99c5ba365e97f71393393287e5a4df9dc2fd9478139afa3c79bc4ab0603b146": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-arm64-v8a.apk&commit=088612b76341716a29d2027d63147eaa4d39b388",
-   "server": "https://185.73.126.250:8100/store/f99c5ba365e97f71/Aristocrat-NET-0.11.0.184-arm64-v8a.apk"
+  "de7df68fd54aeb1cfcaf48a71715954a7b4f118be11a3a0da918308efb9ae157": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191-arm64-v8a.apk&commit=74fe8c63859db54e4cecff259c159a37cdd73f9b"
   },
-  "02b97b42e40265641cf8f8674758d87da27dc3471caca7aabf7e4ea3c4afea4d": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-armeabi-v7a.apk&commit=37af855cffbeba2b9b71f4e8161a7dde5aa39de8",
-   "server": "https://185.73.126.250:8100/store/02b97b42e4026564/Aristocrat-NET-0.11.0.184-armeabi-v7a.apk"
+  "7d498d07e834be1006a8f63682bb66afc416136d5dcad51531ca3416c063cb3b": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191-armeabi-v7a.apk&commit=a8c078f07ebf4c72344795eaadb91a6be936fd31"
   },
-  "7ba48e2cbf935fe87a0f24982a96e4dfca9f2d4581624581b2aac937d30d2c6f": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.exe&commit=953f2ee6f92ddbf6c8c023ca9e40f6ae1c4837e8",
-   "server": "https://185.73.126.250:8100/store/7ba48e2cbf935fe8/Aristocrat-NET-0.11.0.184.exe"
+  "0c4ac150ec3de5df6a3b74cb5715825f23ff22a7c7acdbf1c435d4efc1fae088": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191.exe&commit=3bd5406a22fb3cc6b0131dc73d1d8135d38c7e5c"
   },
-  "91b9c6a38ba16c782ba4219fcf8e6db3549dd2d9c0d6223f64e832889092ab92": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.deb&commit=98f689d23256f8e3602aa5e8dcbe7e7933db2701",
-   "server": "https://185.73.126.250:8100/store/91b9c6a38ba16c78/Aristocrat-NET-0.11.0.184-x86_64.deb"
-  },
-  "11c18501034cdead89b6b6fae677572c43c55cc067f488b0efcfad8c9c5db585": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1",
-   "server": "https://185.73.126.250:8100/store/11c18501034cdead/Aristocrat-NET-0.11.0.184-x86_64.rpm"
+  "a580b57bb1f9df6716064b9ef0a4293a0bd56f52555103507490de9690c3bed3": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191-x86_64.rpm&commit=c43902aeb0f664575a30549aa3b26716386cd3b6"
   },
   "6476371728b57f4a6fbadc5e531f7bd97c9b9c06d9c048c6837cbe9f1e960ded": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Biblioteka-2.0.5.apk&commit=033cc02c2eeba5594a9a4d7a397decc56ec61451",
@@ -111,11 +107,13 @@
    "server": "https://185.73.126.250:8100/store/f8a59fc0f08576f4/CX-Provodnik-2.8.1.apk"
   },
   "c07be9ef3d4f6dbd42a355f793891032e5603318aa20b42c8e13b04b2058b83f": {
-   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.13.apk&commit=889bd86fffefd09979ea895cc458f2c2d266b030"
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.13.apk&commit=889bd86fffefd09979ea895cc458f2c2d266b030",
+   "server": "https://185.73.126.250:8100/store/c07be9ef3d4f6dbd/Aristocrat-Store-0.1.13.apk"
   }
  },
  "problems": {
   "gitflic": [
+   "Aristocrat-NET-0.11.0.191-x86_64.deb: отправка: ошибка git 1",
    "Happ-4.8.17-x86_64.exe: больше 100 МБ, GitFlic такие не принимает",
    "Happ-4.8.17-arm64.rpm: больше 100 МБ, GitFlic такие не принимает",
    "Happ-4.8.17-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает",
@@ -124,17 +122,17 @@
    "Aristocrat-Videokonverter-0.1.0-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает"
   ],
   "server": [
-   "Aristocrat-Tube-1.0.6-arm64-v8a.apk: сервер его ещё не забрал",
-   "Aristocrat-Tube-1.0.6-armeabi-v7a.apk: сервер его ещё не забрал",
-   "Aristocrat-Tube-1.0.6.apk: сервер его ещё не забрал",
-   "Aristocrat-Tube-1.0.6-x86_64.apk: сервер его ещё не забрал",
-   "Aristocrat-Store-0.1.13.apk: сервер его ещё не забрал"
+   "Aristocrat-NET-0.11.0.191-arm64-v8a.apk: сервер его ещё не забрал",
+   "Aristocrat-NET-0.11.0.191-armeabi-v7a.apk: сервер его ещё не забрал",
+   "Aristocrat-NET-0.11.0.191.exe: сервер его ещё не забрал",
+   "Aristocrat-NET-0.11.0.191-x86_64.deb: сервер его ещё не забрал",
+   "Aristocrat-NET-0.11.0.191-x86_64.rpm: сервер его ещё не забрал"
   ]
  },
  "unchecked": {},
  "gitflic": {
   "project": "aristocrat-inc/store-files",
-  "used": 1102760377,
+  "used": 1184462206,
   "limit": 4294967296
  },
  "stored": {
@@ -316,6 +314,30 @@
    "name": "Aristocrat-Store-0.1.13.apk",
    "url": "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.13_all-20270102-091920/aristocrat-store_0.1.13_all.apk",
    "size": 29018553,
+   "project": "aristocrat-inc/store-files"
+  },
+  "de7df68fd54aeb1cfcaf48a71715954a7b4f118be11a3a0da918308efb9ae157": {
+   "name": "Aristocrat-NET-0.11.0.191-arm64-v8a.apk",
+   "url": "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/AristocratNET-0.11.0.191-android-arm64-v8a.apk",
+   "size": 21558672,
+   "project": "aristocrat-inc/store-files"
+  },
+  "7d498d07e834be1006a8f63682bb66afc416136d5dcad51531ca3416c063cb3b": {
+   "name": "Aristocrat-NET-0.11.0.191-armeabi-v7a.apk",
+   "url": "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/AristocratNET-0.11.0.191-android-armeabi-v7a.apk",
+   "size": 21419432,
+   "project": "aristocrat-inc/store-files"
+  },
+  "0c4ac150ec3de5df6a3b74cb5715825f23ff22a7c7acdbf1c435d4efc1fae088": {
+   "name": "Aristocrat-NET-0.11.0.191.exe",
+   "url": "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/AristocratNET-Setup-0.11.0.191.exe",
+   "size": 30397313,
+   "project": "aristocrat-inc/store-files"
+  },
+  "a580b57bb1f9df6716064b9ef0a4293a0bd56f52555103507490de9690c3bed3": {
+   "name": "Aristocrat-NET-0.11.0.191-x86_64.rpm",
+   "url": "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/obhod-0.11.0.191-1.x86_64.rpm",
+   "size": 37344965,
    "project": "aristocrat-inc/store-files"
   }
  }

@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T09:20:16Z",
+ "updated": "2027-01-02T10:47:28Z",
  "format": 1,
  "store": {
   "notice": "",
@@ -37,7 +37,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/aristocrat-store_0.1.13_all-20270102-091920/aristocrat-store_0.1.13_all.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.13.apk&commit=889bd86fffefd09979ea895cc458f2c2d266b030"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.13.apk&commit=889bd86fffefd09979ea895cc458f2c2d266b030",
+      "https://185.73.126.250:8100/store/c07be9ef3d4f6dbd/Aristocrat-Store-0.1.13.apk"
      ]
     }
    ]
@@ -77,7 +78,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-arm64-v8a.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-arm64-v8a.apk&commit=831445eb71e806fcb3bfbee440d3f256e2cfe265"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-arm64-v8a.apk&commit=831445eb71e806fcb3bfbee440d3f256e2cfe265",
+      "https://185.73.126.250:8100/store/d568255d67b454b6/Aristocrat-Tube-1.0.6-arm64-v8a.apk"
      ]
     },
     {
@@ -103,7 +105,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-armeabi-v7a.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-armeabi-v7a.apk&commit=eea13600c740236220e428c83290a8180e9b741d"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-armeabi-v7a.apk&commit=eea13600c740236220e428c83290a8180e9b741d",
+      "https://185.73.126.250:8100/store/b4b2c9c96206f5cb/Aristocrat-Tube-1.0.6-armeabi-v7a.apk"
      ]
     },
     {
@@ -131,7 +134,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-universal.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6.apk&commit=a8a69ac9b45a0e4ace719f7ef9f1ee17abd8c425"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6.apk&commit=a8a69ac9b45a0e4ace719f7ef9f1ee17abd8c425",
+      "https://185.73.126.250:8100/store/e7eee50cc10c006a/Aristocrat-Tube-1.0.6.apk"
      ]
     },
     {
@@ -157,7 +161,8 @@
      ],
      "urls": [
       "https://github.com/WeiterTrade/Aristocrat-Tube/releases/download/tube-6/AristocratTube-x86_64.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-x86_64.apk&commit=6c3d6b9fe7268c59590218c27c243d2263e26571"
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Tube-1.0.6-x86_64.apk&commit=6c3d6b9fe7268c59590218c27c243d2263e26571",
+      "https://185.73.126.250:8100/store/53e1bcbd1ec5da6b/Aristocrat-Tube-1.0.6-x86_64.apk"
      ]
     }
    ]
@@ -173,10 +178,10 @@
    "only": true,
    "packages": [
     {
-     "version": "0.11.0.184",
-     "sha256": "f99c5ba365e97f71393393287e5a4df9dc2fd9478139afa3c79bc4ab0603b146",
+     "version": "0.11.0.191",
+     "sha256": "de7df68fd54aeb1cfcaf48a71715954a7b4f118be11a3a0da918308efb9ae157",
      "id": "org.obhod.app",
-     "code": 184,
+     "code": 191,
      "minSdk": 24,
      "abis": [
       "arm64-v8a"
@@ -186,24 +191,23 @@
       "phone"
      ],
      "os": "android",
-     "format": "apk",
-     "size": 21532208,
      "from": "*-android-arm64-v8a.apk",
+     "format": "apk",
+     "size": 21558672,
      "madeFor": [
       "tv",
       "phone"
      ],
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-arm64-v8a.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-arm64-v8a.apk&commit=088612b76341716a29d2027d63147eaa4d39b388",
-      "https://185.73.126.250:8100/store/f99c5ba365e97f71/Aristocrat-NET-0.11.0.184-arm64-v8a.apk"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/AristocratNET-0.11.0.191-android-arm64-v8a.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191-arm64-v8a.apk&commit=74fe8c63859db54e4cecff259c159a37cdd73f9b"
      ]
     },
     {
-     "version": "0.11.0.184",
-     "sha256": "02b97b42e40265641cf8f8674758d87da27dc3471caca7aabf7e4ea3c4afea4d",
+     "version": "0.11.0.191",
+     "sha256": "7d498d07e834be1006a8f63682bb66afc416136d5dcad51531ca3416c063cb3b",
      "id": "org.obhod.app",
-     "code": 184,
+     "code": 191,
      "minSdk": 24,
      "abis": [
       "armeabi-v7a"
@@ -213,64 +217,59 @@
       "phone"
      ],
      "os": "android",
-     "format": "apk",
-     "size": 21394664,
      "from": "*-android-armeabi-v7a.apk",
+     "format": "apk",
+     "size": 21419432,
      "madeFor": [
       "tv",
       "phone"
      ],
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-0.11.0.184-android-armeabi-v7a.apk",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184-armeabi-v7a.apk&commit=37af855cffbeba2b9b71f4e8161a7dde5aa39de8",
-      "https://185.73.126.250:8100/store/02b97b42e4026564/Aristocrat-NET-0.11.0.184-armeabi-v7a.apk"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/AristocratNET-0.11.0.191-android-armeabi-v7a.apk",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191-armeabi-v7a.apk&commit=a8c078f07ebf4c72344795eaadb91a6be936fd31"
      ]
     },
     {
-     "version": "0.11.0.184",
-     "sha256": "7ba48e2cbf935fe87a0f24982a96e4dfca9f2d4581624581b2aac937d30d2c6f",
+     "version": "0.11.0.191",
+     "sha256": "0c4ac150ec3de5df6a3b74cb5715825f23ff22a7c7acdbf1c435d4efc1fae088",
      "os": "windows",
-     "format": "exe",
-     "size": 30405219,
      "from": "AristocratNET-Setup-*.exe",
+     "format": "exe",
+     "size": 30397313,
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/AristocratNET-Setup-0.11.0.184.exe",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.exe&commit=953f2ee6f92ddbf6c8c023ca9e40f6ae1c4837e8",
-      "https://185.73.126.250:8100/store/7ba48e2cbf935fe8/Aristocrat-NET-0.11.0.184.exe"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/AristocratNET-Setup-0.11.0.191.exe",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191.exe&commit=3bd5406a22fb3cc6b0131dc73d1d8135d38c7e5c"
      ]
     },
     {
-     "version": "0.11.0.184",
-     "sha256": "91b9c6a38ba16c782ba4219fcf8e6db3549dd2d9c0d6223f64e832889092ab92",
+     "version": "0.11.0.191",
+     "sha256": "3449de23604dde19c05de59683627278fc66b65a9ad0ed8f84acf9bf6f541612",
      "id": "obhod",
      "os": "linux",
      "from": "obhod_*_amd64.deb",
      "format": "deb",
-     "size": 36176900,
+     "size": 36181468,
      "abis": [
       "x86_64"
      ],
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/obhod_0.11.0.184-1_amd64.deb",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.deb&commit=98f689d23256f8e3602aa5e8dcbe7e7933db2701",
-      "https://185.73.126.250:8100/store/91b9c6a38ba16c78/Aristocrat-NET-0.11.0.184-x86_64.deb"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/obhod_0.11.0.191-1_amd64.deb"
      ]
     },
     {
-     "version": "0.11.0.184",
-     "sha256": "11c18501034cdead89b6b6fae677572c43c55cc067f488b0efcfad8c9c5db585",
+     "version": "0.11.0.191",
+     "sha256": "a580b57bb1f9df6716064b9ef0a4293a0bd56f52555103507490de9690c3bed3",
      "id": "obhod",
      "os": "linux",
      "from": "obhod-*.x86_64.rpm",
      "format": "rpm",
-     "size": 37331812,
+     "size": 37344965,
      "abis": [
       "x86_64"
      ],
      "urls": [
-      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.184/obhod-0.11.0.184-1.x86_64.rpm",
-      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.184.rpm&commit=cf2c55b234672bcf37771ec4e3061257ebef6cf1",
-      "https://185.73.126.250:8100/store/11c18501034cdead/Aristocrat-NET-0.11.0.184-x86_64.rpm"
+      "https://github.com/WeiterTrade/Aristocrat-NET/releases/download/v0.11.0.191/obhod-0.11.0.191-1.x86_64.rpm",
+      "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-NET-0.11.0.191-x86_64.rpm&commit=c43902aeb0f664575a30549aa3b26716386cd3b6"
      ]
     }
    ]
