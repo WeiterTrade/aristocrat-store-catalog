@@ -87,9 +87,9 @@ class Intake(unittest.TestCase):
         return sh('git', 'branch', '--format=%(refname:short)', cwd=self.origin).split()
 
     def test_new_then_next_version(self):
-        apps = self.upload({}, foreign=True, author='Автор', countries=['KZ'])
+        apps = self.upload({}, foreign=True, play=True, author='Автор', countries=['KZ'])
         self.assertEqual(apps[0] | {'icon': ''}, {'id': 'moya-programma', 'name': 'Моя программа', 'author': 'Автор', 'tagline': '', 'description': '', 'repo': 'me/cat', 'mirror': False,
-                         'packages': [{'os': 'android', 'file': 'moya-programma_*_all.apk'}], 'foreign': True, 'countries': ['KZ'], 'icon': ''})
+                         'packages': [{'os': 'android', 'file': 'moya-programma_*_all.apk'}], 'foreign': True, 'play': True, 'countries': ['KZ'], 'icon': ''})
         self.assertIn(apps[0]['icon'], sh('git', 'ls-tree', '-r', '--name-only', 'main', cwd=self.origin))
         self.assertEqual(self.branches(), ['main'])
         # та же программа без указания id узнаётся по паспорту APK

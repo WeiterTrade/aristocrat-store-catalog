@@ -187,6 +187,8 @@ def build(source, previous, mirrors=None):
             made['iconSha256'] = hashlib.sha256((HERE / app['icon']).read_bytes()).hexdigest()
         if app.get('foreign'):
             made['foreign'] = True
+        if app.get('play'):
+            made['play'] = True
         if app.get('adult'):
             made['adult'] = True
         if app.get('soon'):

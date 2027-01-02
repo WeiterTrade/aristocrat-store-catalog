@@ -72,7 +72,7 @@ def place(source, catalog, meta, found, icon_name):
         app = {'id': slug(meta.get('name') or found['name'], {a['id'] for a in apps}), 'name': meta.get('name') or found['name'],
                'author': meta.get('author', ''), 'tagline': meta.get('tagline') or found['tagline'], 'description': meta.get('description', ''),
                'repo': REPO, 'mirror': not meta.get('foreign'), 'packages': []}
-        for key in ('foreign', 'countries'):
+        for key in ('foreign', 'play', 'countries'):
             if meta.get(key):
                 app[key] = meta[key]
         apps.append(app)

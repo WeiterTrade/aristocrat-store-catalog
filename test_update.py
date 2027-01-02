@@ -34,9 +34,9 @@ class Update(unittest.TestCase):
 
     def test_mirror_foreign_countries_hidden(self):
         r = [release('1.0', '2026-01-01', [('app-1.0.apk', 'a')])]
-        a = self.build({'mirror': True, 'foreign': True, 'countries': ['KZ']}, r, mirrors={'a' * 64: {'server': 'https://m/f', 'gitflic': 'https://gitflic.ru/f'}})[0]['apps'][0]
+        a = self.build({'mirror': True, 'foreign': True, 'play': True, 'countries': ['KZ']}, r, mirrors={'a' * 64: {'server': 'https://m/f', 'gitflic': 'https://gitflic.ru/f'}})[0]['apps'][0]
         self.assertEqual(a['packages'][0]['urls'][1:], ['https://gitflic.ru/f', 'https://m/f'])
-        self.assertTrue(a['foreign'])
+        self.assertTrue(a['foreign'] and a['play'])
         self.assertNotIn('soon', a)
         self.assertTrue(self.build({'soon': True}, r)[0]['apps'][0]['soon'])
         self.assertEqual(a['countries'], ['KZ'])

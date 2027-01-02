@@ -152,13 +152,15 @@ await open('Happ'); await press('Убрать'); await said('Сохранено'
 const big = Buffer.alloc((2 << 20) + 5, 7), pick = (name, buffer) => page.locator('input[type=file]').setInputFiles({ name, mimeType: 'application/octet-stream', buffer })
 await press('Добавить программу'); await press('Выбрать файл')
 await pick('kartinka.png', Buffer.from('x')); await press('Выгрузить'); await said('подходят файлы')
-await pick('nova-1.0.apk', big); await page.getByLabel('Чужая разработка').check()
+await pick('nabor.xapk', Buffer.from('x')); await press('Выгрузить'); await said('набор из нескольких APK')
+await pick('nova-1.0.apk', big); await page.getByLabel('Из Google Play').check(); assert.ok(await page.getByLabel('Чужая разработка').isChecked())
+await quiet(); await shot('6b-google-play')
 await fill('Автор', 'Кто-то'); await press('Выгрузить'); await said('можно раздавать')
 await page.getByLabel('Мне можно раздавать').check()
 drop = 6; await press('Выгрузить'); await said('продолжим с 0,0 МБ'); assert.equal(blobs.length, 0)
 drop = 2; verdict = 'Файл не похож на APK'; await press('Выгрузить'); await said('не похож'); verdict = null
 assert.equal(blobs.length, 2) // обрывы повторяются сами, готовые части второй раз не уходят
-await page.getByLabel('Чужая разработка').uncheck(); await quiet(); await shot('6-vygruzka')
+await page.getByLabel('Чужая разработка').uncheck(); assert.ok(!await page.getByLabel('Из Google Play').isChecked()); await quiet(); await shot('6-vygruzka')
 await page.getByLabel('Репозиторий программы').fill('autor/Radio'); await press('Выгрузить')
 await page.getByText('Читаю название').waitFor(); await shot('7-idet')
 await said('файл принят'); await page.getByRole('heading', { name: 'Нова' }).waitFor(); await page.waitForTimeout(200); await quiet(); await shot('8-gotovo')
@@ -210,7 +212,7 @@ files['mirrors.json'] = Buffer.from(JSON.stringify({ files: {}, problems: { gitf
 await page.reload(); await page.getByText('GitFlic не принял файлы').waitFor(); assert.equal(await page.getByText('GitFlic: не скопировано').count(), 4); assert.equal(await page.getByText('GitFlic: ещё копируется').count(), 0); await shot('12-oshibka')
 // вручную
 await press('Добавить программу'); await page.getByLabel('Репозиторий').fill('autor/Radio'); await press('Найти программу'); await said('Проверьте и сохраните')
-await fill('Название', 'Пример программы'); await fill('Коротко', 'Программа другого автора'); await page.getByLabel('Чужая разработка').check()
+await fill('Название', 'Пример программы'); await fill('Коротко', 'Программа другого автора'); await page.getByLabel('Из Google Play').check()
 await fill('Репозиторий GitHub', 'autor/Primer'); await fill('Файлы для Android', 'primer-*.apk'); await fill('Файлы для Windows', ''); await fill('Файлы для Linux', ''); await fill('Автор', '')
 await page.getByRole('button', { name: 'Сохранить' }).click(); await said('автор')
 await fill('Автор', 'Другой автор'); await fill('Страны', 'kz, Россия')
@@ -221,7 +223,7 @@ await page.locator('input[type=file]').setInputFiles(new URL('icons/net.png', im
 await page.evaluate(() => { document.getElementById('say').hidden = true; scrollTo(0, 0) }); await shot('2-programma')
 await page.getByRole('button', { name: 'Сохранить' }).click(); await said('Сохранено')
 const made = apps().at(-1)
-assert.deepEqual({ ...made, icon: undefined }, { id: 'primer', name: 'Пример программы', author: 'Другой автор', tagline: 'Программа другого автора', description: '', icon: undefined, foreign: true, soon: true, countries: ['KZ', 'RU'], repo: 'autor/Primer', pinned: true, packages: [{ os: 'android', file: 'primer-*.apk' }] })
+assert.deepEqual({ ...made, icon: undefined }, { id: 'primer', name: 'Пример программы', author: 'Другой автор', tagline: 'Программа другого автора', description: '', icon: undefined, foreign: true, play: true, soon: true, countries: ['KZ', 'RU'], repo: 'autor/Primer', pinned: true, packages: [{ os: 'android', file: 'primer-*.apk' }] })
 assert.ok(files[made.icon].equals(readFileSync(new URL('icons/net.png', import.meta.url))))
 await page.waitForTimeout(300); await page.evaluate(() => { document.getElementById('say').hidden = true }); await shot('4-spisok-posle')
 // правка не теряет остального, чужая правка не затирается

@@ -250,7 +250,7 @@ function list() {
     })
     return el('section', { className: 'card' },
       el('div', { className: 'row' }, img, el('div', {}, el('h2', {}, a.name), el('small', {}, a.tagline || ''),
-        a.foreign && el('span', { className: 'mark' }, 'Чужая разработка'),
+        a.play ? el('span', { className: 'mark' }, '▶ Из Google Play') : a.foreign && el('span', { className: 'mark' }, 'Чужая разработка'),
         a.countries?.length > 0 && el('span', { className: 'mark off' }, a.countries.join(', ')),
         a.adult && el('span', { className: 'mark' }, '18+'),
         a.soon && el('span', { className: 'mark' }, 'В разработке'),
@@ -312,6 +312,7 @@ function edit(i, draft) {
       tell('Описание взято из репозитория. Его можно поправить.', 'good')
     }) }, 'Взять описание из репозитория')),
     tick('Чужая разработка', 'foreign', a.foreign, 'В магазине появится заметная пометка, что программу сделали не вы.'),
+    tick('Из Google Play', 'play', a.play, 'В магазине будет значок и пометка «Из Google Play».'),
     field('Автор', 'author', a.author, 'Кто сделал программу.'),
     el('label', {}, 'Иконка', el('div', { className: 'row', style: 'margin-top:8px' }, img, el('span', { className: 'pick' }, 'Выбрать картинку'), file), !a.icon && el('small', {}, 'Можно не выбирать: возьмём из файла программы.')),
     android && made && el('fieldset', {}, el('legend', {}, 'Где показывать на Android'),
@@ -332,6 +333,7 @@ function edit(i, draft) {
         if (!confirm(`Убрать «${a.name}» из каталога? У людей, которые её поставили, она останется.`)) return
         await save(d => d.apps.splice(i, 1), `Убрана программа: ${a.name}`); list()
       }) }, 'Убрать')))
+  together(form)
   form.onsubmit = attempt(async () => {
     const f = n => form.elements[n].value.trim(), on = n => form.elements[n].checked
     if (!/^[\w.-]+\/[\w.-]+$/.test(f('repo'))) throw new Error('Репозиторий пишется так: имя/название')
@@ -366,7 +368,7 @@ function edit(i, draft) {
       a.icon = icon; chosen = null
     }
     const next = { ...a, id, name: f('name'), author: f('author'), tagline: f('tagline'), description: f('description'), icon,
-      foreign: on('foreign') || undefined, adult: on('adult') || undefined, soon: on('soon') || undefined, countries: countries.length ? countries : undefined, hidden: on('hidden') || undefined,
+      foreign: on('foreign') || undefined, play: on('play') || undefined, adult: on('adult') || undefined, soon: on('soon') || undefined, countries: countries.length ? countries : undefined, hidden: on('hidden') || undefined,
       devices, repo: f('repo'), pinned: on('pinned') || undefined, mirror: on('mirror') || undefined, packages }
     await save(d => { fresh ? d.apps.push(next) : d.apps[i] = next }, `${fresh ? 'Новая программа' : 'Правка'}: ${next.name}`)
     list()
@@ -454,6 +456,14 @@ async function aboutRepo(from) {
   return { name: title && title.length <= 40 ? title : info.name, tagline: line.length <= 90 ? line : '', text: text || line }
 }
 
+/** Программа из Google Play всегда чужая: галочки ходят вместе. */
+function together(form, changed = () => {}) {
+  const { foreign, play } = form.elements
+  if (!play) return
+  play.addEventListener('change', () => { if (play.checked) foreign.checked = true; changed() })
+  foreign.addEventListener('change', () => { if (!foreign.checked) play.checked = false; changed() })
+}
+
 /** Выгрузка файла. app: новая версия программы, site: true или запись файла для сайта. */
 function upload({ app, site: forSite }) {
   const old = typeof forSite === 'object' ? forSite : null, back = forSite ? siteList : app ? () => edit(data.apps.indexOf(app)) : list
@@ -462,20 +472,23 @@ function upload({ app, site: forSite }) {
   const author = field('Автор', 'author', '', 'Кто сделал программу.')
   const rights = tick('Мне можно раздавать этот файл', 'rights', false, 'Автор разрешил, или это позволяет лицензия программы.')
   const foreign = tick('Чужая разработка', 'foreign', false, forSite ? null : 'В магазине появится заметная пометка.')
+  const play = tick('Из Google Play', 'play', false, 'В магазине будет значок и пометка «Из Google Play».')
   const own = field('Репозиторий программы', 'from', '', 'Необязательно. Если указать, описание возьмётся оттуда.', { autocapitalize: 'off', spellcheck: false })
   const swap = () => { const on = foreign.querySelector('input').checked; author.hidden = !on || !!forSite; rights.hidden = !on; own.hidden = on }
-  foreign.querySelector('input').onchange = swap
+  if (forSite) foreign.querySelector('input').onchange = swap
   const form = el('form', {}, el('h1', {}, old ? `Новая версия: ${old.name}` : app ? `Новая версия: ${app.name}` : forSite ? 'Файл для сайта' : 'Новая программа'),
     el('label', { className: 'drop' }, el('span', { className: 'pick' }, 'Выбрать файл'), file, name),
     !app && !old && field('Название', 'name', '', forSite ? 'Можно оставить пустым.' : 'Можно оставить пустым: возьмётся из файла.', { maxLength: 60 }),
-    !app && !old && foreign, !app && !forSite && author, !app && !old && rights, !app && !forSite && own,
+    !app && !old && foreign, !app && !forSite && play, !app && !forSite && author, !app && !old && rights, !app && !forSite && own,
     !app && !forSite && field('Страны', 'countries', '', 'Две буквы через запятую, например KZ, RU. Пусто: видна везде.', { autocapitalize: 'characters' }),
     el('p', {}, 'Файл увидят все, у кого есть ссылка. ' + (forSite ? 'В магазине он не появится.' : 'В магазин он попадёт через несколько минут.')),
     el('div', { className: 'tools' }, el('button', { className: 'main' }, 'Выгрузить'), el('button', { type: 'button', onclick: back }, 'Назад')))
+  together(form, swap)
   swap()
   form.onsubmit = attempt(async () => {
     const f = file.files[0], v = n => form.elements[n]?.value.trim() ?? '', on = n => !!form.elements[n]?.checked
     if (!f) throw new Error('Сначала выберите файл')
+    if (!forSite && /\.(xapk|apks|apkm)$/i.test(f.name)) throw new Error('Это набор из нескольких APK, магазин такие пока не ставит. Найдите обычный файл APK, его часто дают на сайте программы.')
     if (!forSite && !KINDS[kind(f.name)]) throw new Error('Для магазина подходят файлы APK, EXE, DEB и RPM')
     if (f.size > 500 << 20) throw new Error('Файл больше 500 МБ')
     if (on('foreign') && !forSite && !v('author')) throw new Error('Напишите, кто автор чужой программы')
@@ -483,7 +496,7 @@ function upload({ app, site: forSite }) {
     const countries = v('countries').toUpperCase().split(/[\s,;]+/).filter(Boolean)
     if (countries.some(c => !/^[A-Z]{2}$/.test(c))) throw new Error('Страна пишется двумя латинскими буквами: KZ, RU')
     const meta = { file: f.name, name: v('name') || undefined, target: forSite ? 'site' : undefined, site: old?.id, app: app?.id }
-    if (!app && !forSite) Object.assign(meta, { foreign: on('foreign') || undefined, author: on('foreign') ? v('author') : data.apps.find(a => !a.foreign)?.author, countries: countries.length ? countries : undefined })
+    if (!app && !forSite) Object.assign(meta, { foreign: on('foreign') || undefined, play: on('play') || undefined, author: on('foreign') ? v('author') : data.apps.find(a => !a.foreign)?.author, countries: countries.length ? countries : undefined })
     if (!app && !forSite && !on('foreign') && v('from')) {
       if (!isRepo(v('from'))) throw new Error('Репозиторий пишется так: имя/название')
       const about = await aboutRepo(v('from'))
