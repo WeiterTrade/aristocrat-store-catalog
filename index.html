@@ -278,11 +278,10 @@ function list() {
 /** Для чего сделан APK: так написано в самом файле. null, если каталог его ещё не разобрал. */
 function madeFor(a) {
   const files = (catalog.apps.find(c => c.id === a.id)?.packages ?? []).filter(p => p.os === 'android')
-  if (!files.length && a.outside?.some(o => o.os === 'android')) return ['tv', 'phone']
   return files.length ? ['tv', 'phone'].filter(d => files.some(p => { const own = p.madeFor ?? p.devices ?? []; return !own.length || own.includes(d) })) : null
 }
 function shownOn(a) {
-  const has = os => [...a.packages ?? [], ...a.outside ?? []].some(p => p.os === os), on = has('android') ? a.devices ?? madeFor(a) : []
+  const has = os => a.packages?.some(p => p.os === os), on = has('android') ? a.devices ?? madeFor(a) : []
   if (!on) return 'Android (устройства ещё определяются)'
   return [on.includes('tv') && 'телевизор', on.includes('phone') && 'телефон', has('windows') && 'Windows', has('linux') && 'Linux'].filter(Boolean).join(', ') || 'нигде'
 }
@@ -290,11 +289,11 @@ function shownOn(a) {
 const WINDOWS = ['android', 'windows', 'linux'], TITLES = { android: 'Android и телевизор', windows: 'Windows', linux: 'Linux' }
 function edit(i, draft) {
   const fresh = i < 0, a = fresh ? { packages: [], ...draft } : data.apps[i]
-  const masks = os => [...(a.packages || []).filter(p => p.os === os).map(p => p.repo && p.repo !== a.repo ? `${p.repo}/${p.file}` : p.file), ...(a.outside || []).filter(o => o.os === os).map(o => o.url)].join('\n')
+  const masks = os => (a.packages || []).filter(p => p.os === os).map(p => p.repo && p.repo !== a.repo ? `${p.repo}/${p.file}` : p.file).join('\n')
   const img = el('img', { className: 'icon', alt: 'Иконка' })
   picture(img, a.icon)
   let chosen
-  const made = madeFor(a), android = [...a.packages ?? [], ...a.outside ?? []].some(p => p.os === 'android'), on = a.devices ?? made ?? []
+  const made = madeFor(a), android = a.packages?.some(p => p.os === 'android'), on = a.devices ?? made ?? []
   const words = made && ([made.includes('tv') && 'телевизор', made.includes('phone') && 'телефон'].filter(Boolean).join(' и ') || 'не указано')
   const file = el('input', { type: 'file', accept: 'image/png,image/webp,image/jpeg', onchange: () => { chosen = file.files[0]; if (chosen) { const r = new FileReader(); r.onload = () => { img.src = r.result }; r.readAsDataURL(chosen) } } })
   const form = el('form', {},
@@ -326,7 +325,7 @@ function edit(i, draft) {
     tick('Скрыть из магазина', 'hidden', a.hidden),
     el('details', { open: fresh }, el('summary', {}, 'Откуда брать файлы'),
     field('Репозиторий GitHub', 'repo', a.repo, 'Например WeiterTrade/Aristocrat-NET. Новые версии из релизов найдутся сами. Для программы по прямой ссылке оставьте пустым.', { autocapitalize: 'off', spellcheck: false }),
-    ...WINDOWS.map(os => field(`Файлы для ${TITLES[os]}`, os, masks(os), os === 'android' ? 'Имя файла из релиза, вместо номера версии звёздочка: app-*.apk. Каждый файл с новой строки. Если файл в другом репозитории, напишите его перед именем: имя/репозиторий/файл. Ещё можно вставить прямую ссылку https:// на APK с сайта автора или страницу программы в RuStore.' : 'Имя файла из релиза или адрес официального сайта, https://. Тогда кнопка «Установить» откроет этот сайт.', { long: true, style: 'min-height:76px', autocapitalize: 'off', spellcheck: false })),
+    ...WINDOWS.map(os => field(`Файлы для ${TITLES[os]}`, os, masks(os), os === 'android' ? 'Имя файла из релиза, вместо номера версии звёздочка: app-*.apk. Каждый файл с новой строки. Если файл в другом репозитории, напишите его перед именем: имя/репозиторий/файл. Ещё можно вставить прямую ссылку https:// на APK с сайта автора.' : null, { long: true, style: 'min-height:76px', autocapitalize: 'off', spellcheck: false })),
     tick('Не проверять обновления', 'pinned', a.pinned, 'Останется версия, которая найдётся сейчас. Новые версии автора в магазин не попадут.')),
     tick('Держать копии на GitFlic и на сервере', 'mirror', a.mirror, 'Для чужих программ включайте, только если их лицензия разрешает раздавать копии.'),
     el('div', { className: 'tools' }, el('button', { className: 'main' }, 'Сохранить'), el('button', { type: 'button', onclick: list }, 'Назад'),
@@ -342,11 +341,9 @@ function edit(i, draft) {
     const countries = f('countries').toUpperCase().split(/[\s,;]+/).filter(Boolean)
     if (countries.some(c => !/^[A-Z]{2}$/.test(c))) throw new Error('Страна пишется двумя латинскими буквами: KZ, RU')
     if (on('foreign') && !f('author')) throw new Error('Напишите, кто автор чужой программы')
-    const outside = []
     const packages = WINDOWS.flatMap(os => f(os).split('\n').map(s => s.trim()).filter(Boolean).map(line => {
       if (isLink(line)) {
-        const o = outsideOf(os, line)
-        if (o) { outside.push(o); return null }
+        if (os !== 'android') throw new Error('По прямой ссылке магазин умеет брать только APK для Android')
         return { ...(a.packages || []).find(p => p.file === line), os, file: line }
       }
       // «имя/репозиторий/файл»: у больших программ каждая система живёт в своём репозитории.
@@ -354,16 +351,16 @@ function edit(i, draft) {
       if (file.includes('/')) throw new Error(`Не понимаю строку «${line}». Нужно имя файла или имя/репозиторий/файл.`)
       const from = other && other.toLowerCase() !== f('repo').toLowerCase() ? other : undefined
       return { ...(a.packages || []).find(p => p.os === os && p.file === file && (p.repo && p.repo !== a.repo ? p.repo : undefined) === from), os, file, repo: from }
-    })).filter(Boolean)
-    if (!packages.length && !outside.length) throw new Error('Укажите хотя бы один файл')
+    }))
+    if (!packages.length) throw new Error('Укажите хотя бы один файл')
     let devices = a.devices
     if (form.elements.tv) {
       devices = ['tv', 'phone'].filter(on)
-      if (!devices.length && [...packages, ...outside].every(p => p.os === 'android')) throw new Error('Отметьте телевизор или телефон. Чтобы убрать программу из магазина, есть «Скрыть из магазина».')
+      if (!devices.length && packages.every(p => p.os === 'android')) throw new Error('Отметьте телевизор или телефон. Чтобы убрать программу из магазина, есть «Скрыть из магазина».')
       // Совпало с файлом: храним не решение человека, а «как в файле».
       if (devices.join() === made.join()) devices = undefined
     }
-    const id = a.id || uniqueId(f('repo').split('/')[1] ?? (outside[0]?.id.split('.').slice(1).join('-') || new URL(packages[0]?.file ?? outside[0].url).hostname.split('.').at(-2)))
+    const id = a.id || uniqueId(f('repo').split('/')[1] ?? new URL(packages[0].file).hostname.split('.').at(-2))
     let icon = a.icon
     if (chosen) {
       if (chosen.size > 1 << 20) throw new Error('Иконка больше 1 МБ, выберите поменьше')
@@ -377,7 +374,7 @@ function edit(i, draft) {
     }
     const next = { ...a, id, name: f('name'), author: f('author'), tagline: f('tagline'), description: f('description'), icon,
       foreign: on('foreign') || undefined, play: on('play') || undefined, adult: on('adult') || undefined, soon: on('soon') || undefined, countries: countries.length ? countries : undefined, hidden: on('hidden') || undefined,
-      devices, repo: f('repo') || undefined, pinned: on('pinned') || undefined, mirror: on('mirror') || undefined, packages, outside: outside.length ? outside : undefined }
+      devices, repo: f('repo') || undefined, pinned: on('pinned') || undefined, mirror: on('mirror') || undefined, packages }
     await save(d => { fresh ? d.apps.push(next) : d.apps[i] = next }, `${fresh ? 'Новая программа' : 'Правка'}: ${next.name}`)
     list()
   })
@@ -390,13 +387,6 @@ const kind = name => name.split('.').pop().toLowerCase()
 const megabytes = n => `${(n / 1048576).toFixed(1).replace('.', ',')} МБ`
 const gigabytes = n => `${(n / 1073741824).toFixed(1).replace('.', ',')} ГБ`
 const isLink = s => /^https:\/\/[^\s/]+\/\S*$/.test(s)
-/** Страница программы в RuStore или официальный сайт для компьютера: магазин её только открывает. null, если это ссылка на файл. */
-function outsideOf(os, url) {
-  const shop = url.match(/^https:\/\/(?:www\.|apps\.)?rustore\.ru\/(?:catalog\/)?app\/([\w.]+)/i)
-  if (shop && os !== 'android') throw new Error('RuStore работает только на Android')
-  if (shop) return { os, id: shop[1], url: `https://www.rustore.ru/catalog/app/${shop[1]}` }
-  return os === 'android' ? null : { os, id: '', url }
-}
 const isRepo = s => /^[\w.-]+\/[\w.-]+$/.test(s)
 
 function add() {
@@ -417,16 +407,15 @@ function add() {
       packages: masks.map(file => ({ os: KINDS[kind(file)], file })) })
     tell('Проверьте и сохраните', 'good')
   })
-  const site = el('form', { className: 'card' }, el('h2', { style: 'margin-bottom:6px' }, 'По ссылке: APK или RuStore'),
+  const site = el('form', { className: 'card' }, el('h2', { style: 'margin-bottom:6px' }, 'По ссылке на APK'),
     el('p', {}, 'Для программ с официальным APK на сайте автора. Каждый час проверим, не появилась ли там новая версия. Люди качают прямо с сайта автора.'),
-    field('Ссылка', 'link', '', 'Ссылка, по которой сразу скачивается APK, или страница программы в RuStore. Из RuStore программу ставит и обновляет сам RuStore.', { required: true, type: 'url', autocapitalize: 'off', spellcheck: false }),
+    field('Ссылка на APK', 'link', '', 'Ссылка, по которой сразу скачивается файл. Она должна оставаться той же для новых версий.', { required: true, type: 'url', autocapitalize: 'off', spellcheck: false }),
     el('button', {}, 'Дальше'))
   site.onsubmit = attempt(async () => {
     const url = site.elements.link.value.trim()
     if (!isLink(url)) throw new Error('Ссылка должна начинаться с https://')
     if (/^https:\/\/play\.google\.com\//i.test(url)) throw new Error('Google Play не отдаёт файлы по ссылке. Найдите APK на сайте автора программы.')
-    const shop = outsideOf('android', url)
-    edit(-1, { name: '', foreign: true, packages: shop ? [] : [{ os: 'android', file: url }], ...(shop && { outside: [shop] }) })
+    edit(-1, { name: '', foreign: true, packages: [{ os: 'android', file: url }] })
     tell('Напишите название и автора, потом сохраните')
   })
   main.replaceChildren(el('h1', {}, 'Добавить программу'),
