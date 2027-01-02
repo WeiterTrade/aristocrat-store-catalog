@@ -102,6 +102,9 @@
   "e6e855c315a9ee136e2ae2837fdf35dba2c1ee57fe95705d120c2f5bb0f96812": {
    "server": "https://185.73.126.250:8100/store/e6e855c315a9ee13/Aristocrat-Videokonverter-0.1.0-x86_64.rpm"
   },
+  "f8a59fc0f08576f44dc60be3255a3acaf11dd50c20c0c5f35c54eb3853bc293b": {
+   "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=CX-Provodnik-2.8.1.apk&commit=4aec5cf98be1bea8ed90f6224e3b64a31e9f4335"
+  },
   "3676727501a03e541a541959d65c9de25ec0c47c3163454b34da0adea082fca4": {
    "gitflic": "https://gitflic.ru/project/aristocrat-inc/store-files/blob/raw?file=Aristocrat-Store-0.1.8.apk&commit=b4aa4170c89ee26ab996604e254f2c0f517c0bd9",
    "server": "https://185.73.126.250:8100/store/3676727501a03e54/Aristocrat-Store-0.1.8.apk"
@@ -115,12 +118,15 @@
    "Aristocrat-Videokonverter-0.1.0.exe: больше 100 МБ, GitFlic такие не принимает",
    "Aristocrat-Videokonverter-0.1.0-x86_64.deb: больше 100 МБ, GitFlic такие не принимает",
    "Aristocrat-Videokonverter-0.1.0-x86_64.rpm: больше 100 МБ, GitFlic такие не принимает"
+  ],
+  "server": [
+   "CX-Provodnik-2.8.1.apk: сервер его ещё не забрал"
   ]
  },
  "unchecked": {},
  "gitflic": {
   "project": "aristocrat-inc/store-files",
-  "used": 1002206904,
+  "used": 1010966182,
   "limit": 4294967296
  },
  "stored": {
@@ -266,6 +272,12 @@
    "name": "AIMP-v4.31.1752-23.12.2026.apk",
    "url": "https://aimp.ru/files/android/builds/aimp_4.31.1752.apk",
    "size": 22312632,
+   "project": "aristocrat-inc/store-files"
+  },
+  "f8a59fc0f08576f44dc60be3255a3acaf11dd50c20c0c5f35c54eb3853bc293b": {
+   "name": "CX-Provodnik-2.8.1.apk",
+   "url": "https://github.com/WeiterTrade/aristocrat-store-catalog/releases/download/cx-provodnik_2.8.1_all-20270102-082428/cx-provodnik_2.8.1_all.apk",
+   "size": 19118144,
    "project": "aristocrat-inc/store-files"
   }
  }
